@@ -1020,6 +1020,15 @@ main{display:block}
 .tabbar{scale:1;translate:0 0;transform-origin:50% 100%;transition:scale .35s var(--ease),translate .35s var(--ease),opacity .35s var(--ease)}
 .tabbar.mini{scale:.84;translate:0 6px}
 @media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
+
+/* The Games: smaller top, compact Your stations */
+.app .hero-ph{aspect-ratio:16/9;max-height:300px;margin-bottom:-56px}
+.app .hero h2{font:700 24px/30px var(--display)}
+.app .hero .s{font-size:15px;line-height:20px}
+.app .hero .relay li{font-size:14px;line-height:19px}
+.app .hero .relay ol{gap:6px}
+.app .myst b{display:flex;align-items:center;gap:6px}
+.app .myst b .sico{width:16px;height:16px;flex:none;stroke:var(--me)}
 </style>
 
 </head>
@@ -1088,11 +1097,11 @@ main{display:block}
       <li><span><b>Count on your faction</b>, every leg matters</span></li>
       <li><span><b>First faction</b> across the line wins</span></li></ol></div>
   </div>
-  <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><span>Tap one for its rules</span></div><ol class="rows" id="myList"></ol></section>
   <section class="pane">
     <div class="ph"><h2>The course</h2><span class="mapkey" id="mapKey"></span></div>
     <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 400 490" role="group" aria-label="Map of the course with your stations highlighted"></svg></div>
   </section>
+  <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><span>Tap one for full rules and who you’re racing</span></div><ol class="rows" id="myList"></ol></section>
   <section class="pane">
     <div class="ph"><h2>The rules of the race</h2><span>One race. One winner. Everyone else loses</span></div>
     <ol class="rules">
@@ -1415,7 +1424,7 @@ const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
   $('heroEye').textContent=`${enter.back?'Welcome back':'Welcome'}, ${first(me)} · ${t} initiate`;
   $('heroLine').textContent=`${first(me)}, ${t} is counting on you`;
   $('heroSub').textContent=`You run ${L.length} station${L.length>1?'s':''} tonight: ${andList(L.map(n=>S[n-1][1]))}. Finish yours and pass the baton`;
-  $('myList').innerHTML=L.map(n=>{const s=S[n-1],mates=DRY[t][n].filter(x=>x!==me);return `<li><a href="#s${n}" class="myst">${burn(n)}<span><b>${esc(s[1])}</b><small>${esc(s[3])}${mates.length?` · with ${mates.map(esc).join(', ')}`:' · solo'}</small><span class="vsh">Racing you here</span><span class="vsb">${rivals(DRY,n,t).map(([x,w])=>`<span style="--c:${col(x)}"><em><i></i>${x}</em><b>${w.length?w.map(esc).join(' & '):'No one'}</b></span>`).join('')}</span></span></a></li>`}).join('');
+  $('myList').innerHTML=L.map(n=>{const s=S[n-1];return `<li><a href="#s${n}" class="myst">${burn(n)}<span><b>${esc(s[1])}${ico(n)}</b><small>${esc(ONE[n]||'')}</small></span></a></li>`}).join('');
   $('mapKey').innerHTML=`<i class="sw" style="--c:${c}"></i>Yours glow in ${t} ${TEAM[t][1]}`;
   light($('mapSvg'),L,c);
   $('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}" class="${L.includes(s[0])?'on':''}" style="--c:${c}">${burn(s[0])}<b>${esc(s[1])}</b>${L.includes(s[0])?'<span class="you">You</span>':''}</a>`).join('')}</div></li>`).join('');
