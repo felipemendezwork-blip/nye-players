@@ -1029,6 +1029,11 @@ main{display:block}
 .app .hero .relay ol{gap:6px}
 .app .myst b{display:flex;align-items:center;gap:6px}
 .app .myst b .sico{width:16px;height:16px;flex:none;stroke:var(--me)}
+
+/* Your stations warning */
+.app #mineSec .ph{flex-wrap:wrap}
+.app #mineSec .warn{flex-basis:100%;order:2;margin:6px 0 2px;font:700 19px/24px var(--display,inherit);color:var(--me);text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:4px;text-wrap:balance}
+.app #mineSec .ph>span{order:3}
 </style>
 
 </head>
@@ -1101,7 +1106,7 @@ main{display:block}
     <div class="ph"><h2>The course</h2><span class="mapkey" id="mapKey"></span></div>
     <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 400 490" role="group" aria-label="Map of the course with your stations highlighted"></svg></div>
   </section>
-  <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><span>Tap one for full rules and who you’re racing</span></div><ol class="rows" id="myList"></ol></section>
+  <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><p class="warn" role="note">Be at your station by the time your faction gets there</p><span>Tap one for full rules and who you’re racing</span></div><ol class="rows" id="myList"></ol></section>
   <section class="pane">
     <div class="ph"><h2>The rules of the race</h2><span>One race. One winner. Everyone else loses</span></div>
     <ol class="rules">
