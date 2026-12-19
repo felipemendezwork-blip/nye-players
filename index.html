@@ -1089,35 +1089,31 @@ main{display:block}
 .wel-go{box-shadow:0 10px 30px -10px color-mix(in srgb,var(--c,#0091ff) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
 .switch #sndBtn{margin-left:12px}
 @media (prefers-reduced-motion:reduce){.app .page.pg-in>*,.app .hero::after,.app #myList .burn,#mapSvg .mk.me .halo,.app #mineSec .warn,.mtip,#cer::after{animation:none!important}}
-/* Faction wheel */
-#wheel{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(70% 50% at 50% 45%,#1d1d22 0%,#060607 70%);opacity:0;transition:opacity .35s var(--p-out)}
+/* Faction wheel: carved stone */
+#wheel{position:fixed;inset:0;z-index:80;display:grid;place-items:center;overflow:hidden;background-color:#e4dfd6;background-size:cover,420px 420px;opacity:0;transition:opacity .45s var(--p-out)}
 #wheel.on{opacity:1}
-#wheel .wh-in{display:grid;justify-items:center;gap:18px;transform:scale(.92);transition:transform .7s var(--p-out)}
+#wheel::after{content:"";position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;transition:opacity .5s var(--p-in) .08s}
+#wheel.zoom::after{opacity:1}
+#wheel .wh-in{display:grid;justify-items:center;gap:20px;}#wheel .wh-k{margin-bottom:34px!important}#wheel .wh-in{transform:scale(.94);transition:transform .9s var(--p-out)}
 #wheel.on .wh-in{transform:none}
-#wheel .wh-k{margin:0;font:600 12px/16px var(--font);letter-spacing:.22em;text-transform:uppercase;color:rgba(235,235,245,.6)}
-#wheel .wh-sub{margin:0;font:400 15px/20px var(--font);color:rgba(235,235,245,.6);transition:opacity .3s}
-#wheel .wh-st{position:relative;width:min(84vw,360px);aspect-ratio:1}
-#wheel .wh-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
-#wheel .wh-rot{will-change:transform}
-#wheel .wd text{font:700 11px/1 var(--font);letter-spacing:.16em;fill:var(--c)}
-#wheel .wi{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
-#wheel .sp{stroke:rgba(255,255,255,.14);stroke-width:1.5}
-#wheel .rim{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2}
-#wheel .wh-hub polygon{fill:#1c1c1e;stroke:rgba(255,255,255,.16);stroke-width:1.5}
-#wheel .wh-hub text{font:600 10px/1 var(--font);letter-spacing:.14em;fill:#fff;text-anchor:middle}
-#wheel .wh-pt{position:absolute;left:50%;top:-14px;width:24px;transform:translateX(-50%);z-index:2;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
-/* Land: the winning wedge lights up, the rest step back (staging) */
-#wheel .wd{transition:opacity .45s var(--p-io),filter .45s var(--p-io)}
-#wheel.landed .wd:not(.won){opacity:.28;filter:saturate(.4)}
-#wheel .wd.won{filter:drop-shadow(0 0 18px var(--c))}
-#wheel .wd.won .wi{opacity:1;stroke-width:5}
+#wheel .wh-k{margin:0;font:700 13px/16px var(--font);letter-spacing:.24em;text-transform:uppercase;color:#4a433b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+#wheel .wh-sub{margin:0;font:500 15px/20px var(--font);color:#5d564c;text-shadow:0 1px 0 rgba(255,255,255,.5);transition:opacity .3s}
 #wheel.landed .wh-sub{opacity:0}
-/* Zoom into the emblem (it sits under the pointer at the top), then hand off */
-#wheel .wh-st{transition:transform .52s cubic-bezier(.7,0,.84,0),opacity .5s var(--p-in);transform-origin:50% 24.4%}
-#wheel.zoom .wh-st{transform:scale(5.2);opacity:0}
+#wheel .wh-st{position:relative;width:min(96vw,66svh);aspect-ratio:1;transform-origin:50% 20.4%;transition:transform .6s cubic-bezier(.7,0,.84,0),opacity .55s var(--p-in)}
+#wheel .wh-st::before{content:"";position:absolute;inset:6%;border-radius:50%;background:rgba(40,32,24,.5);filter:blur(22px);transform:translateY(5%)}
+#wheel .wh-img,#wheel .wh-ov,#wheel .wh-hub{position:absolute;inset:0;width:100%;height:100%}
+#wheel .wh-img{will-change:transform}
+#wheel .wh-ov{opacity:0;transition:opacity .6s var(--p-io)}
+#wheel.landed .wh-ov{opacity:1}
+#wheel .wh-ov .won{filter:drop-shadow(0 0 6px var(--c)) drop-shadow(0 0 14px var(--c))}
+#wheel .wh-hub{pointer-events:none}
+#wheel .wh-pt{position:absolute;left:50%;top:-8%;width:15%;height:21%;transform:translateX(-50%);transform-origin:50% 12%;filter:drop-shadow(0 4px 4px rgba(0,0,0,.4));z-index:2}
+#wheel .wh-pt.k{animation:pt-flick .2s ease-out}
+@keyframes pt-flick{35%{rotate:-15deg}100%{rotate:0deg}}
+#wheel.zoom .wh-st{transform:scale(5);opacity:0}
 #wheel.zoom .wh-k{opacity:0;transition:opacity .2s}
-#wheel.zoom{background:#000;transition:background .5s}
 @media (prefers-reduced-motion:reduce){#wheel{display:none}}
+
 
 /* After the ceremony: a full liquid-glass page in the faction's light, no photo */
 #welcome:has(#step2:not([hidden])){background:#050506}
@@ -1676,8 +1672,15 @@ const tip=(()=>{let el,cur;
 const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('nye-sound')!=='off'}catch(e){}
  const init=()=>{if(ctx)return ctx;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();
   master=ctx.createDynamicsCompressor();master.threshold.value=-18;master.ratio.value=6;const g=ctx.createGain();g.gain.value=.9;master.connect(g).connect(ctx.destination);return ctx};
- const unlock=()=>{const c=init();if(c&&c.state==='suspended')c.resume()};
- ['pointerdown','touchend','keydown'].forEach(e=>addEventListener(e,unlock,{passive:true,capture:true}));
+ let primed=false;
+ /* iPhone: ask for playback audio so the silent switch doesn't mute it, and prime audio inside the first tap */
+ const unlock=()=>{try{if(navigator.audioSession)navigator.audioSession.type='playback'}catch(e){}
+  const c=init();if(!c)return;if(c.state!=='running')c.resume().catch(()=>{});
+  if(primed)return;primed=true;
+  try{const b=c.createBuffer(1,1,22050),s=c.createBufferSource();s.buffer=b;s.connect(c.destination);s.start(0)}catch(e){}
+  try{const a=new Audio('data:audio/wav;base64,UklGRvQHAABXQVZFZm10IBAAAAABAAEAQB8AAEAfAAABAAgAZGF0YdAHAACAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgICAgA==');a.setAttribute('playsinline','');window.__sil=a;const pr=a.play();pr&&pr.catch(()=>{})}catch(e){}};
+ ['pointerdown','touchstart','touchend','click','keydown'].forEach(e=>addEventListener(e,unlock,{passive:true,capture:true}));
+ document.addEventListener('visibilitychange',()=>{if(!document.hidden&&ctx&&ctx.state!=='running')ctx.resume().catch(()=>{})});
  const T=()=>ctx.currentTime;
  const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
  const tone=(f,{t=0,type='sine',a=.005,d=.2,v=.2,to=null,pan=0}={})=>{if(!ok())return;const s=T()+t,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner?ctx.createStereoPanner():null;
@@ -1687,11 +1690,12 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
  const noise=({t=0,a=.01,d=.3,v=.2,type='bandpass',f=1200,to=null,q=1}={})=>{if(!ok())return;const s=T()+t,src=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
   src.buffer=noiseBuf();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,s);if(to)fl.frequency.exponentialRampToValueAtTime(to,s+a+d);env(g,s,a,v,d);
   src.connect(fl).connect(g).connect(master);src.start(s,Math.random());src.stop(s+a+d+.05)};
- const ok=()=>on&&ctx&&ctx.state==='running';
+ const ok=()=>on&&ctx&&ctx.state!=='closed';
  const thud=(t,f=90,v=.5)=>{tone(f,{t,a:.004,d:.35,v,to:f*.45});noise({t,a:.002,d:.12,v:v*.5,type:'lowpass',f:900})};
  const P={
   tick:()=>tone(2200,{a:.002,d:.04,v:.05,to:1800}),
-  wtick:p=>{tone(1500-p*500,{a:.001,d:.035,v:.1,type:'square'});noise({a:.001,d:.025,v:.06,type:'highpass',f:4500})},
+  wtick:s=>{thud(0,90+Math.random()*40,.22+s*.12);noise({a:.001,d:.07,v:.14,type:'bandpass',f:700+Math.random()*500,q:1.4});noise({t:.01,a:.001,d:.03,v:.06,type:'highpass',f:3500})},
+  wind:()=>{noise({a:.5,d:.35,v:.12,type:'lowpass',f:180,to:520,q:.8});noise({a:.4,d:.3,v:.05,type:'bandpass',f:900,q:2});thud(.55,55,.35)},
   land:f=>{thud(0,80,.5);tone({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440,{t:.03,type:'triangle',a:.005,d:.9,v:.1});tone(({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440)*2,{t:.08,a:.005,d:.7,v:.05})},
   blip:()=>{tone(1320,{a:.003,d:.08,v:.08});tone(1980,{t:.05,a:.003,d:.12,v:.05})},
   select:()=>{tone(784,{a:.004,d:.16,v:.12,type:'triangle'});tone(1175,{t:.07,a:.004,d:.3,v:.1,type:'triangle'})},
@@ -1708,35 +1712,66 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
   rite:f=>{P.whoosh(0,.16);thud(.05,f==='abnegation'?55:75,.45);tone({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220,{t:.1,type:'triangle',a:.08,d:1.4,v:.08});tone(({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220)*1.5,{t:.25,type:'sine',a:.1,d:1.3,v:.05})}
  };
  const btn=()=>{const b=document.getElementById('sndBtn');if(b){b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on)}};
- return {play:(k,...a)=>{try{P[k]&&P[k](...a)}catch(e){}},toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
+ return {play:(k,...a)=>{try{P[k]&&P[k](...a)}catch(e){}},
+  /* stones grinding: a low rumble plus a gritty scrape with loose grit, all following the wheel's speed */
+  grind(){if(!ok())return null;try{const s=T(),mk=(type,f,q)=>{const src=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();src.buffer=noiseBuf();src.loop=true;fl.type=type;fl.frequency.value=f;fl.Q.value=q;g.gain.setValueAtTime(.0001,s);src.connect(fl).connect(g).connect(master);src.start(s,Math.random());return{src,fl,g}};
+   const lo=mk('lowpass',140,.7),sc=mk('bandpass',600,1.1);let grit=0;
+   return{set(v){const n=T();lo.g.gain.setTargetAtTime(.02+.22*v,n,.08);lo.fl.frequency.setTargetAtTime(90+260*v,n,.1);sc.g.gain.setTargetAtTime(.01+.1*v,n,.08);sc.fl.frequency.setTargetAtTime(380+900*v,n,.1);
+     if(Math.random()<.08+.5*v&&n-grit>.03){grit=n;noise({a:.001,d:.02+Math.random()*.03,v:.03+.05*v,type:'bandpass',f:1500+Math.random()*2500,q:3})}},
+    stop(){const n=T();[lo,sc].forEach(x=>{x.g.gain.setTargetAtTime(.0001,n,.12);x.src.stop(n+.8)})}}}catch(e){return null}},toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
 })();
-/* Faction wheel: the loading screen. Spins fast, ticks as each faction passes the pointer, decelerates (slow-out),
-   lands on the player's faction, then zooms into its emblem and hands off to the ceremony. */
+/* Faction wheel: carved stone slabs on a limestone ground. Anticipation (winds back), a long heavy spin,
+   a slow crawl into the pick with a tiny settle, the pointer flicks on every slab, then zoom into the emblem. */
 const WHEEL=['Amity','Abnegation','Dauntless','Candor','Erudite'],WCOL={Dauntless:'#f76b15'};
-const wheel=(t,live)=>new Promise(res=>{
- const box=document.createElement('div');box.id='wheel';box.setAttribute('aria-hidden','true');
- const R=150,seg=360/WHEEL.length,pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
- const wedges=WHEEL.map((f,i)=>{const a0=i*seg-seg/2,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[ix,iy]=pt(i*seg,82),[lx,ly]=pt(i*seg,128),c=WCOL[f]||col(f);
-  return `<g class="wd" style="--c:${c}"><path d="M0 0L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="url(#wg${i})"/>
-  <radialGradient id="wg${i}" cx="${(ix/R/2+.5).toFixed(3)}" cy="${(iy/R/2+.5).toFixed(3)}" r=".55"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset=".55" stop-color="${c}" stop-opacity=".1"/><stop offset="1" stop-color="#141416" stop-opacity="0"/></radialGradient>
-  <g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${i*seg}) translate(-30 -30) scale(.5)" class="wi"><circle cx="60" cy="60" r="54"/><path d="${SYM[f]}"/></g>
-  <text transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${i*seg})" text-anchor="middle" dy="4">${f.toUpperCase()}</text></g>`}).join('')
-  +WHEEL.map((f,i)=>{const [x,y]=pt(i*seg-seg/2,R);return `<path d="M0 0L${x.toFixed(1)} ${y.toFixed(1)}" class="sp"/>`}).join('');
- box.innerHTML=`<div class="wh-in"><p class="wh-k">Choosing Ceremony</p><div class="wh-st"><svg class="wh-pt" viewBox="0 0 24 20"><path d="M12 20 2 2h20Z"/></svg>
-  <svg class="wh-svg" viewBox="-160 -160 320 320"><defs><filter id="whgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
-  <g class="wh-rot"><circle r="${R}" fill="#141416"/>${wedges}<circle r="${R}" fill="#000" filter="url(#whgrain)"/><circle r="${R}" class="rim"/></g>
-  <g class="wh-hub"><polygon points="${[0,1,2,3,4].map(k=>pt(k*72,50).map(v=>v.toFixed(1)).join(' ')).join(' ')}"/><text dy="3.5">DIVERGENT</text></g></svg></div>
+const wmix=(a,b,k)=>{const h=s=>[1,3,5].map(i=>parseInt(s.slice(i,i+2),16)),A=h(a),B=h(b);return '#'+A.map((v,i)=>Math.round(v+(B[i]-v)*k).toString(16).padStart(2,'0')).join('')};
+const WR=150,WRI=54,WSEG=72,wrad=a=>a*Math.PI/180,wpt=(a,r)=>[(Math.sin(wrad(a))*r).toFixed(2),(-Math.cos(wrad(a))*r).toFixed(2)];
+const wslab=(i,ro=WR,ri=WRI,g=1.8)=>{const a0=i*WSEG-WSEG/2+g,a1=i*WSEG+WSEG/2-g,[o0x,o0y]=wpt(a0,ro),[o1x,o1y]=wpt(a1,ro),[i1x,i1y]=wpt(a1,ri),[i0x,i0y]=wpt(a0,ri);
+ return `M${i0x} ${i0y}L${o0x} ${o0y}A${ro} ${ro} 0 0 1 ${o1x} ${o1y}L${i1x} ${i1y}A${ri} ${ri} 0 0 0 ${i0x} ${i0y}Z`};
+const WFONT="-apple-system,BlinkMacSystemFont,'SF Pro Display','Helvetica Neue',Arial,sans-serif";
+const WSTONE=`<filter id="st" x="-8%" y="-8%" width="116%" height="116%" color-interpolation-filters="sRGB">
+ <feTurbulence type="fractalNoise" baseFrequency=".05" numOctaves="4" seed="7" result="n"/>
+ <feDiffuseLighting in="n" surfaceScale="1.4" lighting-color="#fff" result="l"><feDistantLight azimuth="225" elevation="60"/></feDiffuseLighting>
+ <feComposite in="l" in2="SourceAlpha" operator="in" result="lt"/><feBlend in="SourceGraphic" in2="lt" mode="multiply" result="tex"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.2" result="b"/>
+ <feSpecularLighting in="b" surfaceScale="5" specularConstant=".55" specularExponent="16" lighting-color="#fff" result="sp"><feDistantLight azimuth="225" elevation="38"/></feSpecularLighting>
+ <feComposite in="sp" in2="SourceAlpha" operator="in" result="sp2"/><feComposite in="tex" in2="sp2" operator="arithmetic" k2="1" k3=".75" result="lit"/>
+ <feGaussianBlur in="SourceAlpha" stdDeviation="2.4" result="sb"/><feOffset in="sb" dy="2" result="so"/><feFlood flood-color="#2a241c" flood-opacity=".55"/><feComposite in2="so" operator="in" result="sh"/>
+ <feMerge><feMergeNode in="sh"/><feMergeNode in="lit"/></feMerge></filter>`;
+const wheelArt=()=>{const parts=WHEEL.map((f,i)=>{const c=WCOL[f]||col(f),ink=wmix(c,'#2b2622',.22),[ix,iy]=wpt(i*WSEG,97),[lx,ly]=wpt(i*WSEG,132),rot=i*WSEG,ro=WR-[0,2,1,3,1][i];
+  const em=(stroke,dx,dy,op)=>`<g transform="translate(${ix} ${iy}) rotate(${rot}) translate(${-25+dx} ${-25+dy}) scale(.416)" fill="none" stroke="${stroke}" stroke-opacity="${op}" stroke-width="5.4" stroke-linecap="round" stroke-linejoin="round"><circle cx="60" cy="60" r="54"/><path d="${SYM[f]}"/></g>`;
+  const tx=(fill,dy,op)=>`<text transform="translate(${lx} ${ly}) rotate(${rot})" dy="${(3.8+dy).toFixed(1)}" fill="${fill}" fill-opacity="${op}" font-family="${WFONT}" font-size="10.5" font-weight="700" letter-spacing="1.8" text-anchor="middle">${f.toUpperCase()}</text>`;
+  return `<path d="${wslab(i,ro)}" fill="${wmix('#e6e1d8',c,.09)}" filter="url(#st)"/>${em('#fff',0,1.1,.6)}${em(ink,0,0,1)}${tx('#fff',.9,.6)}${tx(ink,0,1)}`}).join('');
+ const ring=`<path d="M0 -159A159 159 0 1 1 -.01 -159ZM0 -153A153 153 0 1 0 .01 -153Z" fill-rule="evenodd" fill="#dcd6cc" filter="url(#st)"/>`;
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="-162 -162 324 324" width="972" height="972"><defs>${WSTONE}</defs>${ring}${parts}</svg>`};
+const wstoneBg=()=>'url("data:image/svg+xml;charset=utf-8,'+encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" width="420" height="420"><filter id="f" color-interpolation-filters="sRGB"><feTurbulence type="fractalNoise" baseFrequency=".018 .026" numOctaves="5" seed="11" stitchTiles="stitch"/><feDiffuseLighting surfaceScale="1.3" lighting-color="#eee9e1"><feDistantLight azimuth="225" elevation="64"/></feDiffuseLighting></filter><rect width="100%" height="100%" filter="url(#f)"/></svg>`)+'")';
+const wheel=(t,live)=>new Promise(async res=>{
+ const i=Math.max(0,WHEEL.indexOf(t)),c=WCOL[t]||col(t),jit=Math.random()*8-4,turns=4,end=turns*360+(360-i*WSEG)%360+jit;
+ const box=document.createElement('div');box.id='wheel';box.setAttribute('aria-hidden','true');box.style.setProperty('--c',c);
+ box.style.backgroundImage=`radial-gradient(120% 90% at 50% 42%,transparent 45%,rgba(58,48,38,.42)),${wstoneBg()}`;
+ const hub=`<g filter="url(#st2)"><polygon points="${[0,1,2,3,4].map(k=>wpt(k*72,47).join(' ')).join(' ')}" fill="#e3ded5"/></g>
+  <text dy="3.4" text-anchor="middle" font-family="${WFONT}" font-size="9" font-weight="800" letter-spacing="1.4" fill="#3b352e" stroke="#fff" stroke-opacity=".55" stroke-width="1.4" paint-order="stroke" style="font-family:inherit">DIVERGENT</text>`;
+ const ov=`<g transform="rotate(${jit.toFixed(2)})">${[1,2,3,4].map(k=>`<path d="${wslab(k)}" fill="#1f1b17" fill-opacity=".52"/>`).join('')}<path class="won" d="${wslab(0,WR+2,WRI-2,1)}" fill="none" stroke="${c}" stroke-width="3"/></g>`;
+ box.innerHTML=`<div class="wh-in"><p class="wh-k">Choosing Ceremony</p><div class="wh-st"><img class="wh-img" alt="" decoding="async">
+  <svg class="wh-ov" viewBox="-162 -162 324 324">${ov}</svg>
+  <svg class="wh-hub" viewBox="-162 -162 324 324"><defs>${WSTONE.replace('id="st"','id="st2"')}</defs>${hub}</svg>
+  <svg class="wh-pt" viewBox="0 0 40 56"><path d="M20 54 4 10Q3 3 10 3h20q7 0 6 7Z" fill="#3a342d"/><path d="M20 46 9 11q0-3 3-3h16q3 0 3 3Z" fill="#5a5148"/><circle cx="20" cy="13" r="3.4" fill="#a39886"/></svg></div>
   <p class="wh-sub">Your faction is being chosen</p></div>`;
  document.body.appendChild(box);
- const i=Math.max(0,WHEEL.indexOf(t)),turns=5,end=turns*360+(360-i*seg)%360+(Math.random()*12-6),rot=box.querySelector('.wh-rot'),D=3000;
- const ease=x=>1-Math.pow(1-x,4);// slow-out: fast start, long settle
- let t0=null,last=0;SFX.play('whoosh',0,.12);
- const f=now=>{if(!live()){box.remove();return res()}t0??=now;const p=Math.min(1,(now-t0)/D),a=end*ease(p);rot.style.transform=`rotate(${a}deg)`;
-  const k=Math.floor((a+seg/2)/seg);if(k!==last){last=k;SFX.play('wtick',p)}
-  if(p<1)return requestAnimationFrame(f);
-  box.classList.add('landed');box.querySelectorAll('.wd')[i].classList.add('won');SFX.play('land',t.toLowerCase());
-  setTimeout(()=>{if(!live()){box.remove();return res()}box.classList.add('zoom');SFX.play('whoosh',0,.2);setTimeout(()=>{res();setTimeout(()=>box.remove(),260)},520)},620)};
- requestAnimationFrame(()=>{box.classList.add('on');requestAnimationFrame(f)});
+ const img=box.querySelector('.wh-img'),pt=box.querySelector('.wh-pt'),bye=()=>{box.remove();res()};
+ img.src='data:image/svg+xml;charset=utf-8,'+encodeURIComponent(wheelArt());try{await img.decode()}catch(e){}
+ if(!live())return bye();
+ const set=a=>img.style.transform=`rotate(${a}deg)`;let last=0;
+ const tick=(a,s)=>{const k=Math.floor((a+WSEG/2)/WSEG);if(k!==last){last=k;SFX.play('wtick',s);pt.classList.remove('k');void pt.offsetWidth;pt.classList.add('k')}};
+ const tween=(a0,a1,D,ease,on)=>new Promise(ok=>{let t0=null;const f=now=>{if(!live())return ok(false);t0??=now;const p=Math.min(1,(now-t0)/D),a=a0+(a1-a0)*ease(p);set(a);on&&on(a,p);p<1?requestAnimationFrame(f):ok(true)};requestAnimationFrame(f)});
+ const io=x=>x<.5?2*x*x:1-Math.pow(-2*x+2,2)/2;
+ requestAnimationFrame(()=>box.classList.add('on'));await wait(500);if(!live())return bye();
+ SFX.play('wind');if(!await tween(0,-13,700,io))return bye();await wait(160);if(!live())return bye();   // anticipation: wind back, hold
+ const g=SFX.grind();
+ const ok1=await tween(-13,end+1.6,6400,x=>1-Math.pow(1-x,5),(a,p)=>{const s=Math.pow(1-p,4);tick(a,s);g&&g.set(s)});
+ g&&g.stop();if(!ok1)return bye();
+ SFX.play('land',t.toLowerCase());if(!await tween(end+1.6,end,460,io))return bye();      // heavy stone settles back
+ box.classList.add('landed');await wait(1000);if(!live())return bye();
+ box.classList.add('zoom');SFX.play('whoosh',0,.2);await wait(600);res();setTimeout(()=>box.remove(),300);
 });
 window.SFX=SFX;
 /* sound hooks that don't need code changes elsewhere */
