@@ -822,6 +822,7 @@ main{display:block}
 .app .st h3 .sico{width:22px;height:22px;margin-right:8px;vertical-align:-4px}
 .app .pl a .sico{margin-right:2px}
 .app .st.mine h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{margin:0;vertical-align:0}
+.app .st h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{width:22px;height:22px;stroke:var(--label-2)}.app .st.mine h3 .sico{stroke:var(--c)}
 </style>
 
 </head>
@@ -895,9 +896,7 @@ main{display:block}
       <li><span class="n">3</span><div><b>The baton moves the race</b><p>It starts on the terrace with Coffee &amp; Fireball and passes runner to runner. Your station starts the second your faction’s baton reaches you, not before</p></div></li>
       <li><span class="n">4</span><div><b>Be in position early</b><p>Be at your first station before the gun. After your leg, follow the baton to your next one. Nobody runs two stations back to back</p></div></li>
       <li><span class="n">5</span><div><b>Finish it, then pass it</b><p>Every station has a judge. Do the whole thing to their standard or you don’t move on. No shortcuts</p></div></li>
-      <li><span class="n">6</span><div><b>Spicy is opt-in</b><p>Always. Those stations are paired by who’s comfortable with whom</p></div></li>
-      <li><span class="n">7</span><div><b>Safe at the pool</b><p>No diving, strong swimmers only, and the lifeguard on deck has the final word</p></div></li>
-      <li><span class="n">8</span><div><b>Losers go factionless</b><p>Second place is the first loser. Only one faction is crowned tonight; everyone else is factionless until next New Year’s Eve</p></div></li>
+      <li><span class="n">6</span><div><b>Losers go factionless</b><p>Second place is the first loser. Only one faction is crowned tonight; everyone else is factionless until next New Year’s Eve</p></div></li>
     </ol>
   </section>
   <section class="pane"><div class="ph"><h2>The baton’s path</h2><span>In the order the baton runs</span></div><ol class="rows route" id="routeList"></ol></section>
@@ -906,7 +905,6 @@ main{display:block}
     <details><summary>When do I need to be ready?</summary><p>At your first station before the start. After that, follow the baton to your next one</p></details>
     <details><summary>How do I find my station?</summary><p>Your stations glow in your team colour on the map. Tap any marker for the rules and who you’re up against</p></details>
     <details><summary>What if it rains?</summary><p>The whole relay moves into the house and basement, in a new order. Check the Rainy day tab: a few runners trade one station</p></details>
-    <details><summary>Do I have to do the spicy stations?</summary><p>No. They’re opt-in and paired by who’s comfortable with whom. Talk to your faction leader if you’d rather swap</p></details>
     <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station, a bathing suit too</p></details>
     <details><summary>How does a faction win?</summary><p>It’s a race. The first faction to finish the Frozen T-Shirt Finale and signal the win takes it all. There is no second place</p></details>
   </section>
@@ -1201,7 +1199,7 @@ $('teamPick').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b)
 let onlyMine=false;
 const renderStations=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
   $('stFilter').hidden=!me;$('stFilter').innerHTML=`<button class="f" data-m="0" aria-pressed="${!onlyMine}">All stations<small>${S.length}</small></button><button class="f" data-m="1" aria-pressed="${onlyMine}" style="--k:${c}">Mine<small>${L.length}</small></button>`;
-  $('list').innerHTML=zones.map(z=>{const r=S.filter(s=>s[4]===z&&(!onlyMine||L.includes(s[0])));return r.length?`<section class="pane"><div class="ph"><h2>${esc(z)}</h2><span>${r.length} station${r.length>1?'s':''}</span></div>${r.map(s=>{const on=L.includes(s[0]);return `<article class="st${on?' mine':''}" id="s${s[0]}" style="--c:${c}">${burn(s[0])}<div class="in"><div>${on?'<p class="flag">You’re on this one</p>':''}<h3>${on?ico(s[0]):''}${esc(s[1])}</h3><p class="meta">${esc(s[3])} · ${ppl(s[2])} a team</p>${tags(s.kinds)}</div><div class="rule"><p>${esc(s[5])}</p><p class="meta">If it rains: ${esc(room(s[0])[2])}</p></div></div><p class="whohd">Who’s up</p>${crew(DRY,s[0],me)}</article>`}).join('')}</section>`:''}).join('');
+  $('list').innerHTML=zones.map(z=>{const r=S.filter(s=>s[4]===z&&(!onlyMine||L.includes(s[0])));return r.length?`<section class="pane"><div class="ph"><h2>${esc(z)}</h2><span>${r.length} station${r.length>1?'s':''}</span></div>${r.map(s=>{const on=L.includes(s[0]);return `<article class="st${on?' mine':''}" id="s${s[0]}" style="--c:${c}">${burn(s[0])}<div class="in"><div>${on?'<p class="flag">You’re on this one</p>':''}<h3>${esc(s[1])}${ico(s[0])}</h3><p class="meta">${esc(s[3])} · ${ppl(s[2])} a team</p></div><div class="rule"><p>${esc(s[5])}</p><p class="meta">If it rains: ${esc(room(s[0])[2])}</p></div></div><p class="whohd">Who’s up</p>${crew(DRY,s[0],me)}</article>`}).join('')}</section>`:''}).join('');
 };
 $('stFilter').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){onlyMine=b.dataset.m==='1';renderStations()}});
 
