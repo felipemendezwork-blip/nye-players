@@ -1343,9 +1343,9 @@ const reveal=p=>{
   $('step2').scrollIntoView({block:'start'});$('revBack').focus({preventScroll:true});
 };
 $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter();return}
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;enter();return}
   r.style.setProperty('--c',col(tm));r.hidden=false;r.className='on r-'+f;
-  setTimeout(()=>{save(p);enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
+  setTimeout(()=>{save(p);enter.back=false;enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
@@ -1369,6 +1369,7 @@ const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
   if(!me){$('heroEye').textContent='The Race';$('heroLine').textContent='Four factions. One race. One winner';$('heroSub').textContent='You’re looking around as a guest. Find your name to see your team, your stations and who you’re up against';
    $('mapKey').innerHTML='Find your name to light up yours';light($('mapSvg'),[],c);
    $('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}">${burn(s[0])}<b>${esc(s[1])}</b></a>`).join('')}</div></li>`).join('');return}
+  $('heroEye').textContent=`${enter.back?'Welcome back':'Welcome'}, ${first(me)} · ${t} initiate`;
   $('heroLine').textContent=`${first(me)}, ${t} is counting on you`;
   $('heroSub').textContent=`You run ${L.length} station${L.length>1?'s':''} tonight: ${andList(L.map(n=>S[n-1][1]))}. Win the race or go factionless`;
   $('myList').innerHTML=L.map(n=>{const s=S[n-1],mates=DRY[t][n].filter(x=>x!==me);return `<li><a href="#s${n}" class="myst">${burn(n)}<span><b>${esc(s[1])}</b><small>${esc(s[3])}${mates.length?` · with ${mates.map(esc).join(', ')}`:' · solo'}</small><span class="vsh">Racing you here</span><span class="vsb">${rivals(DRY,n,t).map(([x,w])=>`<span style="--c:${col(x)}"><em><i></i>${x}</em><b>${w.length?w.map(esc).join(' & '):'No one'}</b></span>`).join('')}</span></span></a></li>`}).join('');
@@ -1438,7 +1439,7 @@ const enter=()=>{const t=TEAMOF[me];
   $('welcome').hidden=true;$('app').hidden=false;open(location.hash);$('meBtn').focus({preventScroll:true});
 };
 whoList.hidden=true;
-if(me){enter();$('heroEye').textContent=`Welcome back, ${first(me)} · ${TEAMOF[me]?TEAMOF[me]+' initiate':'The Race'}`}else{$('welcome').hidden=false;$('app').hidden=true}
+if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
 </script>
