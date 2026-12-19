@@ -1037,6 +1037,8 @@ main{display:block}
 
 /* Quiet secondary links on the welcome screens: small and gray */
 #welcome .wel-plain,#welcome .wel-foot-rev .wel-plain{min-height:44px;padding:0 12px;font:400 12px/16px var(--w-font);letter-spacing:0;color:rgba(235,235,245,.38)}
+
+#meBtn[hidden]{display:none!important}
 </style>
 
 </head>
@@ -1087,7 +1089,7 @@ main{display:block}
 
 <div id="rite" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <div class="app" id="app" hidden>
-<header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player"></button></header>
+<header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player" hidden></button></header>
 <h1 class="lt" id="largeTitle">The Games</h1>
 <nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 1 1 1.6-9.7A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><span>Rainy day</span></a></nav>
 <main>
@@ -1497,7 +1499,7 @@ const enter=()=>{const t=TEAMOF[me];
   $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${first(me)}? Back to the start`:'Find your name';
   $('heroSym').innerHTML=t?symSvg(t,'hero-sym'):'';document.documentElement.dataset.f=t?t.toLowerCase():'';
   shownTeam=null;renderOverview();renderTeams();renderStations();renderRain();
-  $('welcome').hidden=true;$('app').hidden=false;open(location.hash);$('meBtn').focus({preventScroll:true});
+  $('welcome').hidden=true;$('app').hidden=false;open(location.hash);
 };
 whoList.hidden=true;
 /* Liquid Glass (dashersw/liquid-glass-js): real WebGL refraction of the page behind the search field, back button, player pill and tab bar.
@@ -1511,7 +1513,7 @@ const LG={items:[],
  refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{const v=this.v=(this.v||0)+1;
   html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
   .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>{})},350)},
- init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add($('meBtn'),'pill',.18);this.add(document.querySelector('.tabbar'),'pill',.2);
+ init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add(document.querySelector('.tabbar'),'pill',.2);
   addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
 
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
