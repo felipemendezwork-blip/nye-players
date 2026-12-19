@@ -898,12 +898,97 @@ main{display:block}
 @keyframes in-ca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
 @keyframes in-er{from{opacity:0;transform:translateX(-18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
 @media (prefers-reduced-motion:reduce){#sim,#rite{display:none!important}.app[class*="in-"] *{animation:none!important}}
+
+/* ===== round 5: the Choosing Ceremony, one per faction ===== */
+#cer{position:fixed;inset:0;z-index:65;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(120% 80% at 50% 50%,#121214 0,#000 70%);color:#fff}
+#cer::before{content:"";position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cer::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px #000}
+#cer.out{animation:cer-out 500ms ease forwards}
+@keyframes cer-out{to{opacity:0;filter:blur(8px)}}
+#cer .cer-in{position:relative;width:100%;height:100%;display:grid;place-items:center}
+#cer.on .cer-in{animation:cer-shake 380ms steps(5) .55s}
+@keyframes cer-shake{0%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}100%{transform:none}}
+#cer .cer-drop{position:absolute;left:50%;top:50%;width:14px;height:20px;margin:-10px 0 0 -7px;background:#8f0a1e;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+ box-shadow:inset -2px -3px 3px rgba(0,0,0,.45),0 0 12px rgba(160,10,30,.6);opacity:0;transform:translateY(-60vh)}
+#cer.on .cer-drop{animation:cer-drop .55s cubic-bezier(.55,0,1,.6) forwards}
+@keyframes cer-drop{0%{opacity:1;transform:translateY(-60vh) scaleY(1.3)}96%{opacity:1;transform:translateY(0) scaleY(1.3)}100%{opacity:0;transform:scale(2.4,.3)}}
+#cer .cer-fx{position:absolute;inset:0}
+#cer .cer-fx>*{position:absolute;display:block}
+#cer .cer-symw{position:relative;z-index:2;margin-top:-90px}
+#cer .cer-sym{width:150px;height:150px;fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent))}
+#cer.on .cer-sym circle{animation:draw .9s cubic-bezier(.6,0,.2,1) .7s forwards}
+#cer.on .cer-sym path{animation:draw 1s cubic-bezier(.6,0,.2,1) .95s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#cer .cer-name{position:absolute;z-index:2;top:calc(50% + 40px);margin:0;font:800 46px/1 var(--w-display,system-ui);letter-spacing:.16em;text-transform:uppercase;color:#fff;
+ text-shadow:0 0 30px color-mix(in srgb,var(--c) 80%,transparent),2px 2px 0 rgba(0,0,0,.6);opacity:0;padding-left:.16em}
+#cer.on .cer-name{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) 1.55s forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6);filter:blur(10px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none}}
+#cer .cer-sub{position:absolute;z-index:2;top:calc(50% + 100px);margin:0;font:600 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--c);opacity:0}
+#cer.on .cer-sub{animation:wel-fadein .6s ease 2s forwards}
+/* Abnegation: grey stones fall and settle, heavy and humble */
+#cer.f-abnegation{background:radial-gradient(120% 80% at 50% 55%,#2c2c2e 0,#0a0a0a 70%)}
+#cer.f-abnegation .cer-fx b{left:calc(50% + var(--x));top:calc(50% + 150px + var(--y));width:var(--s);height:calc(var(--s)*.78);margin-left:calc(var(--s)/-2);
+ border-radius:46% 54% 42% 58%/55% 45% 55% 45%;background:radial-gradient(circle at 34% 30%,#c7c7cc,#636366 45%,#2c2c2e 85%);box-shadow:inset -3px -4px 5px rgba(0,0,0,.55),0 4px 6px rgba(0,0,0,.6);
+ transform:translateY(-120vh) rotate(var(--r))}
+#cer.on.f-abnegation .cer-fx b{animation:stone .75s cubic-bezier(.55,0,1,.45) var(--d) forwards}
+@keyframes stone{82%{transform:translateY(0) rotate(0)}90%{transform:translateY(-7px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+#cer.f-abnegation .dust{left:50%;top:calc(50% + 150px);width:320px;height:60px;margin-left:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(174,174,178,.45),transparent);opacity:0}
+#cer.on.f-abnegation .dust{animation:dust 1.4s ease-out 1s forwards}
+@keyframes dust{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.6,1.2) translateY(-20px)}}
+/* Amity: soil bursts up, the tree grows, warm embers drift on the air */
+#cer.f-amity{background:radial-gradient(120% 80% at 50% 60%,color-mix(in srgb,var(--c) 30%,#1a0d06) 0,#070302 70%)}
+#cer.f-amity .cer-fx b{left:50%;top:50%;width:var(--s);height:var(--s);border-radius:40%;background:#5a3a22;box-shadow:inset -1px -2px 2px rgba(0,0,0,.5);opacity:0}
+#cer.on.f-amity .cer-fx b{animation:soil 1.1s cubic-bezier(.2,.6,.4,1) var(--d) forwards}
+@keyframes soil{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(calc(var(--dx)*1.3),calc(var(--dy)*-.4 + 120px))}}
+#cer.f-amity .cer-fx u{left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(#ffe39a,color-mix(in srgb,var(--c) 80%,#ffb347));box-shadow:0 0 10px #ffb347;opacity:0}
+#cer.on.f-amity .cer-fx u{animation:ember 3s ease-out var(--d) forwards}
+@keyframes ember{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(var(--w),-75vh)}}
+/* Candor: the glass cracks, flashes white and shatters into black and white shards */
+#cer.f-candor .crack{left:0;top:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #fff)}
+#cer.on.f-candor .crack path{animation:draw .25s linear .55s forwards,fade .4s ease .95s forwards}
+@keyframes fade{to{opacity:0}}
+#cer.f-candor .flash{inset:0;background:#fff;opacity:0}
+#cer.on.f-candor .flash{animation:flash .5s ease-out .85s}
+@keyframes flash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+#cer.f-candor .cer-fx b{left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);clip-path:polygon(var(--p));background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.55));opacity:0}
+#cer.f-candor .cer-fx b.k{background:linear-gradient(135deg,#3a3a3c,#000);outline:1px solid #fff}
+#cer.on.f-candor .cer-fx b{animation:shard 1.2s cubic-bezier(.1,.7,.3,1) .9s forwards}
+@keyframes shard{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6)}}
+#cer.f-candor .cer-sym{stroke:#fff;filter:drop-shadow(0 0 12px var(--c))}
+/* Erudite: the drop hits water, ripples spread, a faint lattice of knowledge */
+#cer.f-erudite{background:radial-gradient(120% 80% at 50% 55%,color-mix(in srgb,var(--c) 26%,#020611) 0,#000 72%)}
+#cer.f-erudite .cer-fx b{left:50%;top:50%;width:40px;height:16px;margin:-8px 0 0 -20px;border-radius:50%;border:2px solid var(--c);opacity:0;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+#cer.on.f-erudite .cer-fx b{animation:ripple 1.8s cubic-bezier(.2,.6,.3,1) var(--d) forwards}
+@keyframes ripple{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(11)}}
+#cer.f-erudite .cer-fx u{left:50%;top:50%;width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:color-mix(in srgb,var(--c) 70%,#fff);opacity:0}
+#cer.on.f-erudite .cer-fx u{animation:splash .8s cubic-bezier(.2,.6,.5,1) var(--d) forwards}
+@keyframes splash{0%{opacity:1;transform:none}50%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(calc(var(--dx)*1.2),40px)}}
+#cer.f-erudite .grid{inset:0;opacity:0;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c) 22%,transparent) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent) 0 1px,transparent 1px 32px);
+ -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+#cer.on.f-erudite .grid{animation:wel-fadein 1.4s ease .9s forwards}
+/* the emblem on the reveal card */
+#welcome .wel-sym .sym{width:56px;height:56px;margin-bottom:4px;fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 60%,transparent));animation:wel-fadein .6s ease both}
+#welcome .wel-tm{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+/* ===== faction accents across the app ===== */
+.app{--blue:var(--me);isolation:isolate;position:relative}
+.app::before{content:"";position:fixed;inset:0 0 auto 0;height:360px;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 50% 0,color-mix(in srgb,var(--me,#000) 20%,transparent),transparent 70%)}
+.app .hero{position:relative}
+.app .hero-symw{position:absolute;top:14px;right:14px;z-index:3}
+.app .hero-sym{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--me)) drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.app .hero #heroEye{color:var(--me)}
+.app .lt::after{content:"";display:block;width:28px;height:3px;margin-top:6px;border-radius:2px;background:var(--me)}
+.app ::selection{background:color-mix(in srgb,var(--me) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){#cer{display:none!important}}
+#cer .cer-name{font-size:clamp(30px,9.4vw,46px);letter-spacing:.12em;padding-left:.12em;white-space:nowrap}
 </style>
 
 </head>
 <body>
 <div id="welcome" class="wel" hidden>
   <div id="confetti" aria-hidden="true"></div>
+  <div id="cer" aria-hidden="true" hidden><div class="cer-in"><i class="cer-drop"></i><div class="cer-fx"></div><div class="cer-symw"></div><p class="cer-name"></p><p class="cer-sub"></p></div></div>
   <div id="sim" aria-hidden="true" hidden><div class="sim-in"><p class="sim-k">Aptitude test</p><p class="sim-t" id="simT"></p><span class="sim-bar"><i></i></span></div></div>
   <div class="wel-photo"><img src="house.jpg" width="1270" height="1796" alt="North Cadbury Court from the lawn, with the terrace steps" fetchpriority="high" decoding="async"></div>
   <div class="wel-ext" aria-hidden="true"><img src="house.jpg" alt="" decoding="async"></div>
@@ -928,7 +1013,7 @@ main{display:block}
     <div class="wel-reveal" id="step2" hidden aria-live="polite">
       <div class="wel-card">
         <p class="wel-yn" id="revName"></p>
-        <p class="wel-tm" id="revTeam"></p>
+        <div class="wel-sym" id="revSym"></div><p class="wel-tm" id="revTeam"></p>
       </div>
       <div id="revRest" class="wel-rest">
         <p class="wel-note">Faction before blood. Find your faction now: you race together, and only one faction wins.</p>
@@ -953,7 +1038,7 @@ main{display:block}
 <main>
 <div class="page" id="overview">
   <section class="suit" id="suitBox" hidden><p class="suit-k">Specially selected</p><h2>Go grab your bathing suit</h2><p>Your faction picked you for the Boob Luge &amp; Beer Dive at the pool. Change before the race starts and be on the pool deck before the baton reaches you. Dauntless would be proud</p><a href="#s12">See the pool rules</a></section>
-  <div class="hero">
+  <div class="hero"><div class="hero-symw" id="heroSym" aria-hidden="true"></div>
     <div class="hero-ph"><img src="aerial.jpg" alt="North Cadbury Court and its lawns from above" fetchpriority="high"></div>
     <p class="eyebrow" id="heroEye">The Race</p>
     <h2 id="heroLine"></h2>
@@ -1221,21 +1306,37 @@ const confetti=c=>{const box=$('confetti');if(matchMedia('(prefers-reduced-motio
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const GLY='!<>-_/[]{}=+*^?#%01ABCDEFGHJKLMNPQRSTUVWXYZ';
 const scramble=(el,txt,ms=600)=>new Promise(res=>{const t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+const SYM={Abnegation:'M30 74c8-4 14-12 20-18 4-4 10-4 13 0l11 12M90 46c-8 4-14 12-20 18-4 4-10 4-13 0L46 52M38 82l10-10M82 38 72 48M34 58c6-10 16-16 26-16M86 62c-6 10-16 16-26 16',
+ Amity:'M60 102V58M60 80 42 64M60 72l20-18M60 62 48 44M60 60l12-24M42 64c-10 0-18-8-18-18 0-12 10-20 20-18M80 54c10 2 18-6 18-16 0-12-12-20-22-16M48 44c-2-12 6-22 12-22s14 10 12 22M30 102h60',
+ Candor:'M60 24v74M40 98h40M28 40h64M60 32a5 5 0 1 0 .1 0M28 40 16 66M28 40l12 26M14 66c4 8 24 8 28 0M92 40 80 66M92 40l12 26M78 66c4 8 24 8 28 0',
+ Erudite:'M14 60c14-22 30-32 46-32s32 10 46 32c-14 22-30 32-46 32S28 82 14 60ZM60 44a16 16 0 1 0 .1 0M60 54a6 6 0 1 0 .1 0M60 92v12M44 88l-6 10M76 88l6 10'};
+const SUB={Abnegation:'Faction of the selfless',Amity:'Faction of the peaceful',Candor:'Faction of the honest',Erudite:'Faction of the intelligent'};
+const symSvg=(t,cls='sym')=>SYM[t]?`<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="1"/><path d="${SYM[t]}" pathLength="1"/></svg>`:'';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const FX={
+ abnegation:()=>Array.from({length:18},(_,i)=>{const s=rnd(16,38);return `<b style="--x:${rnd(-110,110).toFixed(0)}px;--y:${(rnd(0,26)-(i%3)*s*.6).toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${rnd(-180,180).toFixed(0)}deg;--d:${(.5+i*.045).toFixed(2)}s"></b>`}).join('')+'<em class="dust"></em>',
+ amity:()=>Array.from({length:26},()=>`<b style="--dx:${rnd(-150,150).toFixed(0)}px;--dy:${rnd(-190,-60).toFixed(0)}px;--s:${rnd(4,10).toFixed(0)}px;--d:${rnd(.52,.62).toFixed(2)}s"></b>`).join('')+Array.from({length:22},()=>`<u style="--x:${rnd(5,95).toFixed(0)}%;--s:${rnd(3,7).toFixed(0)}px;--d:${rnd(.6,2).toFixed(2)}s;--w:${rnd(-30,30).toFixed(0)}px"></u>`).join(''),
+ candor:()=>{let c='<svg class="crack" viewBox="-200 -200 400 400" preserveAspectRatio="xMidYMid slice">';for(let i=0;i<11;i++){let a=i/11*Math.PI*2+rnd(-.2,.2),x=0,y=0,d='M0 0';for(let k=1;k<=5;k++){const r=k*48;a+=rnd(-.25,.25);x=Math.cos(a)*r;y=Math.sin(a)*r;d+=`L${x.toFixed(0)} ${y.toFixed(0)}`}c+=`<path d="${d}" pathLength="1"/>`}c+='</svg><em class="flash"></em>';
+  return c+Array.from({length:24},(_,i)=>{const a=rnd(0,Math.PI*2),r=rnd(160,420);return `<b class="${i%2?'k':''}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--r:${rnd(-260,260).toFixed(0)}deg;--s:${rnd(18,52).toFixed(0)}px;--p:${['50% 0,100% 100%,0 70%','0 0,100% 30%,40% 100%','20% 0,100% 50%,0 100%'][i%3]}"></b>`}).join('')},
+ erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
+const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
+  o.querySelector('.cer-fx').innerHTML=FX[f]();o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
+  void o.offsetWidth;o.className='on f-'+f;await wait(2900);if(!live())return;o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
   $('step2').style.setProperty('--c',c);
   const nm=shared(p)?p:first(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revRest').hidden=true;
+  $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revSym').innerHTML='';$('revRest').hidden=true;
   $('revMatesH').setAttribute('aria-expanded','false');
   const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
-  const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revRest').hidden=false;confetti(c);$('revGo').focus({preventScroll:true})};
+  const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revSym').innerHTML=symSvg(t);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})};
   if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
-    for(const line of ['Running simulation',`Subject: ${nm}`,'Reading your fears','Choosing Ceremony']){if(!live())return;st.dataset.t=line;await scramble(st,line,300);await wait(200)}
+    for(const line of ['Running simulation',`Subject: ${nm}`,'Choosing Ceremony']){if(!live())return;st.dataset.t=line;await scramble(st,line,300);await wait(200)}
     if(!live())return;sim.className='on out';await wait(460);sim.hidden=true;sim.className='';if(!live())return;
-    $('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');await wait(420);if(!live())return;
-    const tm=$('revTeam');tm.classList.add('gl');await scramble(tm,t,700);tm.classList.remove('gl');if(!live())return;
-    confetti(c);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
+    await ceremony(t,c,live);if(!live())return;
+    $('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
+    $('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
   $('revLegs').innerHTML=L.map(n=>`<li>${burn(n)}<b>${esc(S[n-1][1])}</b></li>`).join('');
   $('revMates').innerHTML=mates.map(x=>`<li>${esc(x)}</li>`).join('');
   $('revGo').dataset.p=p;
@@ -1247,7 +1348,7 @@ $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[
   setTimeout(()=>{save(p);enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
-$('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
+$('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
 $('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus()});
@@ -1332,6 +1433,7 @@ const enter=()=>{const t=TEAMOF[me];
   document.documentElement.style.setProperty('--me',col(t));
   $('meBtn').innerHTML=me?`<i class="sw" style="--c:${col(t)}"></i><span>${esc(me)}</span>`:'<span>Find your name</span>';
   $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${first(me)}? Back to the start`:'Find your name';
+  $('heroSym').innerHTML=t?symSvg(t,'hero-sym'):'';document.documentElement.dataset.f=t?t.toLowerCase():'';
   shownTeam=null;renderOverview();renderTeams();renderStations();renderRain();
   $('welcome').hidden=true;$('app').hidden=false;open(location.hash);$('meBtn').focus({preventScroll:true});
 };
