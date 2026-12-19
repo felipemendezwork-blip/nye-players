@@ -1193,7 +1193,7 @@ const renderTeams=()=>{const t=shownTeam||TEAMOF[me]||teams[0][0];
   const L=p=>legs(DRY,p);
   $('teamHead').innerHTML=`<i class="sw" style="--c:${col(t)}"></i><h2>${t}</h2><span>${ROSTER[t].length} initiates${t===TEAMOF[me]?' · your faction':''}</span>`;
   $('teamRoster').innerHTML=[...ROSTER[t]].sort((a,b)=>(b===me)-(a===me)||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}">${esc(p)}${p===me?' <span class="you">You</span>':''}</li>`).join('');
-  $('teamList').innerHTML=[...ROSTER[t]].sort((a,b)=>(b===me)-(a===me)||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}"><div class="pn"><b>${esc(p)}</b>${p===me?'<span class="you">You</span>':''}</div><div class="pl">${L(p).map(n=>`<a href="#s${n}">${burn(n)}${p===me?ico(n):''}${esc(S[n-1][1])}</a>`).join('')}</div></li>`).join('');
+  $('teamList').innerHTML=[...ROSTER[t]].sort((a,b)=>(Math.min(...L(a))-Math.min(...L(b)))||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}"><div class="pn"><b>${esc(p)}</b>${p===me?'<span class="you">You</span>':''}</div><div class="pl">${[...L(p)].sort((x,y)=>x-y).map(n=>`<a href="#s${n}">${burn(n)}${p===me?ico(n):''}${esc(S[n-1][1])}</a>`).join('')}</div></li>`).join('');
 };
 $('teamPick').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b){shownTeam=b.dataset.t;renderTeams()}});
 
