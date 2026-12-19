@@ -982,6 +982,17 @@ main{display:block}
 .app ::selection{background:color-mix(in srgb,var(--me) 45%,transparent)}
 @media (prefers-reduced-motion:reduce){#cer{display:none!important}}
 #cer .cer-name{font-size:clamp(30px,9.4vw,46px);letter-spacing:.12em;padding-left:.12em;white-space:nowrap}
+
+/* ===== Liquid Glass layer (WebGL refraction) ===== */
+.lg-layer{position:absolute!important;inset:0;padding:0!important;gap:0!important;z-index:-1;pointer-events:none;border-radius:inherit}
+.lg-layer canvas{box-shadow:none!important;border-radius:inherit!important}
+.lg{isolation:isolate;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important}
+.lg:not(.wel-search){box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.35)!important}
+#welcome .wel-search.lg{border-radius:18px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.14)}
+#welcome .wel-search.lg #who{background-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.lg>:not(.lg-layer){position:relative}
+.tabbar.lg>:not(.lg-layer){position:relative;z-index:1}
+.app .hero #heroEye{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6);filter:brightness(1.25)}
 </style>
 
 </head>
@@ -1351,7 +1362,7 @@ $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribu
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
-$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus()});
+$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();LG.refresh()});
 $('switchBtn').addEventListener('click',()=>$('meBtn').click());
 
 // ---- Highlight helpers ----
@@ -1360,7 +1371,7 @@ const light=(svg,L,c)=>{svg.querySelectorAll('.mk').forEach(m=>{const n=+m.getAt
   const on=L.includes(n);m.classList.toggle('dim',!on);m.classList.toggle('me',on);ci.setAttribute('fill',on?c:ci.dataset.f);
   if(on){m.querySelector('circle').insertAdjacentHTML('afterend',`<circle class="halo" r="20" fill="none" stroke="#fff3cf" stroke-width="5"/><circle class="halo" r="20" fill="none" stroke="${c}" stroke-width="2.5"/>`);m.parentNode.appendChild(m)}})};
 const rivals=(plan,n,t)=>teams.filter(([x])=>x!==t).map(([x])=>[x,plan[x][n]||[]]);
-const crew=(plan,n,p)=>`<dl class="crew">${teams.map(([x,c])=>{const w=plan[x][n]||[];return `<div class="${x===TEAMOF[p]?'mine':''}" style="--c:var(--${c})"><dt><i class="sw"></i>${x}</dt><dd>${w.length?w.map(q=>q===p?`<mark>${esc(q)} (you)</mark>`:esc(q)).join(', '):`No one from ${x} on this one`}</dd></div>`}).join('')}</dl>`;
+const crew=(plan,n,p)=>`<dl class="crew">${teams.map(([x,c])=>{const w=plan[x][n]||[];return `<div class="${x===TEAMOF[p]?'mine':''}" style="--c:${HEX[c]}"><dt><i class="sw"></i>${x}</dt><dd>${w.length?w.map(q=>q===p?`<mark>${esc(q)} (you)</mark>`:esc(q)).join(', '):`No one from ${x} on this one`}</dd></div>`}).join('')}</dl>`;
 
 // ---- Overview ----
 const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
@@ -1381,7 +1392,7 @@ const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
 // ---- Teams ----
 let shownTeam=null;
 const renderTeams=()=>{const t=shownTeam||TEAMOF[me]||teams[0][0];
-  $('teamPick').innerHTML=teams.map(([x,c,n])=>`<button class="f tp" style="--c:var(--${c})" data-t="${x}" aria-pressed="${x===t}"><i class="sw"></i>${x}<small>${ROSTER[x].length}</small></button>`).join('');
+  $('teamPick').innerHTML=teams.map(([x,c,n])=>`<button class="f tp" style="--c:${HEX[c]}" data-t="${x}" aria-pressed="${x===t}"><i class="sw"></i>${x}<small>${ROSTER[x].length}</small></button>`).join('');
   const L=p=>legs(DRY,p);
   $('teamHead').innerHTML=`<i class="sw" style="--c:${col(t)}"></i><h2>${t}</h2><span>${ROSTER[t].length} initiates${t===TEAMOF[me]?' · your faction':''}</span>`;
   $('teamRoster').innerHTML=[...ROSTER[t]].sort((a,b)=>(b===me)-(a===me)||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}">${esc(p)}${p===me?' <span class="you">You</span>':''}</li>`).join('');
@@ -1413,6 +1424,7 @@ const open=hash=>{
   const id=st?'stations':pages.some(p=>'#'+p.id===hash)?hash.slice(1):'overview';
   pages.forEach(p=>p.hidden=p.id!==id);
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const tb=document.querySelector('.tabbar');tb.style.setProperty('--i',Math.max(0,[...tb.querySelectorAll('a')].findIndex(x=>x.hasAttribute('aria-current'))))}
+  LG.refresh();
   {const cur=document.querySelector('.tabbar a[aria-current] span');if(cur){$('largeTitle').textContent=cur.textContent;$('inlineTitle').textContent=cur.textContent}}
   document.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));
   if(st){if(onlyMine&&!legs(DRY,me).includes(+hash.slice(2))){onlyMine=false;renderStations()}const x=$(hash.slice(1));x.classList.add('on');x.scrollIntoView()}else scrollTo(0,0);
@@ -1439,9 +1451,25 @@ const enter=()=>{const t=TEAMOF[me];
   $('welcome').hidden=true;$('app').hidden=false;open(location.hash);$('meBtn').focus({preventScroll:true});
 };
 whoList.hidden=true;
+/* Liquid Glass (dashersw/liquid-glass-js): real WebGL refraction of the page behind the search field, back button, player pill and tab bar.
+   The plain CSS glass stays until a shape's WebGL is ready, and stays for good where WebGL or html2canvas is missing. */
+window.glassControls={edgeIntensity:.022,rimIntensity:.07,baseIntensity:.012,edgeDistance:.16,rimDistance:.9,baseDistance:.1,cornerBoost:.02,rippleEffect:.08,blurRadius:6};
+const LG={items:[],
+ ok(){return !!(window.Container&&window.html2canvas)&&!matchMedia('(prefers-reduced-transparency: reduce)').matches&&!!document.createElement('canvas').getContext('webgl')},
+ add(el,type,tint=.16){if(!el||el.dataset.lg)return;el.dataset.lg=type;if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const c=new Container({type,borderRadius:parseFloat(getComputedStyle(el).borderTopLeftRadius)||18,tintOpacity:tint});c.element.classList.add('lg-layer');el.prepend(c.element);c.host=el;this.items.push(c);
+  const t0=Date.now(),wait=()=>{if(c.webglInitialized){el.classList.add('lg');c.render&&c.render()}else if(Date.now()-t0<15000)setTimeout(wait,120)};wait()},
+ refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{const v=this.v=(this.v||0)+1;
+  html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
+  .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>{})},350)},
+ init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add($('meBtn'),'pill',.18);this.add(document.querySelector('.tabbar'),'pill',.2);
+  addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
+addEventListener('load',()=>LG.init());
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
 </script>
+<script src="lib/html2canvas.min.js" defer></script>
+<script src="lib/liquid-glass.js" defer></script>
 </body>
 </html>
