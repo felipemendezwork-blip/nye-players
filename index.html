@@ -2,21 +2,14 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>NYE Color Olympics</title>
-<link rel="artifact-thumbnail" href="thumb.png">
-<meta property="og:title" content="NYE Cadbury Relay">
-<meta property="og:description" content="15 stations, 4 teams, 67 runners. New Year's Eve at North Cadbury Court.">
-<meta property="og:image" content="https://felipemendezwork-blip.github.io/nye-color-olympics/thumb.png">
-<meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
-<meta property="og:url" content="https://felipemendezwork-blip.github.io/nye-color-olympics/">
-<meta name="twitter:card" content="summary_large_image">
-<meta name="claude:search" content="A phone-friendly guide to a four-team New Year's Eve relay party, with the course, every station's rules, the prep timeline, the budget and swap ideas. Readers switch between seven tabs, including a sketch map of the course, see each team's roster and mock station assignments, tap a station on the course timeline and filter by drink, spicy, food, physical or task. Dark graphite panels like a video editor, with a coloured track per team. Also called a beer olympics or color war run sheet.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#000000">
+<title>NYE Color Olympics: Players</title>
 <style>
 :root{color-scheme:dark;--bg:#0f0f10;--pane:#151516;--head:#19191b;--raised:#232325;--raised-2:#2b2b2e;--line:rgba(237,237,237,.08);--line-2:rgba(237,237,237,.14);--ink:#ededed;--ink-2:#a1a1a6;--ink-3:#8c8c92;
 --red:#e5484d;--blue:#3e7bfa;--green:#30a46c;--yellow:#f5c84c;--purple:#8e6cf0;
 --drink:#e8a05c;--spicy:#f0899f;--food:#b5c96a;--physical:#5cc4c0;--task:#b4b4bb;
---font:-apple-system,"SF Pro Text",BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Roboto Mono",monospace;--ease:cubic-bezier(.22,1,.36,1)}
+--font:"Figtree",-apple-system,"SF Pro Text",BlinkMacSystemFont,Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,"Roboto Mono",monospace;--ease:cubic-bezier(.22,1,.36,1)}
 *{box-sizing:border-box;min-width:0}
 html{scroll-padding-top:64px}
 body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.5 var(--font);-webkit-font-smoothing:antialiased;overflow-x:clip}
@@ -196,148 +189,936 @@ footer{color:var(--ink-3);font-size:14px;padding:16px 8px}
 footer a{color:var(--ink)}
 @media(prefers-reduced-motion:reduce){*{transition:none!important}}
 @media print{nav{display:none}.page[hidden]{display:grid!important}}
+
+/* ---- player app ---- */
+.stripe{display:flex;height:6px}.stripe i{flex:1}
+.wel{min-height:100vh;min-height:100dvh;position:relative;overflow:hidden;background:radial-gradient(120% 60% at 50% 0%,#1d1a12 0%,var(--bg) 60%)}
+.wel-in{max-width:560px;margin:0 auto;padding:40px 20px 48px;display:grid;gap:20px;position:relative;z-index:1}
+.eyebrow{font:500 13px/1 var(--mono);color:#f3cf7a;letter-spacing:.02em}
+.big{font-family:Georgia,"Times New Roman",serif;font-size:44px;line-height:1.02;font-weight:600;padding:0;letter-spacing:-.01em}
+.big em{font-style:normal;color:#f3cf7a}
+.sub1{font-size:17px;line-height:1.5;color:var(--ink-2);max-width:32em}
+.pick{display:grid;gap:8px}
+.pick label{font-size:20px;font-weight:500}
+.pick input{font:inherit;font-size:17px;min-height:52px;padding:0 16px;border-radius:12px;border:1px solid var(--line-2);background:var(--raised);color:var(--ink)}
+.pick input:focus{outline:2px solid #f3cf7a;outline-offset:1px}
+#whoList{display:grid;gap:2px;max-height:52vh;overflow:auto;border:1px solid var(--line);border-radius:12px;background:var(--pane);padding:4px}
+#whoList .nm{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;text-align:left;font-size:16px}
+#whoList .nm:is(:hover,:focus-visible){background:var(--raised-2)}
+#whoList .none{padding:12px;color:var(--ink-3)}
+.reveal{display:grid;gap:16px;padding:24px 20px;border-radius:16px;background:color-mix(in srgb,var(--c) 18%,var(--pane));border:1px solid color-mix(in srgb,var(--c) 55%,transparent);animation:pop .5s var(--ease) both}
+@keyframes pop{from{opacity:0;transform:translateY(12px) scale(.98)}to{opacity:1;transform:none}}
+.reveal-rest{display:grid;gap:16px;animation:pop .5s var(--ease) both}
+.reveal .yn{font-size:18px;color:var(--ink-2)}
+.reveal .tm{font-family:Georgia,serif;font-size:48px;line-height:1;font-weight:600;color:var(--c)}
+.reveal h3{font-size:14px;font-weight:500;color:var(--ink-2)}
+.reveal ol{display:grid;gap:6px}.reveal ol li{display:flex;align-items:center;gap:10px;font-size:16px}.reveal ol b{font-weight:500}
+.mates{display:flex;flex-wrap:wrap;gap:6px}.mates li{padding:4px 10px;border-radius:999px;background:color-mix(in srgb,var(--c) 22%,transparent);font-size:14px}
+.go{min-height:52px;border:0;border-radius:12px;background:var(--c);color:#111;font-size:17px;font-weight:600}
+.link{background:none;border:0;color:var(--ink-2);text-decoration:underline;text-underline-offset:3px;justify-self:start;padding:8px 0}
+#confetti{position:absolute;inset:0;pointer-events:none;z-index:2;overflow:hidden}
+#confetti i{position:absolute;top:-12px;width:8px;height:12px;border-radius:2px;animation:fall linear both}
+@keyframes fall{to{transform:translateY(110vh) translateX(30px) rotate(540deg)}}
+.top{display:flex;align-items:center;gap:8px;padding:12px 8px 4px}
+.top h1{flex:1;padding:0;font-family:Georgia,serif;font-size:18px}
+.mechip{display:flex;align-items:center;gap:8px;min-height:40px;padding:0 12px;border-radius:999px;border:1px solid var(--line-2);background:var(--raised);font-size:14px;font-weight:500}
+.mechip small{color:var(--ink-3);font-weight:400}
+.hero{padding:24px 12px 20px;border-radius:12px;background:linear-gradient(180deg,color-mix(in srgb,var(--me) 16%,var(--pane)),var(--pane));border:1px solid var(--line)}
+.hero h2{font-family:Georgia,serif;font-size:30px;line-height:1.1;font-weight:600;margin:10px 0 10px;text-wrap:balance}
+.hero p.s{color:var(--ink-2);font-size:16px;max-width:36em}
+.myst{display:grid;grid-template-columns:40px 1fr;gap:4px;text-decoration:none;align-items:start}
+.myst b{font-weight:500;font-size:16px;display:block}.myst small{display:block;color:var(--ink-2);font-size:14px}.myst .vs{color:var(--ink-3);margin-top:2px}
+.myst .burn,.mine-list .burn{background:var(--me);color:#111}
+.mapkey{display:flex;align-items:center;gap:6px}
+#mapSvg .mk.dim,#rainSvg .mk.dim{opacity:1}
+.rules li{display:grid;grid-template-columns:32px 1fr;gap:4px;padding:12px;border-top:1px solid var(--line)}.rules li:first-child{border-top:0}
+.rules b{font-weight:500;display:block}.rules p{color:var(--ink-2)}
+.rules .n{font-family:Georgia,serif;font-size:20px;color:#f3cf7a;line-height:1.2}
+.route a.on b{color:var(--c);font-weight:500}.route a.on .burn{background:var(--c);color:#111}
+.you{font-size:12px;font-weight:600;color:#111;background:var(--c,var(--me));border-radius:4px;padding:1px 6px}
+.faq details{border-top:1px solid var(--line);padding:0 12px}.faq details:first-child{border-top:0}
+.faq summary{font-weight:500}.faq p{color:var(--ink-2);padding:0 0 14px 18px}
+#teamList li{display:grid;gap:6px;padding:12px;border-top:1px solid var(--line)}#teamList li:first-child{border-top:0}
+#teamList li.me{background:color-mix(in srgb,var(--c) 16%,transparent);box-shadow:inset 3px 0 0 var(--c)}
+.pn{display:flex;align-items:center;gap:8px}.pn b{font-weight:500}
+.pl{display:flex;flex-wrap:wrap;gap:6px 12px}.pl a{display:flex;align-items:center;gap:6px;color:var(--ink-2);text-decoration:none;font-size:14px}
+#teamList li.me .burn{background:var(--c);color:#111}
+.st.mine{box-shadow:inset 3px 0 0 var(--c);background:color-mix(in srgb,var(--c) 10%,transparent)}
+.st.mine>.burn{background:var(--c);color:#111}
+.flag{font:600 12px/1 var(--mono);color:var(--c);margin-bottom:6px}
+.whohd{grid-column:1/-1;font-size:13px;color:var(--ink-3);margin-top:12px}
+.crew>div.mine{box-shadow:inset 0 0 0 1px var(--c)}
+.crew dt .sw{background:var(--c)}
+.crew mark{background:var(--c);color:#111;border-radius:3px;padding:0 3px}
+.st.mine.on{box-shadow:inset 0 0 0 2px var(--c)}
+#whoList{max-height:40vh}
+.mechip,.route a,.pl a,.link{min-height:44px}
+.pl a{align-items:center}
+.flag{color:color-mix(in srgb,var(--c) 70%,#fff)!important}
+@media(prefers-reduced-motion:reduce){*{animation:none!important}}
+.rainme{padding:12px;display:grid;gap:8px}.rainme .trade{color:#f3cf7a}
+/* restyle: Literata + Figtree (taste-skill deal), venue photographs, hover and press layer */
+body{font-family:var(--font)}
+.big,.reveal .tm,.hero h2,.top h1,.rules .n{font-family:"Literata",Georgia,serif;font-weight:500;letter-spacing:-.015em}
+.big{font-size:clamp(40px,11vw,60px);line-height:1}
+.eyebrow{font:500 14px/1.2 var(--font);letter-spacing:0}
+.flag{font-family:var(--font)}
+.wel-photo{position:relative;height:min(46vh,420px);margin:0 0 -120px;overflow:hidden}
+.wel-photo img,.hero-ph img,.band img{display:block;width:100%;height:100%;object-fit:cover}
+.wel-photo img{object-position:50% 30%;animation:settle 1.4s var(--ease) both}
+.wel-photo::after,.hero-ph::after,.band::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(15,15,16,.1) 0%,rgba(15,15,16,.35) 45%,var(--bg) 100%)}
+@keyframes settle{from{transform:scale(1.06);opacity:.4}to{transform:none;opacity:1}}
+.wel-in>*{animation:rise .7s var(--ease) both}.wel-in>:nth-child(2){animation-delay:.12s}.wel-in>:nth-child(3){animation-delay:.24s}.wel-in>:nth-child(n+4){animation-delay:.36s}
+@keyframes rise{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.hero{position:relative;overflow:hidden;padding:150px 16px 20px;background:var(--pane)}
+.hero>:not(.hero-ph){position:relative;z-index:1}
+.hero-ph{position:absolute;inset:0 0 auto;height:230px}
+.hero-ph::after{background:linear-gradient(180deg,rgba(21,21,22,0) 20%,color-mix(in srgb,var(--me) 10%,var(--pane)) 92%)}
+.hero h2{font-size:clamp(30px,8vw,40px)}
+.app .page:not([hidden]) .hero>*{animation:rise .7s var(--ease) both}.hero>h2{animation-delay:.1s!important}.hero>.s{animation-delay:.2s!important}.hero>.stats,.hero>.relay{animation-delay:.3s!important}
+.band{position:relative;height:180px;border-radius:12px;overflow:hidden;margin-bottom:8px}
+.band span{position:absolute;left:16px;bottom:14px;z-index:1;font:500 26px/1.1 "Literata",Georgia,serif}
+.go,.mechip,#whoList .nm,.link{transition:transform .18s var(--ease),background-color .18s var(--ease),box-shadow .18s var(--ease)}
+.link{text-decoration:none;background:linear-gradient(currentColor,currentColor) 0 calc(100% - 10px)/100% 1px no-repeat}
+@media(hover:hover){.go:hover{transform:translateY(-2px);box-shadow:0 8px 24px -10px var(--c)}.mechip:hover{transform:translateY(-1px);background:var(--raised-2)}
+.link:hover{animation:draw .35s var(--ease)}.band:hover img,.hero:hover .hero-ph img{transform:scale(1.03)}#whoList .nm:hover{transform:translateX(2px)}}
+.band img,.hero-ph img{transition:transform .6s var(--ease)}
+@keyframes draw{from{background-size:0 1px}to{background-size:100% 1px}}
+.go:active,.mechip:active,#whoList .nm:active{transform:scale(.98)}
+/* ARCHE reference: full-bleed photo onboarding, heavy sans titles, accent dot, pill buttons, small skip link */
+.big,.reveal .tm,.hero h2,.top h1,.band span,.rules .n{font-family:"Archivo",var(--font);font-weight:800;letter-spacing:-.02em}
+.big{font-size:clamp(44px,13vw,68px);line-height:.95}
+.big .dot{display:inline-block;width:.16em;height:.16em;margin-left:.04em;border-radius:50%;background:var(--red);vertical-align:baseline}
+.big em{color:inherit}
+.wel{position:relative;min-height:100svh}
+.wel-photo{position:absolute;inset:0 0 auto;height:100svh;margin:0}
+.wel-photo img{object-position:50% 50%}
+.wel-photo::after{background:linear-gradient(180deg,rgba(15,15,16,.15) 0%,rgba(15,15,16,.55) 38%,rgba(15,15,16,.92) 62%,var(--bg) 100%)}
+.wel-in{padding-top:max(34svh,200px)}
+.eyebrow{color:#fff;opacity:.8;font-size:15px}
+.pick label{font:700 22px/1.2 "Archivo",var(--font)}
+.pick input{border-radius:999px;padding:0 22px;background:rgba(35,35,37,.85);backdrop-filter:blur(8px)}
+.go{border-radius:999px}
+.skip{justify-self:center;margin-top:8px;font-size:14px;color:var(--ink-2)}
+.hero h2{font-size:clamp(32px,9vw,44px);line-height:1}
+.top h1{font-size:20px}
+.band{height:220px}.band span{font-size:30px;line-height:.95;text-transform:uppercase;right:16px}
+.reveal .tm{font-size:54px;line-height:.95}
+.rules .n{color:var(--red)}
+/* Apple layer (dickwu/apple-design-skill, MIT): SF type, iOS dark palette, inset grouped content,
+   Liquid Glass only on the functional layer: top bar, tab bar, search field, player button */
+:root{--font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Inter",system-ui,sans-serif;--display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Inter",system-ui,sans-serif;
+ --bg:#000;--pane:#1c1c1e;--head:#1c1c1e;--raised:#2c2c2e;--raised-2:#3a3a3c;--line:rgba(84,84,88,.45);--line-2:rgba(84,84,88,.7);--ink:#fff;--ink-2:rgba(235,235,245,.68);--ink-3:rgba(235,235,245,.5);--ease:cubic-bezier(.32,.72,0,1);
+ --glass:rgba(40,40,44,.55);--glass-rim:inset 0 1px 0 rgba(255,255,255,.18),inset 0 0 0 .5px rgba(255,255,255,.12);--glass-shadow:0 8px 32px rgba(0,0,0,.35)}
+body{font:17px/1.47 var(--font);letter-spacing:-.022em}
+.big,.reveal .tm,.hero h2,.top h1,.band span,.rules .n,.pick label{font-family:var(--display);font-weight:700;letter-spacing:-.025em}
+.big{font-size:clamp(44px,12.5vw,64px);line-height:1.02}
+.band span{text-transform:none;font-size:28px;line-height:1.1}
+.eyebrow,.flag{font-family:var(--font)}
+.glass{background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);box-shadow:var(--glass-rim),var(--glass-shadow)}
+/* top bar: glass with scroll edge fade */
+.top{position:sticky;top:0;z-index:6;margin:0 -8px;padding:max(10px,env(safe-area-inset-top)) 16px 10px;background:rgba(0,0,0,.45);-webkit-backdrop-filter:blur(24px) saturate(1.6);backdrop-filter:blur(24px) saturate(1.6);border-bottom:.5px solid rgba(255,255,255,.08)}
+.top h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mechip{border:0;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:var(--glass-rim);font-size:15px;min-height:44px;padding:0 16px}
+/* floating tab bar */
+.tabbar{position:fixed;top:auto;height:auto;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;width:min(440px,calc(100% - 24px));margin:0;padding:6px;gap:0;display:grid;grid-template-columns:repeat(4,1fr);border:0;border-radius:999px;overflow:visible;
+ background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:var(--glass-rim),var(--glass-shadow)}
+.tabbar a{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:0 4px;border:0;margin:0;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink-2);transition:background-color .25s var(--ease),color .25s var(--ease)}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current]{color:var(--me,#fff);background:rgba(255,255,255,.12)}
+.app{padding-bottom:calc(96px + env(safe-area-inset-bottom))}
+/* inset grouped content */
+.page{gap:16px;padding-top:8px}
+.pane{border:0;border-radius:22px;background:var(--pane)}
+.ph{background:none;border:0;min-height:48px;padding:14px 16px 4px}
+.ph h2{font-family:var(--display);font-size:22px;font-weight:700;letter-spacing:-.02em}
+.ph span:not(.burn){font-size:14px}
+.rows>li{border-top:.5px solid var(--line);margin-left:16px;padding:12px 16px 12px 0}
+.hero{border:0;border-radius:26px;padding-top:170px}
+.hero-ph{height:250px}
+.band{border-radius:22px;height:220px}
+.f,.tp{border-radius:999px}
+.go{border-radius:999px;font-weight:600;font-size:17px;min-height:54px}
+/* welcome: clear glass over the photo */
+.wel-photo::after{background:linear-gradient(180deg,rgba(0,0,0,.05) 0%,rgba(0,0,0,.35) 36%,rgba(0,0,0,.88) 64%,#000 100%)}
+.pick input{min-height:54px;border:0;border-radius:999px;font-size:17px;padding:0 20px 0 48px;color:#fff;
+ background:rgba(120,120,128,.24) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23ebebf5' stroke-opacity='.7' stroke-width='2' stroke-linecap='round'%3E%3Ccircle cx='11' cy='11' r='7'/%3E%3Cpath d='m20 20-3.5-3.5'/%3E%3C/svg%3E") 18px 50%/20px no-repeat;
+ -webkit-backdrop-filter:blur(24px) saturate(1.8);backdrop-filter:blur(24px) saturate(1.8);box-shadow:var(--glass-rim),0 10px 30px rgba(0,0,0,.3)}
+.pick input::placeholder{color:rgba(235,235,245,.6)}
+.pick input:focus{outline:none;box-shadow:var(--glass-rim),0 0 0 3px rgba(255,255,255,.35)}
+#whoList{border:0;border-radius:22px;padding:6px;background:rgba(44,44,46,.6);-webkit-backdrop-filter:blur(28px) saturate(1.6);backdrop-filter:blur(28px) saturate(1.6);box-shadow:var(--glass-rim),var(--glass-shadow)}
+#whoList .nm{border-radius:14px;min-height:48px;font-size:17px}
+.reveal{border-radius:26px;border:0;box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--c) 45%,transparent)}
+@media(prefers-reduced-transparency:reduce){.glass,.top,.tabbar,.mechip,.pick input,#whoList{-webkit-backdrop-filter:none;backdrop-filter:none;background-color:#1c1c1e}}
+@media(prefers-contrast:more){.tabbar,.mechip,.pick input,#whoList{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}}
+
+/* ===== Apple blueprint build: shell, content, welcome (design agents) ===== */
+/* ==== SHELL: iOS 26 tokens, base type, nav bar + large title, floating tab bar, segmented controls ==== */
+:root{color-scheme:dark;
+ --font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --bg:#000;--bg-2:#1c1c1e;--bg-3:#2c2c2e;--bg-4:#3a3a3c;
+ --label:#fff;--label-2:rgba(235,235,245,.6);--label-3:rgba(235,235,245,.3);--label-4:rgba(235,235,245,.18);
+ --sep:rgba(84,84,88,.6);--fill:rgba(118,118,128,.24);--fill-2:rgba(120,120,128,.32);
+ --blue:#0091ff; /* iOS 26 dark system blue; also the Erudite team colour (JS HEX updated to match) */
+ --ease:cubic-bezier(.32,.72,0,1);--dur:420ms;--tap:160ms;
+ --margin:16px;--section-gap:24px;
+ --bar-h:44px;--tab-h:62px;--tab-bottom:max(20px,calc(env(safe-area-inset-bottom,0px) - 13px));
+ /* Liquid Glass, regular (functional layer only) */
+ --glass:rgba(38,38,43,.72);--glass-thick:rgba(32,32,36,.94);--glass-filter:saturate(180%) blur(28px);
+ --glass-rim:inset 0 .5px 0 rgba(255,255,255,.22),inset 0 0 0 .5px rgba(255,255,255,.10);
+ --glass-shadow:0 8px 32px rgba(0,0,0,.28);
+ --glass-sheen:linear-gradient(180deg,rgba(255,255,255,.07) 0%,rgba(255,255,255,.015) 34%,transparent 62%);
+ /* legacy names used by older rules, mapped onto the iOS palette */
+ --pane:var(--bg-2);--head:var(--bg-2);--raised:var(--bg-3);--raised-2:var(--bg-4);
+ --line:var(--sep);--line-2:rgba(84,84,88,.8);--ink:var(--label);--ink-2:var(--label-2);--ink-3:rgba(235,235,245,.45);
+ --me:var(--blue)}
+@media(min-width:390px){:root{--margin:20px}}
+
+html{background:var(--bg);-webkit-text-size-adjust:100%;text-size-adjust:100%;
+ scroll-padding-top:calc(env(safe-area-inset-top,0px) + var(--bar-h) + 12px);
+ scroll-padding-bottom:calc(var(--tab-h) + var(--tab-bottom) + 12px)}
+body{background:var(--bg);color:var(--label);font:400 17px/22px var(--font);letter-spacing:-.43px;
+ -webkit-font-smoothing:antialiased;-moz-osx-font-smoothing:grayscale;font-synthesis:none;font-feature-settings:"kern"}
+:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+button,a{-webkit-tap-highlight-color:transparent}
+
+/* ---- page container: 16px margins (<390), 20px (390+), clear of the floating tab bar ---- */
+.app{max-width:1136px;margin:0 auto;
+ padding:0 max(var(--margin),env(safe-area-inset-right,0px)) calc(var(--tab-h) + var(--tab-bottom) + 24px) max(var(--margin),env(safe-area-inset-left,0px))}
+main{display:block}
+.page{display:grid;gap:var(--section-gap);padding-top:0}
+
+/* ---- nav bar: transparent 44px row under the status bar, trailing glass capsule, inline title on scroll ---- */
+.top{position:sticky;top:0;z-index:20;display:flex;align-items:center;justify-content:flex-end;gap:8px;
+ height:calc(env(safe-area-inset-top,0px) + var(--bar-h));margin:0;padding:env(safe-area-inset-top,0px) 0 0;
+ background:none;-webkit-backdrop-filter:none;backdrop-filter:none;border:0}
+/* scroll-edge effect: soft blur + fade of content under the bar, only once something is under it */
+.top::before{content:"";position:absolute;z-index:-1;top:0;left:50%;width:100vw;margin-left:-50vw;height:calc(100% + 20px);pointer-events:none;
+ background:linear-gradient(180deg,rgba(0,0,0,.86) 0%,rgba(0,0,0,.62) 55%,rgba(0,0,0,0) 100%);
+ -webkit-backdrop-filter:blur(8px);backdrop-filter:blur(8px);
+ -webkit-mask-image:linear-gradient(#000 60%,transparent);mask-image:linear-gradient(#000 60%,transparent);
+ opacity:0;transition:opacity 200ms ease}
+.top.edge::before{opacity:1}
+.top-t{position:absolute;left:50%;bottom:0;transform:translateX(-50%);max-width:46%;margin:0;padding:0;
+ font:600 17px/44px var(--font);letter-spacing:-.43px;color:var(--label);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;
+ opacity:0;transition:opacity 200ms ease;pointer-events:none}
+.top.titled .top-t{opacity:1}
+
+/* Large Title, 34/41 bold, at the side margin, scrolls under the bar */
+.lt{margin:0;padding:2px 0 12px;font:700 34px/41px var(--display);letter-spacing:.4px;color:var(--label);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+/* player button: small glass capsule, team dot, 15px text, 44px hit area */
+.mechip{position:relative;display:inline-flex;align-items:center;gap:7px;height:36px;min-height:36px;max-width:min(62vw,260px);
+ padding:0 12px 0 13px;border:0;border-radius:999px;color:var(--label);font:600 15px/20px var(--font);letter-spacing:-.23px;
+ background:var(--glass-sheen),var(--glass);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+ box-shadow:var(--glass-rim),0 4px 16px rgba(0,0,0,.24);
+ transition:transform var(--tap) var(--ease),background-color var(--tap) var(--ease)}
+.mechip::before{content:"";position:absolute;inset:-4px -2px}
+.mechip>span{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mechip .sw{width:9px;height:9px;border-radius:50%;background:var(--c);flex:none}
+.mechip small{display:none}
+.mechip::after{content:"";flex:none;width:10px;height:10px;margin-left:1px;background:var(--label-2);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat;
+         mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 10 10'%3E%3Cpath d='M1.5 3.5 5 7l3.5-3.5' fill='none' stroke='%23000' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/10px no-repeat}
+.mechip:active{transform:scale(.97);transition-duration:0s}
+@media(hover:hover){.mechip:hover{transform:none;background:var(--glass-sheen),rgba(52,52,58,.78)}}
+
+/* ---- floating tab bar: 62px Liquid Glass capsule, 20px side insets, sliding selection pill ---- */
+.tabbar{position:fixed;z-index:30;left:0;right:0;top:auto;bottom:var(--tab-bottom);transform:none;
+ width:min(440px,calc(100% - 40px));height:var(--tab-h);margin:0 auto;padding:4px;gap:0;
+ display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;border:0;border-radius:999px;
+ background:var(--glass-sheen),var(--glass);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
+ box-shadow:var(--glass-rim),var(--glass-shadow)}
+.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;
+ background:rgba(255,255,255,.12);box-shadow:inset 0 .5px 0 rgba(255,255,255,.12);
+ transition:transform var(--dur) var(--ease);pointer-events:none}
+.tabbar:has(a:nth-child(2)[aria-current])::before{transform:translateX(100%)}
+.tabbar:has(a:nth-child(3)[aria-current])::before{transform:translateX(200%)}
+.tabbar:has(a:nth-child(4)[aria-current])::before{transform:translateX(300%)}
+.tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+ min-width:44px;min-height:0;height:100%;margin:0;padding:0 2px;border:0;border-radius:999px;background:none;text-decoration:none;
+ font:600 10px/12px var(--font);letter-spacing:.12px;color:var(--label-2);
+ transition:color 200ms ease,transform var(--tap) var(--ease)}
+.tabbar a span{white-space:nowrap}
+.tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.tabbar a[aria-current]{color:var(--me);background:none}
+.tabbar a:active{transform:scale(.97);transition-duration:0s}
+@media(hover:hover){.tabbar a:hover{color:var(--label)}.tabbar a[aria-current]:hover{color:var(--me)}}
+@supports not selector(:has(a)){.tabbar::before{display:none}.tabbar a[aria-current]{background:rgba(255,255,255,.12)}}
+
+/* ---- segmented controls: #stFilter (2 segments) and #teamPick (4 segments, team dot) ---- */
+.filters{display:grid;grid-auto-flow:column;grid-auto-columns:minmax(0,1fr);gap:0;height:32px;padding:2px;margin:0;
+ border-radius:999px;background:var(--fill);flex-wrap:nowrap}
+.f{display:flex;align-items:center;justify-content:center;gap:6px;min-height:0;height:28px;padding:0 8px;
+ border:0;border-radius:999px;background:transparent;color:var(--label);
+ font:600 13px/18px var(--font);letter-spacing:-.08px;white-space:nowrap;overflow:hidden;
+ transition:background-color 200ms var(--ease),box-shadow 200ms var(--ease)}
+.f small{font:400 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
+.f[aria-pressed=true]{background:var(--bg-4);color:var(--label);
+ box-shadow:0 3px 8px rgba(0,0,0,.24),0 3px 1px rgba(0,0,0,.08),inset 0 .5px 0 rgba(255,255,255,.08)}
+.f[aria-pressed=true] small{color:var(--label-2)}
+@media(hover:hover){.f:hover{background:rgba(255,255,255,.06)}.f[aria-pressed=true]:hover{background:var(--bg-4)}}
+/* team picker: keep the team colour dot; the selected segment stays neutral (no colour fill) */
+.f.tp{gap:5px;padding:0 6px}
+.f.tp .sw,.f.tp[aria-pressed=true] .sw{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.f.tp[aria-pressed=true]{background:var(--bg-4);color:var(--label)}
+.f.tp[aria-pressed=true] small{background:none;color:var(--label-2)}
+@media(max-width:519px){.f.tp small{display:none}}
+
+/* ---- accessibility fallbacks for the glass ---- */
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ .tabbar,.mechip{background:var(--glass-thick)}
+ .top::before{background:linear-gradient(180deg,#000 0%,rgba(0,0,0,.9) 60%,rgba(0,0,0,0) 100%)}}
+@media(prefers-reduced-transparency:reduce){
+ .tabbar,.mechip{background:var(--glass-thick);-webkit-backdrop-filter:none;backdrop-filter:none}
+ .top::before{-webkit-backdrop-filter:none;backdrop-filter:none;background:linear-gradient(180deg,#000 0%,#000 60%,rgba(0,0,0,0) 100%)}}
+@media(prefers-contrast:more){
+ .tabbar,.mechip{background:var(--glass-thick);box-shadow:inset 0 0 0 1px rgba(255,255,255,.55),var(--glass-shadow)}
+ .tabbar a{color:rgba(235,235,245,.85)}.tabbar::before{background:rgba(255,255,255,.22)}
+ .filters{box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}.f[aria-pressed=true]{box-shadow:inset 0 0 0 1px rgba(255,255,255,.6)}}
+@media(prefers-reduced-motion:reduce){
+ .tabbar::before,.tabbar a,.f,.mechip,.top::before,.top-t{transition:none!important}
+ .tabbar a:active,.mechip:active{transform:none}}
+
+/* ==== Content layer: iOS 26 inset grouped lists, Invites-style photos, Sports-style figures ====
+   Uses shell tokens: --font --display --bg-2 --bg-3 --bg-4 --label --label-2 --label-3 --sep --fill-2 --ease --me.
+   No glass in content. Team colour (--me / --c) only on: number badge fill, "You" tint, row tint, map dot. */
+
+/* ---------- page rhythm ---------- */
+.app .page{row-gap:20px}
+.app .page>.pane{margin-top:12px}             /* 32px between sections */
+.app #list{display:grid;gap:32px}
+
+/* ---------- inset grouped section: header outside, card = the rest ---------- */
+.app .pane{background:none;border:0;border-radius:0;overflow:visible}
+.app .pane>:not(.ph){background:var(--bg-2)}
+.app .pane>.ph+*{border-top-left-radius:26px;border-top-right-radius:26px}
+.app .pane>:last-child{border-bottom-left-radius:26px;border-bottom-right-radius:26px}
+.app .pane>ol,.app .pane>.mapwrap,.app .pane>.rainme,.app .faq details{overflow:hidden}
+
+/* section header: Title 2 title, Subheadline subtitle, outside the card */
+.app .ph{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;min-height:0;padding:0 0 10px;background:none;border:0}
+.app .ph h2{flex:1 1 auto;margin:0;font:700 22px/28px var(--display);letter-spacing:-.26px;color:var(--label)}
+.app .ph>span{flex-basis:100%;display:flex;align-items:center;gap:6px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+.app .ph .sw{width:10px;height:10px;border-radius:50%;background:var(--c);flex:none}
+.app #teamHead>.sw{width:12px;height:12px}
+
+/* ---------- hairline separators, inset to the text start ---------- */
+.app .rows>li,.app .rules li,.app #teamList>li,.app .faq details,.app .st,.app .route a{position:relative}
+.app .rows>li+li::before,.app .rules li+li::before,.app #teamList>li+li::before,.app .faq details+details::before,
+.app .st+.st::before,.app .route a+a::before{content:"";position:absolute;top:0;right:0;left:var(--si,16px);height:1px;background:var(--sep);transform:scaleY(.5);transform-origin:0 0;pointer-events:none;z-index:1}
+.app #myList,.app .rules,.app .st,.app .route a{--si:56px}   /* 16 + 28 badge + 12 */
+
+/* ---------- number badges (.burn): 28px circle, 13/600 tabular ---------- */
+.app .burn{display:inline-grid;place-items:center;flex:none;min-width:28px;height:28px;padding:0 7px;border-radius:14px;background:var(--fill-2);color:var(--label);font:600 13px/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:0;white-space:nowrap}
+.app .myst .burn,.app .route a.on .burn,.app #teamList li.me .burn,.app .st.mine>.burn{background:var(--c,var(--me));color:#000}
+.app .pl .burn{min-width:22px;height:22px;padding:0 5px;border-radius:11px}
+
+/* "You" capsule: tinted, not filled */
+.app .you{display:inline-flex;align-items:center;flex:none;height:20px;padding:0 8px;border-radius:10px;font:600 12px/16px var(--font);letter-spacing:0;color:color-mix(in srgb,var(--c,var(--me)) 70%,#fff);background:color-mix(in srgb,var(--c,var(--me)) 22%,transparent)}
+
+/* chevron for tappable rows: 8x13, tertiary label */
+.app .myst::after,.app .route a::after{content:"";flex:none;width:8px;height:13px;background:var(--label-3);
+ -webkit-mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1.5 1.5 6.5 6.5 1.5 11.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat;
+ mask:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1.5 1.5 6.5 6.5 1.5 11.5' fill='none' stroke='%23000' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/contain no-repeat}
+
+/* press state: instant gray-4, fades out */
+.app .myst,.app .route a,.app .pl a,.app .faq summary{transition:background-color .25s ease}
+.app .myst:active,.app .route a:active,.app .faq summary:active{background:var(--bg-4);transition:none}
+.app .pl a:active{opacity:.6;transition:none}
+@media(hover:hover){.app .myst:hover,.app .route a:hover,.app .faq summary:hover{background:rgba(255,255,255,.04)}}
+.app .myst:focus-visible,.app .route a:focus-visible,.app .faq summary:focus-visible{outline:2px solid var(--blue,#0091ff);outline-offset:-2px;border-radius:14px}
+
+/* ---------- generic rows ---------- */
+.app .rows>li{border-top:0;margin-left:0;padding:11px 16px;min-height:44px}
+
+/* ---------- hero: Apple Invites event photo card ---------- */
+.app .hero{padding:0 0 20px;border:0;border-radius:26px;background:var(--bg-2);overflow:hidden}
+.app .hero-ph{position:relative;inset:auto;width:100%;height:auto;aspect-ratio:3/2;max-height:420px;margin-bottom:-64px}
+.app .hero-ph img{object-position:50% 45%;filter:saturate(1.08) contrast(1.04)}
+.app .hero-ph::after{background:linear-gradient(180deg,rgba(28,28,30,0) 42%,rgba(28,28,30,.72) 76%,var(--bg-2) 100%)}
+.app .hero>:not(.hero-ph){margin-left:20px;margin-right:20px}
+.app .hero .eyebrow{opacity:1;margin:0;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+.app .hero h2{margin:4px 0 8px;font:700 28px/34px var(--display);letter-spacing:.38px;color:var(--label);text-wrap:balance}
+.app .hero p.s{max-width:34em;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label-2)}
+/* Apple Sports-style figures */
+.app .hero .stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0 8px;margin-top:16px;padding-top:14px;border-top:.5px solid var(--sep);color:var(--label-2)}
+.app .hero .stats li{display:flex;flex-direction:column;align-items:flex-start;gap:0;font:400 13px/18px var(--font);letter-spacing:-.08px}
+.app .hero .stats .burn{display:block;min-width:0;height:auto;padding:0;border-radius:0;background:none;color:var(--label);font:700 22px/28px var(--display);letter-spacing:-.26px}
+/* one entrance, no stagger, no hover zoom */
+.app .page:not([hidden]) .hero>*{animation:none}
+.app .page:not([hidden]) .hero{animation:c-rise 420ms var(--ease) both}
+@keyframes c-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+.app .hero-ph img,.app .band img{transition:none}
+@media(hover:hover){.band:hover img,.hero:hover .hero-ph img{transform:none}}
+
+/* ---------- photo bands ---------- */
+.app .band{height:auto;aspect-ratio:16/10;max-height:360px;margin:0;border-radius:26px;overflow:hidden}
+.app .band img{filter:saturate(1.08) contrast(1.04)}
+.app .band::after{background:linear-gradient(180deg,rgba(0,0,0,0) 45%,rgba(0,0,0,.6) 100%)}
+.app .band span{left:20px;right:20px;bottom:16px;font:700 22px/28px var(--display);letter-spacing:-.26px;text-transform:none;color:#fff}
+
+/* ---------- Your stations (#myList) ---------- */
+.app #myList>li{padding:0}
+.app .myst{display:grid;grid-template-columns:28px minmax(0,1fr) 8px;column-gap:12px;align-items:center;min-height:52px;padding:11px 16px;text-decoration:none;color:var(--label)}
+.app .myst b{display:block;font:600 17px/22px var(--font);letter-spacing:-.43px}
+.app .myst small{display:block;margin-top:1px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+.app .myst .vs{margin-top:2px;font-size:13px;line-height:18px;letter-spacing:-.08px;color:var(--label-2)}
+
+/* ---------- route lists (#routeList, #rainList) ---------- */
+.app .route>li{display:block;padding:0}
+.app .route h3{padding:14px 16px 4px;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
+.app .route>li:first-child h3{padding-top:12px}
+.app .route div{display:block}
+.app .route a{display:flex;align-items:center;gap:12px;min-height:44px;padding:8px 16px;text-decoration:none;color:var(--label)}
+.app .route a b{flex:1;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
+.app .route a.on b{color:var(--label);font-weight:600}
+.app .route .rm{flex:none;max-width:45%;text-align:right;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+
+/* ---------- rules ---------- */
+.app .rules li{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start;padding:11px 16px;border-top:0}
+.app .rules .n{display:grid;place-items:center;width:28px;height:28px;border-radius:14px;background:var(--fill-2);color:var(--label);font:600 13px/1 var(--font);font-variant-numeric:tabular-nums;letter-spacing:0}
+.app .rules b{display:block;font:600 17px/22px var(--font);letter-spacing:-.43px;padding-top:3px}
+.app .rules p{margin-top:2px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+
+/* ---------- questions (disclosure rows) ---------- */
+.app .faq details{border-top:0;padding:0}
+.app .faq summary{display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
+.app .faq summary::before{order:1;margin-left:auto;width:8px;height:8px;border:solid var(--label-3);border-width:0 2px 2px 0;transform:rotate(-45deg);transition:transform .3s var(--ease)}
+.app .faq details[open]>summary::before{transform:translateY(-2px) rotate(45deg)}
+.app .faq p{padding:0 16px 12px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+
+/* ---------- Teams roster ---------- */
+.app #teamList>li{display:grid;gap:4px;padding:11px 16px;border-top:0;min-height:44px}
+.app #teamList li.me{background:color-mix(in srgb,var(--c) 14%,var(--bg-2));box-shadow:none}
+.app .pn{display:flex;align-items:center;gap:8px}
+.app .pn b{font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
+.app #teamList li.me .pn b{font-weight:600}
+.app .pl{display:flex;flex-wrap:wrap;gap:2px 14px}
+.app .pl a{display:inline-flex;align-items:center;gap:6px;min-height:32px;text-decoration:none;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+
+/* ---------- Stations ---------- */
+.app .st{display:grid;grid-template-columns:28px minmax(0,1fr);column-gap:12px;align-items:start;padding:14px 16px 16px;border-top:0;box-shadow:none}
+.app .st>.burn{margin-top:-3px}
+.app .st.mine{background:color-mix(in srgb,var(--c) 10%,var(--bg-2));box-shadow:none}
+.app .st.on,.app .st.mine.on{box-shadow:none;animation:c-flash 1.6s ease-out}
+@keyframes c-flash{from{background-color:var(--bg-4)}}
+.app .flag{margin:0 0 2px;font:600 13px/18px var(--font);letter-spacing:-.08px}
+.app .st h3{font:600 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
+.app .meta{margin:2px 0 10px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+.app .st .rule{margin-top:12px}
+.app .st .rule>p:first-child{font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label)}
+.app .st .rule .meta{margin:6px 0 0;font-size:13px;line-height:18px;letter-spacing:-.08px}
+@media(min-width:760px){.app .st .rule{margin-top:0}}
+.app .tags{gap:6px}
+.app .tag{height:24px;gap:5px;padding:0 10px;border-radius:12px;font:600 13px/24px var(--font);letter-spacing:-.08px;color:var(--k);background:color-mix(in srgb,var(--k) 18%,transparent)}
+.app .tag svg{width:13px;height:13px}
+.app .whohd{grid-column:1/-1;margin-top:16px;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
+.app .crew{grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:6px 0 0;background:none;border:0;border-radius:0;overflow:visible}
+@media(min-width:760px){.app .crew{grid-template-columns:repeat(4,1fr);margin-left:0}}
+.app .crew>div{padding:8px 12px 10px;border-radius:14px;background:var(--bg-3);box-shadow:none}
+.app .crew>div.mine{background:color-mix(in srgb,var(--c) 20%,var(--bg-3));box-shadow:none}
+.app .crew dt{gap:6px;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
+.app .crew dt .sw{width:8px;height:8px;border-radius:50%;background:var(--c)}
+.app .crew dd{margin:2px 0 0;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label)}
+.app .crew mark{padding:0;border-radius:0;background:none;font-weight:600;color:color-mix(in srgb,var(--c) 70%,#fff)}
+
+/* ---------- maps (SVGs untouched, container only) ---------- */
+.app .mapwrap{padding:0;background:var(--bg-2)}
+
+/* ---------- Rainy day ---------- */
+.app .intro{padding:4px 0 0}
+.app .intro p{max-width:34em;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label-2);text-wrap:pretty}
+.app .rainme{display:grid;gap:12px;padding:14px 16px 16px}
+.app .rainme p{font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
+.app .rainme p:only-child{color:var(--label-2)}
+.app .rainme b{font-weight:600}
+.app .rainme .trade{padding:10px 12px;border-radius:14px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label);background:color-mix(in srgb,var(--me) 16%,var(--bg-3))}
+.app #rainNotes b{display:block;font:600 17px/22px var(--font);letter-spacing:-.43px}
+.app #rainNotes .meta{margin:2px 0 0}
+
+/* ===== Welcome, name search and team reveal: iOS 26 onboarding (Apple Invites style), dark only =====
+   Append at the end of the app's <style>. Every selector is scoped to #welcome. */
+#welcome{
+ --w-font:-apple-system,BlinkMacSystemFont,"SF Pro Text","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --w-display:-apple-system,BlinkMacSystemFont,"SF Pro Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+ --w-label:#fff;--w-label-2:rgba(235,235,245,.6);--w-label-3:rgba(235,235,245,.3);
+ --w-cell:#1c1c1e;--w-sep:rgba(84,84,88,.6);--w-fill:rgba(118,118,128,.24);--w-fill-2:rgba(120,120,128,.32);
+ --w-tint:#0091ff;--w-ease:cubic-bezier(.32,.72,0,1);--w-hero:58svh;--w-side:16px;
+ position:relative;display:flex;flex-direction:column;min-height:100vh;min-height:100svh;
+ overflow:visible;background:#000;color:var(--w-label);
+ font:400 17px/22px var(--w-font);letter-spacing:-.43px;-webkit-font-smoothing:antialiased;
+ font-optical-sizing:auto;-webkit-tap-highlight-color:transparent}
+@media (min-width:390px){#welcome{--w-side:20px}}
+#welcome :is(h1,h2,p,ol,ul,li){margin:0;padding:0;list-style:none}
+#welcome button{font:inherit;letter-spacing:inherit;color:inherit;border:0;background:none;cursor:pointer;-webkit-appearance:none;appearance:none}
+#welcome .wel-vh{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap}
+
+/* ---- Hero: full-bleed photo, 58% of the screen, fading into black ---- */
+#welcome .wel-photo{position:relative;inset:auto;flex:none;height:var(--w-hero);min-height:320px;max-height:720px;margin:0;overflow:hidden;z-index:0}
+#welcome .wel-photo img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 34%;animation:wel-fade 600ms var(--w-ease) both}
+#welcome .wel-photo::after{content:"";position:absolute;inset:0;pointer-events:none;
+ background:
+  linear-gradient(180deg,rgba(0,0,0,.35) 0,rgba(0,0,0,0) 120px),
+  linear-gradient(180deg,rgba(0,0,0,0) 44%,rgba(0,0,0,.42) 66%,rgba(0,0,0,.86) 86%,#000 100%)}
+/* Background extension: the same photo flipped and blurred under the content (HIG Layout) */
+#welcome .wel-ext{position:absolute;left:0;right:0;top:calc(clamp(320px,var(--w-hero),720px) - 160px);height:calc(46svh + 160px);overflow:hidden;pointer-events:none;z-index:0;
+ -webkit-mask-image:linear-gradient(180deg,transparent 0,#000 160px,rgba(0,0,0,.55) 55%,transparent 100%);mask-image:linear-gradient(180deg,transparent 0,#000 160px,rgba(0,0,0,.55) 55%,transparent 100%)}
+#welcome .wel-ext img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 100%;
+ transform:scale(1.2,-1.2);transform-origin:50% 50%;filter:blur(40px) saturate(140%);opacity:.32}
+#welcome .wel-ext::after{content:"";position:absolute;inset:0;background:rgba(0,0,0,.35)}
+
+/* Leading glass circle over the photo (only when switching players) */
+#welcome .wel-back{position:absolute;z-index:3;top:calc(env(safe-area-inset-top) + 8px);left:var(--w-side);
+ width:44px;height:44px;border-radius:50%;display:grid;place-items:center;color:#fff;isolation:isolate;
+ background:rgba(255,255,255,.14) linear-gradient(rgba(0,0,0,.35),rgba(0,0,0,.35));
+ -webkit-backdrop-filter:blur(14px) saturate(180%);backdrop-filter:blur(14px) saturate(180%);
+ box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.18),0 4px 16px rgba(0,0,0,.25);
+ transition:transform 160ms var(--w-ease)}
+#welcome .wel-back svg{width:20px;height:20px;fill:none;stroke:currentColor;stroke-width:2.4;stroke-linecap:round;stroke-linejoin:round;margin-left:-2px}
+#welcome .wel-back:active{transform:scale(.94)}
+
+/* ---- Content column ---- */
+#welcome .wel-in{position:relative;z-index:1;flex:1;display:flex;flex-direction:column;
+ width:100%;max-width:440px;margin:-92px auto 0;padding:0 var(--w-side);gap:0;
+ animation:wel-rise 420ms var(--w-ease) 80ms both}
+#welcome .wel-in>*{animation:none}
+#welcome .wel-head{display:grid;justify-items:center;text-align:center}
+#welcome .wel-eyebrow{font:400 15px/20px var(--w-font);letter-spacing:-.23px;color:var(--w-label-2)}
+#welcome .wel-title{margin-top:4px;font:700 34px/41px var(--w-display);letter-spacing:.4px;color:var(--w-label);text-wrap:balance}
+#welcome .wel-body{margin-top:8px;max-width:320px;font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-label-2);text-wrap:pretty}
+/* on the reveal the welcome line steps aside */
+#welcome:has(#step2:not([hidden])) .wel-body{display:none}
+
+/* ---- Step 1: search ---- */
+#welcome .wel-pick{flex:1;display:flex;flex-direction:column;margin-top:24px}
+#welcome .wel-search{position:relative;height:36px}
+#welcome .wel-search svg{position:absolute;left:10px;top:10px;width:16px;height:16px;fill:none;stroke:var(--w-label-2);stroke-width:2.4;stroke-linecap:round;pointer-events:none;z-index:1}
+#welcome #who{display:block;width:100%;height:36px;min-height:36px;margin:0;padding:0 8px 0 34px;border:0;border-radius:18px;outline:0;
+ -webkit-appearance:none;appearance:none;font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-label);caret-color:var(--w-tint);
+ background:var(--w-fill);-webkit-backdrop-filter:blur(28px) saturate(180%);backdrop-filter:blur(28px) saturate(180%);
+ box-shadow:inset 0 .5px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.08);
+ scroll-margin-top:calc(env(safe-area-inset-top) + 12px);transition:background-color 160ms var(--w-ease)}
+#welcome #who::placeholder{color:var(--w-label-2);opacity:1}
+#welcome #who:focus{background-color:var(--w-fill-2)}
+#welcome #who:focus-visible{box-shadow:inset 0 .5px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(255,255,255,.08),0 0 0 2px rgba(0,145,255,.55)}
+#welcome #who::-webkit-search-decoration{-webkit-appearance:none}
+#welcome #who::-webkit-search-cancel-button{-webkit-appearance:none;appearance:none;width:17px;height:17px;margin:0;cursor:pointer;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 17 17'%3E%3Ccircle cx='8.5' cy='8.5' r='8.5' fill='%23ebebf5' fill-opacity='.6'/%3E%3Cpath d='M5.8 5.8l5.4 5.4M11.2 5.8l-5.4 5.4' stroke='%23000' stroke-opacity='.75' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E") center/17px no-repeat}
+
+/* Results: inset grouped list, shown only once you type */
+#welcome #whoList{display:block;margin:12px 0 0;padding:0;border:0;border-radius:26px;background:var(--w-cell);
+ -webkit-backdrop-filter:none;backdrop-filter:none;box-shadow:none;
+ max-height:242px;overflow-y:auto;overscroll-behavior:contain;animation:wel-in 200ms cubic-bezier(.22,1,.36,1) both}
+#welcome #whoList li{position:relative}
+#welcome #whoList li+li::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--w-sep);z-index:1}
+#welcome #whoList .nm{display:flex;align-items:center;gap:12px;width:100%;min-height:44px;padding:11px 16px;margin:0;border-radius:0;
+ text-align:left;font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-label);background:none;transform:none;
+ transition:background-color 120ms linear}
+#welcome #whoList .nm b{font-weight:600}
+#welcome #whoList .nm::after{content:"";flex:none;margin-left:auto;width:8px;height:13px;opacity:.3;
+ background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 8 13'%3E%3Cpath d='M1.5 1.5l5 5-5 5' fill='none' stroke='%23ebebf5' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/8px 13px no-repeat}
+#welcome #whoList .nm:active{transform:none;background:rgba(255,255,255,.08)}
+#welcome #whoList .nm:focus-visible{outline:2px solid var(--w-tint);outline-offset:-2px;background:rgba(255,255,255,.08)}
+@media (hover:hover){#welcome #whoList .nm:hover{transform:none;background:rgba(255,255,255,.05)}}
+#welcome #whoList .none{padding:12px 16px;font:400 13px/18px var(--w-font);letter-spacing:-.08px;color:var(--w-label-2);text-align:center}
+
+/* Bottom-pinned actions with a scroll-edge fade */
+#welcome .wel-foot{position:sticky;bottom:0;z-index:2;margin-top:auto;display:flex;flex-direction:column;align-items:center;gap:8px;
+ margin-left:calc(var(--w-side) * -1);margin-right:calc(var(--w-side) * -1);
+ padding:32px var(--w-side) calc(env(safe-area-inset-bottom) + 12px);
+ background:linear-gradient(180deg,rgba(0,0,0,0) 0,rgba(0,0,0,.85) 28px,#000 48px)}
+#welcome .wel-plain{min-height:44px;padding:0 16px;font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-tint);
+ background:none;text-decoration:none;transition:opacity 160ms linear}
+#welcome .wel-plain:active{opacity:.5}
+#welcome .wel-plain:focus-visible{outline:2px solid currentColor;outline-offset:2px;border-radius:22px}
+@media (hover:hover){#welcome .wel-plain:hover{opacity:.8}}
+
+/* ---- Step 2: the reveal ---- */
+#welcome .wel-reveal{flex:1;display:flex;flex-direction:column;margin-top:24px;padding:0;border:0;border-radius:0;background:none;box-shadow:none;
+ animation:none;scroll-margin-top:calc(env(safe-area-inset-top) + 12px)}
+#welcome .wel-card{display:grid;justify-items:center;gap:4px;padding:24px 20px;border-radius:26px;text-align:center;
+ background:var(--w-cell);background:radial-gradient(120% 90% at 50% 0%,color-mix(in srgb,var(--c,#0091ff) 24%,transparent) 0%,transparent 70%),var(--w-cell);
+ animation:wel-rise 420ms var(--w-ease) both}
+#welcome .wel-yn{font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-label-2);text-wrap:balance}
+#welcome .wel-card:has(.wel-tm:empty) .wel-yn{animation:wel-pulse 900ms ease-in-out infinite alternate}
+#welcome .wel-tm{font:700 28px/34px var(--w-display);letter-spacing:.38px;color:var(--c,#fff)}
+#welcome .wel-tm:empty{display:none}
+#welcome .wel-tm:not(:empty){animation:wel-pop 420ms var(--w-ease) both}
+#welcome .wel-rest{display:block;animation:wel-rise 420ms var(--w-ease) 120ms both}
+#welcome .wel-note{padding:8px 16px 0;font:400 13px/18px var(--w-font);letter-spacing:-.08px;color:var(--w-label-2);text-align:center}
+#welcome .wel-h{margin-top:35px;padding:0 16px 7px;font:400 13px/18px var(--w-font);letter-spacing:-.08px;color:var(--w-label-2)}
+#welcome .wel-group{background:var(--w-cell);border-radius:26px;overflow:hidden;display:block}
+#welcome .wel-group li{position:relative;display:flex;align-items:center;gap:12px;min-height:44px;padding:11px 16px;
+ font:400 17px/22px var(--w-font);letter-spacing:-.43px;color:var(--w-label);background:none;border-radius:0}
+#welcome .wel-group li+li::before{content:"";position:absolute;top:0;left:16px;right:0;height:.5px;background:var(--w-sep)}
+#welcome .wel-legs li{min-height:52px}
+#welcome .wel-legs li+li::before{left:56px}
+#welcome .wel-legs li b{font-weight:400}
+#welcome .wel-legs .burn{flex:none;display:grid;place-items:center;min-width:28px;height:28px;padding:0 7px;border-radius:14px;
+ font:600 13px/1 var(--w-font);font-variant-numeric:tabular-nums;letter-spacing:0;background:var(--c,#fff);color:#000}
+#welcome .wel-foot-rev .wel-go{width:100%;height:50px;min-height:50px;border-radius:25px;
+ font:600 17px/22px var(--w-font);letter-spacing:-.43px;background:var(--c,#0091ff);color:#000;box-shadow:none;
+ transition:transform 160ms var(--w-ease),filter 160ms linear}
+#welcome .wel-foot-rev .wel-go:active{transform:scale(.97)}
+#welcome .wel-foot-rev .wel-go:focus-visible{outline:2px solid #fff;outline-offset:3px}
+@media (hover:hover){#welcome .wel-foot-rev .wel-go:hover{transform:none;filter:brightness(1.08);box-shadow:none}}
+#welcome .wel-foot-rev .wel-plain{color:var(--c,var(--w-tint))}
+/* during the build-up the button keeps its place but is not shown */
+#welcome #revRest[hidden]~.wel-foot #revGo{visibility:hidden}
+
+/* Confetti: fixed to the screen so it is seen wherever the page is scrolled */
+#welcome #confetti{position:fixed;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#welcome #confetti i{position:absolute;top:-12px;width:6px;height:10px;border-radius:2px;animation:fall linear both}
+
+@keyframes wel-rise{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:none}}
+@keyframes wel-fade{from{opacity:0}to{opacity:1}}
+@keyframes wel-in{from{opacity:0;transform:translateY(4px)}to{opacity:1;transform:none}}
+@keyframes wel-pop{from{opacity:0;transform:scale(.92)}to{opacity:1;transform:none}}
+@keyframes wel-pulse{from{opacity:1}to{opacity:.45}}
+
+/* ---- Accessibility ---- */
+@media (prefers-reduced-motion:reduce){
+ #welcome *,#welcome .wel-in{animation:none!important;transition:none!important}
+ #welcome .wel-back:active,#welcome .wel-foot-rev .wel-go:active{transform:none}}
+@media (prefers-reduced-transparency:reduce){
+ #welcome #who,#welcome .wel-back{-webkit-backdrop-filter:none;backdrop-filter:none;background:rgba(32,32,36,.94)}
+ #welcome .wel-ext{display:none}}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){
+ #welcome #who,#welcome .wel-back{background:rgba(32,32,36,.94)}}
+@media (prefers-contrast:more){
+ #welcome #who,#welcome .wel-back{box-shadow:inset 0 0 0 1px rgba(255,255,255,.5)}
+ #welcome{--w-label-2:rgba(235,235,245,.75);--w-sep:rgba(84,84,88,.9)}}
+
+
+/* integration fix: inline title sits beside the player button instead of under it */
+.top{display:flex;align-items:center;gap:12px}.top-t{position:static;transform:none;flex:1;min-width:0;max-width:none;text-align:left;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#whoList .nmt{flex:1;min-width:0}
+
+/* round 2: rival boxes, pool crew callout */
+.app .myst .vsh{display:block;margin-top:8px;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
+.app .myst .vsb{display:grid;grid-template-columns:repeat(auto-fill,minmax(112px,1fr));gap:6px;margin-top:6px}
+.app .myst .vsb>span{display:block;min-width:0;background:var(--bg-3);border-radius:10px;padding:6px 9px 7px}
+.app .myst .vsb em{display:flex;align-items:center;gap:5px;font:600 12px/16px var(--font);letter-spacing:0;color:var(--label-2)}
+.app .myst .vsb i{width:7px;height:7px;border-radius:50%;background:var(--c);flex:none}
+.app .myst .vsb b{display:block;font:400 13px/17px var(--font);letter-spacing:-.08px;color:var(--label)}
+.app .suit{background:color-mix(in srgb,var(--me,#64d2ff) 16%,var(--bg-2));border-radius:26px;padding:20px;margin-top:4px}
+.app .suit-k{margin:0;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--me,#64d2ff)}
+.app .suit h2{margin:2px 0 6px;font:700 22px/28px var(--font);letter-spacing:-.26px;color:var(--label)}
+.app .suit p{margin:0;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
+.app .suit a{display:inline-flex;align-items:center;min-height:44px;margin-top:6px;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--me,#64d2ff);text-decoration:none}
+
+/* round 3: faction roster block */
+.app .roster{list-style:none;margin:0;padding:8px 16px;background:var(--bg-2);border-radius:26px;display:grid;grid-template-columns:1fr 1fr;column-gap:16px}
+.app .roster li{display:flex;align-items:center;gap:6px;min-height:44px;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label);box-shadow:inset 0 -.5px 0 var(--sep);min-width:0}
+.app .roster li.me{font-weight:600;color:var(--c)}
+.app .hero #heroEye{margin-left:20px;margin-right:20px}
+.app .roster li{box-shadow:none}.app .roster li.me{grid-column:1/-1}
+.tabbar::before{transform:translateX(calc(var(--i,0)*100%))!important}
+.app .switch{display:flex;justify-content:center;padding:8px 16px 0}.app .switch button{min-height:44px;padding:0 20px;border:0;border-radius:22px;background:var(--bg-2);color:var(--blue,#0091ff);font:400 17px/22px var(--font);letter-spacing:-.43px;cursor:pointer}
+.app .sico{width:18px;height:18px;flex:none;fill:none;stroke:var(--c,var(--me));stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:-3px}
+.app .st h3 .sico{width:22px;height:22px;margin-right:8px;vertical-align:-4px}
+.app .pl a .sico{margin-right:2px}
+.app .st.mine h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{margin:0;vertical-align:0}
+.app .st h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{width:22px;height:22px;stroke:var(--label-2)}.app .st.mine h3 .sico{stroke:var(--c)}
+
+/* ===== round 4: Divergent reveal ===== */
+#sim{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000;overflow:hidden}
+#sim::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:sim-scan 160ms steps(2) infinite}
+#sim::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 22%,transparent),transparent);height:30%;animation:sim-sweep 1.4s linear infinite}
+#sim .sim-in{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;padding:0 24px;text-align:center;animation:sim-jit 2.2s steps(1) infinite}
+#sim .sim-k{margin:0;font:600 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+#sim .sim-t{position:relative;margin:0;min-height:34px;font:700 28px/34px var(--w-display,system-ui);letter-spacing:.02em;color:#fff;text-shadow:2px 0 rgba(255,45,85,.8),-2px 0 rgba(0,229,255,.8);animation:sim-rgb 180ms steps(2) infinite}
+#sim .sim-bar{display:block;width:180px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#sim .sim-bar i{display:block;height:100%;background:var(--c);animation:sim-load 2.1s cubic-bezier(.3,.6,.4,1) forwards}
+#sim.out{animation:sim-out 460ms steps(6) forwards}
+@keyframes sim-scan{to{transform:translateY(3px)}}
+@keyframes sim-sweep{from{transform:translateY(-100%)}to{transform:translateY(500%)}}
+@keyframes sim-rgb{0%{text-shadow:2px 0 rgba(255,45,85,.85),-2px 0 rgba(0,229,255,.85)}50%{text-shadow:-3px 1px rgba(255,45,85,.85),3px -1px rgba(0,229,255,.85)}}
+@keyframes sim-jit{0%,100%{transform:none;clip-path:none}31%{transform:translateX(-6px) skewX(8deg);clip-path:inset(20% 0 45% 0)}33%{transform:translateX(5px);clip-path:inset(55% 0 10% 0)}35%{transform:none;clip-path:none}72%{transform:translate(4px,-2px) skewX(-6deg)}74%{transform:none}}
+@keyframes sim-load{from{width:0}to{width:100%}}
+@keyframes sim-out{0%{opacity:1;transform:none;filter:none}30%{transform:scaleY(.02) scaleX(1.2);filter:brightness(3)}60%{opacity:1;transform:scale(1.4,.004)}100%{opacity:0;transform:scale(0,.004)}}
+#welcome .wel-yn.fade{animation:wel-fadein 600ms ease both}
+#welcome .wel-card:has(.wel-tm:empty) .wel-yn{animation:none}
+#welcome .wel-tm.gl{animation:sim-rgb 120ms steps(2) infinite,gl-jit 300ms steps(3) infinite;text-shadow:2px 0 rgba(255,45,85,.85),-2px 0 rgba(0,229,255,.85)}
+@keyframes gl-jit{0%{transform:translateX(-2px)}50%{transform:translateX(3px) skewX(-6deg)}100%{transform:none}}
+@keyframes wel-fadein{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+#welcome .wel-reveal:has(#revRest[hidden]) .wel-foot-rev{visibility:hidden;opacity:0}
+#welcome .wel-foot-rev{animation:wel-fadein 600ms ease 300ms both}
+#welcome #revRest>*{animation:wel-fadein 560ms ease both}
+#welcome #revRest>*:nth-child(2){animation-delay:90ms}#welcome #revRest>*:nth-child(3){animation-delay:180ms}#welcome #revRest>*:nth-child(4){animation-delay:270ms}#welcome #revRest>*:nth-child(5){animation-delay:360ms}
+/* See your faction dropdown */
+#welcome .wel-more{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:24px;padding:11px 16px;border:0;border-radius:26px;background:#1c1c1e;color:#fff;font:600 17px/22px var(--w-font,system-ui);letter-spacing:-.43px;text-align:left;cursor:pointer;transition:border-radius 300ms ease}
+#welcome .wel-more[aria-expanded="true"]{border-radius:26px 26px 0 0}
+#welcome .wel-more svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform 380ms var(--w-ease,ease)}
+#welcome .wel-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+#welcome .wel-drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 460ms var(--w-ease,ease),visibility 0s 460ms}
+#welcome .wel-more[aria-expanded="true"]+.wel-drop{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 460ms var(--w-ease,ease)}
+#welcome .wel-drop>div{overflow:hidden;min-height:0}
+#welcome .wel-drop .wel-mates{margin-top:0;border-radius:0 0 26px 26px}
+#welcome .wel-more[aria-expanded="true"]+.wel-drop li{animation:wel-fadein 420ms ease both}
+/* ===== Join your faction: one rite per faction ===== */
+#rite{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#rite i{position:absolute;inset:0;display:block}
+/* Abnegation: selfless and plain, a quiet grey veil that settles and lifts */
+#rite.r-abnegation i:nth-child(1){background:linear-gradient(#3a3a3c,#1c1c1e);animation:ab-veil 1.7s cubic-bezier(.4,0,.2,1) forwards}
+#rite.r-abnegation i:nth-child(2){background:radial-gradient(60% 40% at 50% 60%,color-mix(in srgb,var(--c) 35%,transparent),transparent);animation:ab-veil 1.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ab-veil{0%{opacity:0;transform:translateY(100%)}32%{opacity:1;transform:none}55%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-6%);filter:blur(24px)}}
+/* Amity: warm and open, a bloom that blossoms out from the middle */
+#rite.r-amity i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--c) 90%,#ffd27a),color-mix(in srgb,var(--c) 70%,#000));clip-path:circle(0% at 50% 60%);animation:am-bloom 1.7s cubic-bezier(.34,1.3,.64,1) forwards}
+#rite.r-amity i:nth-child(2),#rite.r-amity i:nth-child(3){background:radial-gradient(4px 4px at 20% 80%,#ffe9b0,transparent),radial-gradient(5px 5px at 70% 90%,#fff,transparent),radial-gradient(3px 3px at 40% 70%,#ffd27a,transparent),radial-gradient(4px 4px at 85% 75%,#ffe9b0,transparent),radial-gradient(3px 3px at 55% 95%,#fff,transparent);animation:am-rise 1.7s ease-out forwards}
+#rite.r-amity i:nth-child(3){transform:translateX(12%);animation-delay:.15s}
+@keyframes am-bloom{0%{clip-path:circle(0% at 50% 60%)}40%{clip-path:circle(120% at 50% 60%);opacity:1}62%{opacity:1}100%{clip-path:circle(120% at 50% 60%);opacity:0}}
+@keyframes am-rise{0%{opacity:0;transform:translateY(20%)}30%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
+/* Candor: black and white, the truth cuts straight through */
+#rite.r-candor i:nth-child(1){right:50%;background:#fff;animation:ca-l 1.5s cubic-bezier(.77,0,.18,1) forwards}
+#rite.r-candor i:nth-child(2){left:50%;background:#000;animation:ca-r 1.5s cubic-bezier(.77,0,.18,1) forwards}
+#rite.r-candor i:nth-child(3){left:calc(50% - 1px);right:calc(50% - 1px);background:var(--c);box-shadow:0 0 24px 4px var(--c);animation:ca-line 1.5s ease forwards}
+@keyframes ca-l{0%{transform:translateX(-100%)}30%,52%{transform:none}100%{transform:translateX(-101%)}}
+@keyframes ca-r{0%{transform:translateX(100%)}30%,52%{transform:none}100%{transform:translateX(101%)}}
+@keyframes ca-line{0%,28%{opacity:0;transform:scaleY(0)}36%{opacity:1;transform:scaleY(1)}55%{opacity:1}70%,100%{opacity:0}}
+/* Erudite: precise and clever, a blue data grid scans the page in */
+#rite.r-erudite i:nth-child(1){background:linear-gradient(color-mix(in srgb,var(--c) 30%,#000),#000);animation:er-wipe 1.6s cubic-bezier(.65,0,.35,1) forwards}
+#rite.r-erudite i:nth-child(2){background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c) 45%,transparent) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,transparent) 0 1px,transparent 1px 28px);animation:er-wipe 1.6s cubic-bezier(.65,0,.35,1) forwards}
+#rite.r-erudite i:nth-child(3){height:2px;inset:auto 0 auto 0;top:0;background:var(--c);box-shadow:0 0 18px 3px var(--c);animation:er-scan 1.6s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes er-wipe{0%{clip-path:inset(0 0 100% 0)}30%,50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+@keyframes er-scan{0%{top:0;opacity:1}30%{top:100%;opacity:1}50%{top:0;opacity:1}100%{top:100%;opacity:0}}
+/* the app arriving, in each faction's manner */
+.app[class*="in-"] .lt,.app[class*="in-"] main>.page>*{animation-fill-mode:both}
+.app.in-abnegation .lt,.app.in-abnegation main>.page>*{animation:in-ab 900ms cubic-bezier(.2,.7,.2,1) both}
+.app.in-amity .lt,.app.in-amity main>.page>*{animation:in-am 760ms cubic-bezier(.34,1.56,.64,1) both}
+.app.in-candor .lt,.app.in-candor main>.page>*{animation:in-ca 620ms cubic-bezier(.77,0,.18,1) both}
+.app.in-erudite .lt,.app.in-erudite main>.page>*{animation:in-er 640ms cubic-bezier(.2,.8,.2,1) both}
+.app[class*="in-"] main>.page>*:nth-child(1){animation-delay:120ms}.app[class*="in-"] main>.page>*:nth-child(2){animation-delay:220ms}.app[class*="in-"] main>.page>*:nth-child(3){animation-delay:320ms}.app[class*="in-"] main>.page>*:nth-child(n+4){animation-delay:420ms}
+.app[class*="in-"] .tabbar{animation:in-ab 700ms ease 500ms both}
+@keyframes in-ab{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes in-am{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes in-ca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes in-er{from{opacity:0;transform:translateX(-18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#sim,#rite{display:none!important}.app[class*="in-"] *{animation:none!important}}
+
+/* ===== round 5: the Choosing Ceremony, one per faction ===== */
+#cer{position:fixed;inset:0;z-index:65;display:grid;place-items:center;overflow:hidden;
+ background:radial-gradient(120% 80% at 50% 50%,#121214 0,#000 70%);color:#fff}
+#cer::before{content:"";position:absolute;inset:0;opacity:.14;mix-blend-mode:overlay;pointer-events:none;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+#cer::after{content:"";position:absolute;inset:0;pointer-events:none;box-shadow:inset 0 0 160px 40px #000}
+#cer.out{animation:cer-out 500ms ease forwards}
+@keyframes cer-out{to{opacity:0;filter:blur(8px)}}
+#cer .cer-in{position:relative;width:100%;height:100%;display:grid;place-items:center}
+#cer.on .cer-in{animation:cer-shake 380ms steps(5) .55s}
+@keyframes cer-shake{0%{transform:translate(0)}20%{transform:translate(-5px,3px)}40%{transform:translate(4px,-4px)}60%{transform:translate(-3px,2px)}80%{transform:translate(2px,-1px)}100%{transform:none}}
+#cer .cer-drop{position:absolute;left:50%;top:50%;width:14px;height:20px;margin:-10px 0 0 -7px;background:#8f0a1e;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;
+ box-shadow:inset -2px -3px 3px rgba(0,0,0,.45),0 0 12px rgba(160,10,30,.6);opacity:0;transform:translateY(-60vh)}
+#cer.on .cer-drop{animation:cer-drop .55s cubic-bezier(.55,0,1,.6) forwards}
+@keyframes cer-drop{0%{opacity:1;transform:translateY(-60vh) scaleY(1.3)}96%{opacity:1;transform:translateY(0) scaleY(1.3)}100%{opacity:0;transform:scale(2.4,.3)}}
+#cer .cer-fx{position:absolute;inset:0}
+#cer .cer-fx>*{position:absolute;display:block}
+#cer .cer-symw{position:relative;z-index:2;margin-top:-90px}
+#cer .cer-sym{width:150px;height:150px;fill:none;stroke:var(--c);stroke-width:3.2;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 14px color-mix(in srgb,var(--c) 70%,transparent))}
+#cer.on .cer-sym circle{animation:draw .9s cubic-bezier(.6,0,.2,1) .7s forwards}
+#cer.on .cer-sym path{animation:draw 1s cubic-bezier(.6,0,.2,1) .95s forwards}
+@keyframes draw{to{stroke-dashoffset:0}}
+#cer .cer-name{position:absolute;z-index:2;top:calc(50% + 40px);margin:0;font:800 46px/1 var(--w-display,system-ui);letter-spacing:.16em;text-transform:uppercase;color:#fff;
+ text-shadow:0 0 30px color-mix(in srgb,var(--c) 80%,transparent),2px 2px 0 rgba(0,0,0,.6);opacity:0;padding-left:.16em}
+#cer.on .cer-name{animation:stamp .5s cubic-bezier(.2,1.4,.4,1) 1.55s forwards}
+@keyframes stamp{0%{opacity:0;transform:scale(2.6);filter:blur(10px)}60%{opacity:1;filter:none}100%{opacity:1;transform:none}}
+#cer .cer-sub{position:absolute;z-index:2;top:calc(50% + 100px);margin:0;font:600 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.3em;text-transform:uppercase;color:var(--c);opacity:0}
+#cer.on .cer-sub{animation:wel-fadein .6s ease 2s forwards}
+/* Abnegation: grey stones fall and settle, heavy and humble */
+#cer.f-abnegation{background:radial-gradient(120% 80% at 50% 55%,#2c2c2e 0,#0a0a0a 70%)}
+#cer.f-abnegation .cer-fx b{left:calc(50% + var(--x));top:calc(50% + 150px + var(--y));width:var(--s);height:calc(var(--s)*.78);margin-left:calc(var(--s)/-2);
+ border-radius:46% 54% 42% 58%/55% 45% 55% 45%;background:radial-gradient(circle at 34% 30%,#c7c7cc,#636366 45%,#2c2c2e 85%);box-shadow:inset -3px -4px 5px rgba(0,0,0,.55),0 4px 6px rgba(0,0,0,.6);
+ transform:translateY(-120vh) rotate(var(--r))}
+#cer.on.f-abnegation .cer-fx b{animation:stone .75s cubic-bezier(.55,0,1,.45) var(--d) forwards}
+@keyframes stone{82%{transform:translateY(0) rotate(0)}90%{transform:translateY(-7px) rotate(4deg)}100%{transform:translateY(0) rotate(0)}}
+#cer.f-abnegation .dust{left:50%;top:calc(50% + 150px);width:320px;height:60px;margin-left:-160px;border-radius:50%;background:radial-gradient(closest-side,rgba(174,174,178,.45),transparent);opacity:0}
+#cer.on.f-abnegation .dust{animation:dust 1.4s ease-out 1s forwards}
+@keyframes dust{0%{opacity:0;transform:scale(.4)}30%{opacity:1}100%{opacity:0;transform:scale(1.6,1.2) translateY(-20px)}}
+/* Amity: soil bursts up, the tree grows, warm embers drift on the air */
+#cer.f-amity{background:radial-gradient(120% 80% at 50% 60%,color-mix(in srgb,var(--c) 30%,#1a0d06) 0,#070302 70%)}
+#cer.f-amity .cer-fx b{left:50%;top:50%;width:var(--s);height:var(--s);border-radius:40%;background:#5a3a22;box-shadow:inset -1px -2px 2px rgba(0,0,0,.5);opacity:0}
+#cer.on.f-amity .cer-fx b{animation:soil 1.1s cubic-bezier(.2,.6,.4,1) var(--d) forwards}
+@keyframes soil{0%{opacity:1;transform:none}45%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(calc(var(--dx)*1.3),calc(var(--dy)*-.4 + 120px))}}
+#cer.f-amity .cer-fx u{left:var(--x);bottom:-10px;width:var(--s);height:var(--s);border-radius:50%;background:radial-gradient(#ffe39a,color-mix(in srgb,var(--c) 80%,#ffb347));box-shadow:0 0 10px #ffb347;opacity:0}
+#cer.on.f-amity .cer-fx u{animation:ember 3s ease-out var(--d) forwards}
+@keyframes ember{0%{opacity:0;transform:none}20%{opacity:1}100%{opacity:0;transform:translate(var(--w),-75vh)}}
+/* Candor: the glass cracks, flashes white and shatters into black and white shards */
+#cer.f-candor .crack{left:0;top:0;width:100%;height:100%;fill:none;stroke:#fff;stroke-width:1.6;stroke-dasharray:1;stroke-dashoffset:1;filter:drop-shadow(0 0 3px #fff)}
+#cer.on.f-candor .crack path{animation:draw .25s linear .55s forwards,fade .4s ease .95s forwards}
+@keyframes fade{to{opacity:0}}
+#cer.f-candor .flash{inset:0;background:#fff;opacity:0}
+#cer.on.f-candor .flash{animation:flash .5s ease-out .85s}
+@keyframes flash{0%{opacity:0}15%{opacity:.95}100%{opacity:0}}
+#cer.f-candor .cer-fx b{left:50%;top:50%;width:var(--s);height:var(--s);margin:calc(var(--s)/-2);clip-path:polygon(var(--p));background:linear-gradient(135deg,rgba(255,255,255,.95),rgba(255,255,255,.55));opacity:0}
+#cer.f-candor .cer-fx b.k{background:linear-gradient(135deg,#3a3a3c,#000);outline:1px solid #fff}
+#cer.on.f-candor .cer-fx b{animation:shard 1.2s cubic-bezier(.1,.7,.3,1) .9s forwards}
+@keyframes shard{0%{opacity:1;transform:none}100%{opacity:0;transform:translate(var(--dx),var(--dy)) rotate(var(--r)) scale(.6)}}
+#cer.f-candor .cer-sym{stroke:#fff;filter:drop-shadow(0 0 12px var(--c))}
+/* Erudite: the drop hits water, ripples spread, a faint lattice of knowledge */
+#cer.f-erudite{background:radial-gradient(120% 80% at 50% 55%,color-mix(in srgb,var(--c) 26%,#020611) 0,#000 72%)}
+#cer.f-erudite .cer-fx b{left:50%;top:50%;width:40px;height:16px;margin:-8px 0 0 -20px;border-radius:50%;border:2px solid var(--c);opacity:0;box-shadow:0 0 10px color-mix(in srgb,var(--c) 60%,transparent)}
+#cer.on.f-erudite .cer-fx b{animation:ripple 1.8s cubic-bezier(.2,.6,.3,1) var(--d) forwards}
+@keyframes ripple{0%{opacity:1;transform:scale(.2)}100%{opacity:0;transform:scale(11)}}
+#cer.f-erudite .cer-fx u{left:50%;top:50%;width:5px;height:9px;border-radius:50% 50% 50% 50%/60% 60% 40% 40%;background:color-mix(in srgb,var(--c) 70%,#fff);opacity:0}
+#cer.on.f-erudite .cer-fx u{animation:splash .8s cubic-bezier(.2,.6,.5,1) var(--d) forwards}
+@keyframes splash{0%{opacity:1;transform:none}50%{opacity:1;transform:translate(var(--dx),var(--dy))}100%{opacity:0;transform:translate(calc(var(--dx)*1.2),40px)}}
+#cer.f-erudite .grid{inset:0;opacity:0;background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c) 22%,transparent) 0 1px,transparent 1px 32px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 22%,transparent) 0 1px,transparent 1px 32px);
+ -webkit-mask-image:radial-gradient(closest-side,#000,transparent);mask-image:radial-gradient(closest-side,#000,transparent)}
+#cer.on.f-erudite .grid{animation:wel-fadein 1.4s ease .9s forwards}
+/* the emblem on the reveal card */
+#welcome .wel-sym .sym{width:56px;height:56px;margin-bottom:4px;fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 10px color-mix(in srgb,var(--c) 60%,transparent));animation:wel-fadein .6s ease both}
+#welcome .wel-tm{text-transform:uppercase;letter-spacing:.14em;font-weight:800}
+/* ===== faction accents across the app ===== */
+.app{--blue:var(--me);isolation:isolate;position:relative}
+.app::before{content:"";position:fixed;inset:0 0 auto 0;height:360px;z-index:-1;pointer-events:none;background:radial-gradient(90% 100% at 50% 0,color-mix(in srgb,var(--me,#000) 20%,transparent),transparent 70%)}
+.app .hero{position:relative}
+.app .hero-symw{position:absolute;top:14px;right:14px;z-index:3}
+.app .hero-sym{width:46px;height:46px;fill:none;stroke:#fff;stroke-width:4;stroke-linecap:round;stroke-linejoin:round;filter:drop-shadow(0 0 8px var(--me)) drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+.app .hero #heroEye{color:var(--me)}
+.app .lt::after{content:"";display:block;width:28px;height:3px;margin-top:6px;border-radius:2px;background:var(--me)}
+.app ::selection{background:color-mix(in srgb,var(--me) 45%,transparent)}
+@media (prefers-reduced-motion:reduce){#cer{display:none!important}}
+#cer .cer-name{font-size:clamp(30px,9.4vw,46px);letter-spacing:.12em;padding-left:.12em;white-space:nowrap}
+
+/* ===== Liquid Glass layer (WebGL refraction) ===== */
+.lg-layer{position:absolute!important;inset:0;padding:0!important;gap:0!important;z-index:-1;pointer-events:none;border-radius:inherit}
+.lg-layer canvas{box-shadow:none!important;border-radius:inherit!important}
+.lg{isolation:isolate;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important}
+.lg:not(.wel-search){box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.35)!important}
+#welcome .wel-search.lg{border-radius:18px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.14)}
+#welcome .wel-search.lg #who{background-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
+.lg>:not(.lg-layer){position:relative}
+.tabbar.lg>:not(.lg-layer){position:relative;z-index:1}
+.app .hero #heroEye{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6);filter:brightness(1.25)}
+
+/* Relay explainer in the hero, replaces the stat row */
+.app .hero .relay{margin-top:16px;padding-top:14px;border-top:.5px solid var(--sep)}
+.app .hero .relay-h{margin:0 0 10px;font:700 13px/18px var(--font);letter-spacing:.06em;text-transform:uppercase;color:var(--me)}
+.app .hero .relay ol{list-style:none;margin:0;padding:0;display:grid;gap:8px;counter-reset:leg}
+.app .hero .relay li{counter-increment:leg;display:flex;align-items:center;gap:10px;font:400 15px/20px var(--font);color:var(--label-2)}
+.app .hero .relay li::before{content:counter(leg);flex:none;display:grid;place-items:center;width:22px;height:22px;border-radius:50%;background:color-mix(in srgb,var(--me) 22%,transparent);color:var(--me);font:700 12px/1 var(--font)}
+.app .hero .relay b{color:var(--label);font-weight:600}
 </style>
-<script>new MutationObserver(()=>{for(const c of document.querySelectorAll('.stack td:not([data-l])')){let i=0,p=c;while(p=p.previousElementSibling)i+=p.colSpan;c.dataset.l=c.closest('table').rows[0].cells[i]?.textContent||''}}).observe(document,{childList:true,subtree:true})</script>
+
 </head>
 <body>
-<div class="app">
-<h1>NYE Color Olympics</h1>
-<nav aria-label="Pages">
-  <a href="#overview" aria-current="page">Overview</a><a href="#teams">Teams</a><a href="#stations">Stations</a><a href="#rain">Rainy day</a><a href="#prep">Prep</a><a href="#budget">Budget</a><a href="#swaps">Swaps</a>
-</nav>
-<main>
-
-<p id="live" class="live" hidden></p>
-<div class="page" id="overview">
-  <div class="intro">
-    <p>A four-team relay across the whole estate, with everyone dry and fed before the countdown</p>
-    <ul class="stats">
-      <li><span class="burn">15</span>stations</li><li><span class="burn">4</span>teams</li><li><span class="burn">67</span>people</li><li><span class="burn" id="perHead"></span>a head</li>
-    </ul>
-  </div>
-  <section class="pane">
-    <div class="ph"><h2>The course</h2><span class="wide">Tap a number for its rules</span><span class="narrow">Swipe, then tap a number</span></div>
-    <div class="tl" tabindex="0" role="region" aria-label="Course timeline, scrolls sideways"><div class="grid" id="grid"></div></div>
-  </section>
-  <section class="pane">
-    <div class="ph"><h2>The Estate Relay</h2><span>North at the top</span></div>
-    <p class="lede" style="padding:10px 16px;margin:0">After Fireball, run from the terrace to the kitchen and tap in the saltine pair.</p><div class="mapwrap"><svg id="mapSvg" viewBox="0 0 400 490" role="group" aria-label="Map of the course: start on the terrace, kitchen, out across the back field, back to the terrace and dining room, round the front lawn, up on the roof, the pool, then the finish by the barbecue lawn"></svg></div>
-  </section>
-  <div class="two">
-    <div class="stack-col">
-      <section class="pane">
-        <div class="ph"><h2>How it works</h2></div>
-        <div class="body">
-          <p>Every team gets a colour and 16 or 17 people. The baton starts at the house, heads out across the field, comes back, crosses the lawn, goes through the pool and ends at the flag. Everyone runs at least two stations, never back to back, so after one you follow the baton and get to your next. Nobody carries the whole team's drinking. First team to raise their flag wins.</p>
-          <ul>
-            <li>Everyone gets a printed sheet with the rules and their stations.</li>
-            <li>Be at your station before the relay starts.</li>
-            <li>Spicy stations are opt-in, and assigned by who's comfortable with whom.</li>
-          </ul>
-        </div>
-      </section>
+<div id="welcome" class="wel" hidden>
+  <div id="confetti" aria-hidden="true"></div>
+  <div id="cer" aria-hidden="true" hidden><div class="cer-in"><i class="cer-drop"></i><div class="cer-fx"></div><div class="cer-symw"></div><p class="cer-name"></p><p class="cer-sub"></p></div></div>
+  <div id="sim" aria-hidden="true" hidden><div class="sim-in"><p class="sim-k">Aptitude test</p><p class="sim-t" id="simT"></p><span class="sim-bar"><i></i></span></div></div>
+  <div class="wel-photo"><img src="house.jpg" width="1270" height="1796" alt="North Cadbury Court from the lawn, with the terrace steps" fetchpriority="high" decoding="async"></div>
+  <div class="wel-ext" aria-hidden="true"><img src="house.jpg" alt="" decoding="async"></div>
+  <button class="wel-back" id="backIn" type="button" aria-label="Back to the Games" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <div class="wel-in">
+    <header class="wel-head">
+      <p class="wel-eyebrow">New Year’s Eve at North Cadbury Court</p>
+      <h1 class="wel-title">NYE Color Olympics</h1>
+      <p class="wel-body">We’re so excited to have you. Find your name to learn your faction.</p>
+    </header>
+    <div class="wel-pick" id="step1">
+      <label class="wel-vh" for="who">Find your name</label>
+      <div class="wel-search">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5 20 20"/></svg>
+        <input id="who" type="search" autocomplete="off" autocapitalize="words" autocorrect="off" spellcheck="false" enterkeyhint="go" placeholder="Find your name" aria-controls="whoList">
+      </div>
+      <ul id="whoList" class="wel-results" aria-label="Players" hidden></ul>
+      <div class="wel-foot">
+        <button class="wel-plain" id="skip" type="button">Not now, just look around</button>
+      </div>
     </div>
-    <section class="pane">
-      <div class="ph"><h2>The route</h2><span>In the order the baton runs</span></div>
-      <ol class="rows route" id="routeList"></ol>
-    </section>
+    <div class="wel-reveal" id="step2" hidden aria-live="polite">
+      <div class="wel-card">
+        <p class="wel-yn" id="revName"></p>
+        <div class="wel-sym" id="revSym"></div><p class="wel-tm" id="revTeam"></p>
+      </div>
+      <div id="revRest" class="wel-rest">
+        <p class="wel-note">Faction before blood. Find your faction now: you race together, and only one faction wins.</p>
+        <h2 class="wel-h">Your stations</h2>
+        <ol class="wel-group wel-legs" id="revLegs"></ol>
+        <button class="wel-more" id="revMatesH" type="button" aria-expanded="false" aria-controls="revMatesWrap"><span>See your faction</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="wel-drop" id="revMatesWrap"><div><ul class="wel-group wel-mates" id="revMates"></ul></div></div>
+      </div>
+      <div class="wel-foot wel-foot-rev">
+        <button class="wel-go" id="revGo" type="button">Join your faction</button>
+        <button class="wel-plain" id="revBack" type="button">Not you? Pick again</button>
+      </div>
+    </div>
   </div>
 </div>
 
-<div class="page" id="rain">
-  <div class="intro"><p>If it rains, the relay moves into the house and basement: same teams and stations in a new order, with a few swaps so nobody runs back to back. Only the Frozen T-Shirt Finale stays outside</p></div>
+<div id="rite" aria-hidden="true" hidden><i></i><i></i><i></i></div>
+<div class="app" id="app" hidden>
+<header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player"></button></header>
+<h1 class="lt" id="largeTitle">The Games</h1>
+<nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 1 1 1.6-9.7A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><span>Rainy day</span></a></nav>
+<main>
+<div class="page" id="overview">
+  <section class="suit" id="suitBox" hidden><p class="suit-k">Specially selected</p><h2>Go grab your bathing suit</h2><p>Your faction picked you for the Beer Dive &amp; Boob Luge at the pool. Change before the race starts and be on the pool deck before the baton reaches you. Dauntless would be proud</p><a href="#s12">See the pool rules</a></section>
+  <div class="hero"><div class="hero-symw" id="heroSym" aria-hidden="true"></div>
+    <div class="hero-ph"><img src="aerial.jpg" alt="North Cadbury Court and its lawns from above" fetchpriority="high"></div>
+    <p class="eyebrow" id="heroEye">The Race</p>
+    <h2 id="heroLine"></h2>
+    <p class="s" id="heroSub"></p>
+    <div class="relay" aria-label="How the relay works"><p class="relay-h">It’s a relay race</p><ol>
+      <li><span><b>4 factions</b> race each other</span></li>
+      <li><span><b>15 stations</b>, run in order</span></li>
+      <li><span><b>Finish your station</b>, pass the baton</span></li>
+      <li><span><b>Count on your faction</b>, every leg matters</span></li>
+      <li><span><b>First faction</b> across the line wins</span></li></ol></div>
+  </div>
+  <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><span>Tap one for its rules</span></div><ol class="rows" id="myList"></ol></section>
   <section class="pane">
-    <div class="ph"><h2>Rainy-day map</h2><span>Numbers are the rainy running order</span></div>
-    <div class="mapwrap"><svg id="rainSvg" role="group" aria-label="Rainy-day course: ground floor rooms, up to the roof, down to the basement disco and casino, back up to the Ballroom, terrace and indoor pool, and out to the front lawn for the finale"></svg></div>
+    <div class="ph"><h2>The course</h2><span class="mapkey" id="mapKey"></span></div>
+    <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 400 490" role="group" aria-label="Map of the course with your stations highlighted"></svg></div>
   </section>
   <section class="pane">
-    <div class="ph"><h2>Rainy-day course</h2><span>In the order the baton runs</span></div>
-    <ol class="rows route" id="rainList"></ol>
+    <div class="ph"><h2>The rules of the race</h2><span>One race. One winner. Everyone else loses</span></div>
+    <ol class="rules">
+      <li><span class="n">1</span><div><b>This is a race</b><p>Point blank. Four factions run the same 15 stations, baton in hand. The first faction through the Shatter the Shirt Finale wins. Every other faction loses</p></div></li>
+      <li><span class="n">2</span><div><b>Faction before blood</b><p>You run for your faction, not your friends. Cheer your own, outrun the rest, and never help a rival faction</p></div></li>
+      <li><span class="n">3</span><div><b>The baton moves the race</b><p>It starts on the terrace with Start Your Engines and passes runner to runner. Your station starts the second your faction’s baton reaches you, not before</p></div></li>
+      <li><span class="n">4</span><div><b>Be in position early</b><p>Be at your first station before the gun. After your leg, follow the baton to your next one. Nobody runs two stations back to back</p></div></li>
+      <li><span class="n">5</span><div><b>Finish it, then pass it</b><p>Every station has a judge. Do the whole thing to their standard or you don’t move on. No shortcuts</p></div></li>
+      <li><span class="n">6</span><div><b>Losers go factionless</b><p>Second place is the first loser. Only one faction is crowned tonight; everyone else is factionless until next New Year’s Eve</p></div></li>
+    </ol>
   </section>
-  <section class="pane">
-    <div class="ph"><h2>Rainy-day swaps</h2><span>Only if it rains</span></div>
-    <p class="lede" style="padding:10px 16px;margin:0">The new order puts some stations side by side, so these runners trade one station to stay off back-to-back legs</p>
-    <ol class="rows" id="rainSwaps"></ol>
+  <section class="pane"><div class="ph"><h2>The baton’s path</h2><span>In the order the baton runs</span></div><ol class="rows route" id="routeList"></ol></section>
+  <section class="pane faq">
+    <div class="ph"><h2>Questions</h2></div>
+    <details><summary>When do I need to be ready?</summary><p>At your first station before the start. After that, follow the baton to your next one</p></details>
+    <details><summary>How do I find my station?</summary><p>Your stations glow in your team colour on the map. Tap any marker for the rules and who you’re up against</p></details>
+    <details><summary>What if it rains?</summary><p>The whole relay moves into the house and basement, in a new order. Check the Rainy day tab: a few runners trade one station</p></details>
+    <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station, a bathing suit too</p></details>
+    <details><summary>How does a faction win?</summary><p>It’s a race. The first faction to finish the Shatter the Shirt Finale and signal the win takes it all. There is no second place</p></details>
   </section>
-  <section class="pane">
-    <div class="ph"><h2>What changes indoors</h2></div>
-    <ol class="rows" id="rainNotes"></ol>
-  </section>
-  <p class="lede">Rooms are from the North Cadbury Court 3D tour and brochure. Tap a station for its rules.</p>
 </div>
 
 <div class="page" id="teams">
   <div class="filters" role="group" aria-label="Pick a team" id="teamPick"></div>
-  <section class="pane" id="allTeams">
-    <div class="ph"><h2>All teams</h2><span id="allMeta"></span></div>
-    <div class="all" id="allList"></div>
-  </section>
-  <div id="teamEdit" hidden>
-  <section class="pane">
-    <div class="ph"><i class="sw" id="teamSw"></i><h2 id="teamName"></h2><span id="teamMeta"></span></div>
-    <div class="hint"><span id="hint" aria-live="polite"></span><button class="f" id="reset" type="button">Reset team</button></div>
-    <ol class="rows asg" id="asgList"></ol>
-  </section>
-  <div>
-    <section class="pane">
-      <div class="ph"><h2>Who runs where</h2><span id="peopleMeta"></span></div>
-      <ol class="rows people" id="freeList"></ol>
-    </section>
-  </div>
-  </div>
-  <p class="lede">Mock assignments to adjust. Everyone runs at least two stations, never back to back: after one, follow the baton and get to your next. Nobody has more than two drinking legs. Names on the spicy, pool and smoking stations are placeholders until people opt in. Your edits save on this phone or computer only, so other people won't see them.</p>
+  <section class="pane"><div class="ph" id="teamHead"></div><ul class="roster" id="teamRoster"></ul></section>
+  <section class="pane"><div class="ph"><h2>Their stations</h2><span>Who runs what, in the order of the race</span></div><ol id="teamList"></ol></section>
 </div>
 
 <div class="page" id="stations">
-  <div class="filters" role="group" aria-label="Filter stations" id="filters"></div>
+  <div class="filters" role="group" aria-label="Filter stations" id="stFilter"></div>
   <div id="list"></div>
 </div>
 
-<div class="page" id="prep">
-  <section class="pane">
-    <div class="ph"><h2>Prep, from now to midnight</h2></div>
-    <ol class="rows prep" id="prepList"></ol>
-  </section>
-  <p class="lede">Who owns each job gets filled in on the planning sheet.</p>
-  <section class="pane shop">
-    <div class="ph"><h2>Shopping list</h2><button class="f" id="copyShop" type="button">Copy list</button></div>
-    <div id="shopList"></div>
-    <textarea id="shopText" readonly rows="10" aria-label="Shopping list to copy"></textarea>
-  </section>
+<div class="page" id="rain">
+  <div class="intro"><p>If it rains, the relay moves into the house and basement in a new order. Only the Shatter the Shirt Finale stays outside</p></div>
+  <div class="band"><img src="disco.jpg" alt="The vaulted basement disco lit up with coloured lights" loading="lazy"><span>The disco is waiting downstairs</span></div>
+  <section class="pane"><div class="ph"><h2>Your rainy day</h2></div><div class="rainme" id="rainMine"></div></section>
+  <section class="pane"><div class="ph"><h2>Rainy-day map</h2><span>Numbers are the rainy running order</span></div><div class="mapwrap"><svg id="rainSvg" role="group" aria-label="Rainy-day course with your stations highlighted"></svg></div></section>
+  <section class="pane"><div class="ph"><h2>Rainy-day course</h2><span>In the order the baton runs</span></div><ol class="rows route" id="rainList"></ol></section>
+  <section class="pane"><div class="ph"><h2>What changes indoors</h2></div><ol class="rows" id="rainNotes"></ol></section>
 </div>
-
-<div class="page" id="budget">
-  <div class="two">
-    <section class="pane">
-      <div class="ph"><h2>Budget</h2><span>About <b id="headNote" style="font-weight:400"></b> a head</span></div>
-      <ul class="rows sum" id="sum"></ul>
-    </section>
-    <section class="pane">
-      <div class="ph k k-drink"><svg aria-hidden="true"><use href="#i-drink"/></svg><h2>Drinks to set aside</h2><span>From what we have</span></div>
-      <ul class="rows kv" id="drinks"></ul>
-    </section>
-  </div>
-  <section class="pane buy">
-    <div class="ph"><h2>Shopping checklist</h2><span id="got"></span></div>
-    <ul class="rows chk" id="items"></ul>
-  </section>
-  <p class="lede">Ticks are shared: everyone on the claude.ai link sees what's been bought. Optional extras not in the total: team bandanas and a winners' trophy, about £132.50.</p>
-</div>
-
-<div class="page" id="swaps">
-  <section class="pane">
-    <div class="ph"><h2>Swaps and extras</h2></div>
-    <div class="swaps" id="swapList"></div>
-  </section>
-  <p class="lede">Backups if a station doesn't land, plus a few very British additions.</p>
-</div>
-
 </main>
-<footer>
-  Live plan: changes made on the Teams tab show here for everyone. Budget notes live on the <a href="https://docs.google.com/spreadsheets/d/1HVoTselxQYqGxmIldiXQaLj6zPVhY4hLDg3qtKs6ftY/edit">planning sheet</a>.
-</footer>
+<div class="switch"><button type="button" id="switchBtn">Back to the start · pick a different name</button></div>
+<footer>Happy New Year from the organisers. See you on the terrace</footer>
 </div>
-
 <!-- Icons: lucide -->
 <svg hidden aria-hidden="true">
 <symbol id="i-drink" viewBox="0 0 24 24"><path d="M17 11h1a3 3 0 0 1 0 6h-1M9 12v6M13 12v6M14 7.5c-1 0-1.44.5-3 .5s-2-.5-3-.5-1.72.5-2.5.5a2.5 2.5 0 0 1 0-5c.78 0 1.57.5 2.5.5S9.44 2 11 2s2 1.5 3 1.5 1.72-.5 2.5-.5a2.5 2.5 0 0 1 0 5c-.78 0-1.5-.5-2.5-.5ZM5 8v12a2 2 0 0 0 2 2h8a2 2 0 0 0 2-2V8"/></symbol>
@@ -346,27 +1127,26 @@ footer a{color:var(--ink)}
 <symbol id="i-physical" viewBox="0 0 24 24"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></symbol>
 <symbol id="i-task" viewBox="0 0 24 24"><path d="m9 11 3 3L22 4M21 12v7a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h11"/></symbol>
 </svg>
-
 <script>
 {
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const $=id=>document.getElementById(id);
 const S=[
-[1,"Coffee & Fireball",1,"Start line (terrace)","House","Take a shot of coffee, then a shot of Fireball. Glass down, tag the next leg.","Fireball straight from the freezer, 25ml singles. Cold brew poured ahead for each team.",1,""],
-[2,"Saltine Crackers",2,"House: kitchen","House","Both partners eat 6 saltine crackers each, 12 in total. As soon as you've both swallowed the last one, move on.","Count out 12 crackers per pair before the start, plus spares.",0,""],
-[3,"Long Division",2,"House: kitchen","House","Solve one long-division problem by hand together. Judge checks; wrong answer means a fresh problem.","Give it to a pair who already did an earlier drinking leg, like Coffee & Fireball or Belly-Button Tequila. Three printed problems per team at the same difficulty.",0,""],
+[1,"Start Your Engines",1,"Start line (terrace)","House","Take a shot of coffee, then a shot of Fireball. Glass down, tag the next leg.","Fireball straight from the freezer, 25ml singles. Cold brew poured ahead for each team.",1,""],
+[2,"Finish the Cracker",2,"House: kitchen","House","Both partners eat 6 saltine crackers each, 12 in total. As soon as you've both swallowed the last one, move on.","Count out 12 crackers per pair before the start, plus spares.",0,""],
+[3,"Long Division",2,"House: kitchen","House","Solve one long-division problem by hand together. Judge checks; wrong answer means a fresh problem.","Give it to a pair who already did an earlier drinking leg, like Start Your Engines or Belly-Button Tequila. Three printed problems per team at the same difficulty.",0,""],
 [4,"Magnum Ice Cream",2,"Across the field","The field","Both of you eat a whole Magnum as fast as you can. Both last bites swallowed, tag the next leg.","Magnums stay in the freezer until the baton leaves the house, then out to the field in a cool box.",0,""],
 [5,"Watermelon Bowl",2,"Across the field","The field","Eat half a watermelon between you, pour two beers into the empty half, drink them from it.","Slowest station on the course. Pre-cut halves; quarters if melons are scarce.",1,""],
 [6,"Belly-Button Tequila",2,"Terrace","Back to the house","One lies on their back. Partner licks the belly button, adds salt, pours a tequila shot in. First person sits up, drinks it, then takes the lime wedge from partner's mouth.","Volunteers only; pairs who already know each other. Mat or towel down.",1,"int"],
 [7,"Hidden Ice",2,"By the terrace, then just inside","Back to the house","Find your team's hidden Smirnoff Ice outside by the terrace, bring it just inside the door, and one of you chugs it there.","Ices hidden in a marked zone by the terrace, tagged with team-colour tape.",1,""],
 [8,"The Great British Dunk",2,"House: dining table","Back to the house","Both of you dunk a Rich Tea in a hot cuppa for a full 5-second count, then get it into your mouth in one piece. It breaks, new biscuit.","Big pot brewed before the start; hot, not scalding. Top up the water every couple of teams.",0,""],
-[9,"Drive on the Roof",1,"Roof","Back to the house","Stand the bat up, forehead on the knob, spin 10 times. Chug a beer, then run to the next station.","Grass only, spotter on hand, away from the pool and steps.",1,"phy"],
+[9,"Longest Drive",1,"Roof","Back to the house","Stand the bat up, forehead on the knob, spin 10 times. Chug a beer, then run to the next station.","Grass only, spotter on hand, away from the pool and steps.",1,"phy"],
 [10,"Happy Meal Showdown",1,"Lawn (centre)","Lawn","Head-to-head vs the next runner who arrives. Rock paper scissors: winner eats, loser runs to the checkpoint and back, then RPS again. First to finish their meal moves on. Loser keeps their meal and waits for the next runner. The last runner waits 30 seconds, then moves on.","Halfway on purpose: the head-to-head pulls the field back together. First runner waits for an opponent. Checkpoint about 20m out. Needs a judge.",0,""],
 [11,"Flip Cup",3,"Lawn (table)","Lawn","Three rounds. Each player drinks and flips in turn; all three cups flipped is one round.","Cups about a third full.",1,""],
-[12,"Boob Luge & Beer Dive",2,"Pool deck","Pool","Bathing suits on. On the deck, A pours a whole drink down their chest into B's mouth. Then both jump in feet first: B grabs a can from the bottom of the pool and passes it to A, who shotguns or funnels it.","Always a same-gender pair, close friends. Pour by the shallow end, then straight in. Lifeguard on deck, no diving, strong swimmers only.",1,"int"],
-[13,"Royal Formation",8,"Finish lawn","Finish","Eight people form the shape (two per ball, four for the shaft), then scream GOD SAVE THE QUEEN in unison.","Staffed by the first 8 teammates done with their legs. Film it from a balcony.",0,"group"],
-[14,"Rolling Station",2,"Smoking area (outside)","Finish","Each pair rolls a cigarette to the judge's standard, then finishes everything provided.","Tobacco only. Smokers only, outside. Herbal blend for anyone who wants in without nicotine.",0,""],
-[15,"Frozen T-Shirt Finale",2,"Finish (flag)","Finish","Break apart the frozen T-shirt and put it on your partner. Partner makes out with a teammate of their preferred gender (opt-in), then signals the win. Clock stops on the signal.","Win signal still to pick. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
+[12,"Beer Dive & Boob Luge",2,"Pool deck","Pool","Bathing suits on. On the deck, A pours a whole drink down their chest into B's mouth. Then both jump in feet first: B grabs a can from the bottom of the pool and passes it to A, who shotguns or funnels it.","Always a same-gender pair, close friends. Pour by the shallow end, then straight in. Lifeguard on deck, no diving, strong swimmers only.",1,"int"],
+[13,"The Royal Formation",8,"Finish lawn","Finish","Eight people form the shape (two per ball, four for the shaft), then scream GOD SAVE THE QUEEN in unison.","Staffed by the first 8 teammates done with their legs. Film it from a balcony.",0,"group"],
+[14,"Greenhouse",2,"Smoking area (outside)","Finish","Each pair rolls a cigarette to the judge's standard, then finishes everything provided.","Tobacco only. Smokers only, outside. Herbal blend for anyone who wants in without nicotine.",0,""],
+[15,"Shatter the Shirt Finale",2,"Finish (flag)","Finish","Break apart the frozen T-shirt and put it on your partner. Partner makes out with a teammate of their preferred gender (opt-in), then signals the win. Clock stops on the signal.","Win signal still to pick. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
 ];
 const zones=["House","The field","Back to the house","Lawn","Pool","Finish"];
 const teams=[["Abnegation","green",16],["Amity","red",17],["Candor","purple",17],["Erudite","blue",17]];
@@ -377,17 +1157,10 @@ S.forEach(s=>s.kinds=kindsOf(s));
 const icon=k=>`<svg aria-hidden="true"><use href="#i-${k}"/></svg>`;
 const tags=ks=>`<div class="tags">${ks.map(k=>`<span class="tag k-${k}">${icon(k)}${K[k]}</span>`).join('')}</div>`;
 const burn=t=>`<span class="burn">${esc(t)}</span>`;
+const ico=n=>`<svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="${stops[n-1][3]}"/></svg>`;
 const ppl=n=>n+(n===1?' person':' people');
-
-let row=1;
-$('grid').innerHTML=`<div class="hd" style="grid-row:1;border-top:0;color:var(--ink-3);font-weight:400">Leg</div>`
- +S.reduce((a,s)=>(a.length&&a[a.length-1][0]===s[4]?a[a.length-1][2]++:a.push([s[4],s[0],1]),a),[]).map(([z,f,n])=>`<div class="leg" style="grid-row:1;grid-column:${f+1}/span ${n}">${esc(z)}</div>`).join('')
- +teams.map(([n,c,p],i)=>{row++;return `<div class="hd" style="--c:var(--${c});grid-row:${row}"><i></i>${n}</div><div class="team" style="--c:var(--${c});grid-row:${row}"><span>${p} people</span></div><div class="fin" style="grid-row:${row}"></div>`}).join('')
- +Object.keys(K).map(k=>{row++;return `<div class="hd k k-${k}" style="grid-row:${row}">${icon(k)}${K[k]}</div><div class="trk" style="grid-row:${row}"></div>`+S.filter(s=>s.kinds.includes(k)).map(s=>`<button class="blk k-${k}" style="grid-row:${row};grid-column:${s[0]+1}" data-s="${s[0]}" title="${esc(s[1])}" aria-label="${K[k]}: station ${s[0]}, ${esc(s[1])}"><span>${s[0]}</span></button>`).join('')}).join('');
-
-$('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}">${burn(s[0])}<b>${esc(s[1])}</b><span class="icons">${s.kinds.map(k=>`<i class="k-${k}" title="${K[k]}">${icon(k)}</i>`).join('')}</span></a>`).join('')}</div></li>`).join('');
-
-// rainy-day rooms, per station: [station, floor, room, what changes]
+const ROSTER={"Abnegation": ["Nico Hughes", "Ariadne Xenopoulos", "Ava Spotts", "Elena Hughes", "Grace Sipp", "Malachi", "Noam", "Rorke Kuttel", "Maggie Krassner", "Charlie Broadbent", "Lizzy Rueppel", "Sean Ervine", "Trenton Bricken", "Henry Pearson", "Aubrey Warley", "Ruhi Kamdar"], "Amity": ["Ayomide Soleye", "Charles Bacha", "Chloe Ventura", "Harrison Burke", "Emma Frati", "India Wilcox", "Khefri Wilcox", "Mehar Makker", "Nate Jones", "Nicolas Machado", "Sabrina Salgado", "Shaina Zafar", "Sienna Santer", "Arianna Shooshani", "Anastasia Ahani", "Josie Hughes", "Amenti"], "Candor": ["Felipe Mendez", "Ali Soufraki", "Alina", "Cassandra Galli", "Diego", "Ed Bracey", "John Pohmer", "Kristen Lewis", "Marco Hughes", "Sophie O’Reilly", "Will Sheng", "Nafsika", "Chloe Azar", "George Liatis", "Kelsey Zeng", "Kailey Dubinsky", "Dariush"], "Erudite": ["Alexander Bricken", "Bella Dunbar", "Cay O’Connor", "Emily Lennon", "Emily W", "Josh Siegel", "Maya Bluthenthal", "Zoe Metalios", "Palmer Nix", "Devan Jeffery", "Tomasz Wislicki", "Ben Rifkin", "Michael Cantor", "Noor", "Cate Delafield", "Juan Borges", "Michael Rubin"]};
+const ASSIGN={"Abnegation": {"a": {"1": ["Ava Spotts"], "2": ["Sean Ervine", "Trenton Bricken"], "3": ["Rorke Kuttel", "Charlie Broadbent"], "4": ["Henry Pearson", "Lizzy Rueppel"], "5": ["Elena Hughes", "Nico Hughes"], "6": ["Ariadne Xenopoulos", "Ava Spotts"], "7": ["Aubrey Warley", "Henry Pearson"], "8": ["Maggie Krassner", "Grace Sipp"], "9": ["Ruhi Kamdar"], "10": ["Nico Hughes"], "11": ["Rorke Kuttel", "Malachi", "Noam"], "12": ["Charlie Broadbent", "Sean Ervine"], "13": ["Elena Hughes", "Ruhi Kamdar", "Henry Pearson", "Grace Sipp", "Aubrey Warley", "Trenton Bricken", "Maggie Krassner", "Noam"], "14": ["Ariadne Xenopoulos", "Malachi"], "15": ["Lizzy Rueppel", "Nico Hughes"]}, "legs": {"Nico Hughes": [5, 10, 15], "Ariadne Xenopoulos": [6, 14], "Ava Spotts": [1, 6], "Elena Hughes": [5, 13], "Grace Sipp": [8, 13], "Malachi": [11, 14], "Noam": [11, 13], "Rorke Kuttel": [3, 11], "Maggie Krassner": [8, 13], "Charlie Broadbent": [3, 12], "Lizzy Rueppel": [4, 15], "Sean Ervine": [2, 12], "Trenton Bricken": [2, 13], "Henry Pearson": [4, 7, 13], "Aubrey Warley": [7, 13], "Ruhi Kamdar": [9, 13]}}, "Amity": {"a": {"1": ["Emma Frati"], "2": ["Ayomide Soleye", "Amenti"], "3": ["Josie Hughes", "India Wilcox"], "4": ["Anastasia Ahani", "Arianna Shooshani"], "5": ["Nicolas Machado", "Chloe Ventura"], "6": ["Sabrina Salgado", "Nate Jones"], "7": ["Ayomide Soleye", "Emma Frati"], "8": ["Shaina Zafar", "Josie Hughes"], "9": ["Mehar Makker"], "10": ["Anastasia Ahani"], "11": ["Sienna Santer", "Charles Bacha", "Khefri Wilcox"], "12": ["Chloe Ventura", "Sabrina Salgado"], "13": ["Mehar Makker", "Shaina Zafar", "Khefri Wilcox", "Arianna Shooshani", "Amenti", "Nate Jones", "India Wilcox", "Harrison Burke"], "14": ["Charles Bacha", "Nicolas Machado"], "15": ["Harrison Burke", "Sienna Santer"]}, "legs": {"Ayomide Soleye": [2, 7], "Charles Bacha": [11, 14], "Chloe Ventura": [5, 12], "Emma Frati": [1, 7], "India Wilcox": [3, 13], "Khefri Wilcox": [11, 13], "Mehar Makker": [9, 13], "Nate Jones": [6, 13], "Nicolas Machado": [5, 14], "Sabrina Salgado": [6, 12], "Shaina Zafar": [8, 13], "Sienna Santer": [11, 15], "Arianna Shooshani": [4, 13], "Anastasia Ahani": [4, 10], "Josie Hughes": [3, 8], "Amenti": [2, 13], "Harrison Burke": [13, 15]}}, "Candor": {"a": {"1": ["Kelsey Zeng"], "2": ["George Liatis", "Will Sheng"], "3": ["Chloe Azar", "Dariush"], "4": ["John Pohmer", "Ali Soufraki"], "5": ["Felipe Mendez", "Marco Hughes"], "6": ["Cassandra Galli", "Kelsey Zeng"], "7": ["John Pohmer", "Felipe Mendez"], "8": ["Alina", "Kailey Dubinsky"], "9": ["Kristen Lewis"], "10": ["Diego"], "11": ["Ed Bracey", "Cassandra Galli", "Nafsika"], "12": ["Ali Soufraki", "George Liatis"], "13": ["Marco Hughes", "Ed Bracey", "Chloe Azar", "Kristen Lewis", "Kailey Dubinsky", "Sophie O’Reilly", "Will Sheng", "Alina"], "14": ["Dariush", "Nafsika"], "15": ["Diego", "Sophie O’Reilly"]}, "legs": {"Felipe Mendez": [5, 7], "Ali Soufraki": [4, 12], "Alina": [8, 13], "Cassandra Galli": [6, 11], "Diego": [10, 15], "John Pohmer": [4, 7], "Kristen Lewis": [9, 13], "Marco Hughes": [5, 13], "Sophie O’Reilly": [13, 15], "Will Sheng": [2, 13], "Nafsika": [11, 14], "Chloe Azar": [3, 13], "George Liatis": [2, 12], "Kelsey Zeng": [1, 6], "Kailey Dubinsky": [8, 13], "Dariush": [3, 14], "Ed Bracey": [11, 13]}}, "Erudite": {"a": {"1": ["Bella Dunbar"], "2": ["Palmer Nix", "Devan Jeffery"], "3": ["Zoe Metalios", "Cate Delafield"], "4": ["Palmer Nix", "Cay O’Connor"], "5": ["Michael Cantor", "Maya Bluthenthal"], "6": ["Zoe Metalios", "Alexander Bricken"], "7": ["Emily Lennon", "Ben Rifkin"], "8": ["Michael Rubin", "Noor"], "9": ["Emily W"], "10": ["Michael Cantor"], "11": ["Devan Jeffery", "Josh Siegel", "Juan Borges"], "12": ["Tomasz Wislicki", "Michael Rubin"], "13": ["Emily Lennon", "Ben Rifkin", "Cate Delafield", "Josh Siegel", "Cay O’Connor", "Emily W", "Noor", "Juan Borges"], "14": ["Tomasz Wislicki", "Maya Bluthenthal"], "15": ["Alexander Bricken", "Bella Dunbar"]}, "legs": {"Alexander Bricken": [6, 15], "Bella Dunbar": [1, 15], "Cay O’Connor": [4, 13], "Emily Lennon": [7, 13], "Emily W": [9, 13], "Josh Siegel": [11, 13], "Maya Bluthenthal": [5, 14], "Zoe Metalios": [3, 6], "Palmer Nix": [2, 4], "Devan Jeffery": [2, 11], "Tomasz Wislicki": [12, 14], "Ben Rifkin": [7, 13], "Michael Cantor": [5, 10], "Noor": [8, 13], "Cate Delafield": [3, 13], "Juan Borges": [11, 13], "Michael Rubin": [8, 12]}}};
 const RAIN=[[1,"Ground floor","Terrace start line",""],[2,"Ground floor","Kitchen",""],[3,"Ground floor","Kitchen",""],
 [7,"Ground floor","Morning Room","Ices hidden in the Morning Room instead of outside, drunk just inside the door"],[8,"Ground floor","North Hall dining table",""],
 [9,"Roof","Roof","Stays on the roof, rain or not"],
@@ -395,166 +1168,8 @@ const RAIN=[[1,"Ground floor","Terrace start line",""],[2,"Ground floor","Kitche
 [10,"Basement","Basement Casino","Moved down from the lawn"],[11,"Basement","Basement Casino","Moved down from the lawn: played on a casino table"],
 [13,"Ground floor","Ballroom","Moved in from the finish lawn"],[14,"Ground floor","Terrace","Moved to the terrace, under cover"],
 [12,"Ground floor","Indoor pool","Stays at the pool, always second to last"],[15,"Outside","Front lawn","The only station outside: on the front lawn inside the drive loop, always last"]];
-// mock swaps so nobody runs back to back in the rainy order: [team, person, gives station, other person, gives station]
 const RSWAP=[["Abnegation","Noam",11,"Nico Hughes",10],["Amity","Khefri Wilcox",11,"Anastasia Ahani",10],["Candor","Ed Bracey",11,"Diego",10],
 ["Erudite","Josh Siegel",11,"Michael Cantor",10],["Erudite","Juan Borges",13,"Maya Bluthenthal",14],["Erudite","Tomasz Wislicki",12,"Bella Dunbar",15]];
-$('rainList').innerHTML=RAIN.map((r,i)=>[...r,i+1]).reduce((a,r)=>(a.length&&a[a.length-1][0]===r[1]?a[a.length-1][1].push(r):a.push([r[1],[r]]),a),[]).map(([f,rs])=>`<li><h3>${esc(f)}</h3><div>${rs.map(([n,,room,,k])=>`<a href="#s${n}">${burn(k)}<b>${esc(S[n-1][1])}</b><span class="rm">${esc(room)}</span></a>`).join('')}</div></li>`).join('');
-$('rainSwaps').innerHTML=RSWAP.map(([tm,p,s,q,s2])=>`<li><b>${esc(p)} and ${esc(q)} trade</b><p class="meta">${esc(tm)}: ${esc(p.split(' ')[0])} does ${esc(S[s2-1][1])}, ${esc(q.split(' ')[0])} does ${esc(S[s-1][1])}</p></li>`).join('');
-$('rainNotes').innerHTML=RAIN.filter(r=>r[3]).map(([n,,,c])=>`<li><b>${esc(S[n-1][1])}</b><p class="meta">${esc(c)}</p></li>`).join('');
-
-const station=s=>`<article class="st" id="s${s[0]}">${burn(s[0])}<div class="in"><div><h3>${esc(s[1])}</h3><p class="meta">${esc(s[3])}, ${ppl(s[2])}</p>${tags(s.kinds)}</div><div class="rule"><p>${esc(s[5])}</p>${s[9]?`<p class="meta">* ${esc(s[9])}</p>`:''}<details><summary>Organiser notes</summary><p>${esc(s[6])}</p></details></div></div><dl class="crew" data-s="${s[0]}"></dl></article>`;
-const has=(s,f)=>f==='all'||s.kinds.includes(f);
-$('filters').innerHTML=['all',...Object.keys(K)].map(f=>`<button class="f k-${f}" id="f-${f}" data-f="${f}">${K[f]?icon(f)+K[f]:'All'}<small>${S.filter(s=>has(s,f)).length}</small></button>`).join('');
-const show=f=>{
-  document.querySelectorAll('#filters .f').forEach(b=>b.setAttribute('aria-pressed',b.dataset.f===f));
-  $('list').innerHTML=zones.map(z=>{const r=S.filter(s=>s[4]===z&&has(s,f));return r.length?`<section class="pane"><div class="ph"><h2>${esc(z)}</h2>${r.length<2?'<span>1 station</span>':`<span>${r.length} stations</span>`}</div>${r.map(station).join('')}</section>`:''}).join('');
-  $('list').dispatchEvent(new Event('render'));
-};
-$('filters').addEventListener('click',e=>{const b=e.target.closest('.f');if(b)show(b.dataset.f)});
-show('all');
-addEventListener('claude:export',e=>e.detail.setRows('#list',S.map(s=>({'#':s[0],Station:s[1],People:s[2],Zone:s[3],Rules:s[5],Notes:s[6],Type:s.kinds.map(k=>K[k]).join(', ')}))));
-
-const P=[["By Dec 19","Confirm with the estate: smoking area, freezer space, tables, towels, noise curfew, pool rules for guests."],["By Dec 19","Confirm the lifeguard for the pool stations."],["By Dec 21","Lock team colours and name a captain per team."],["By Dec 21","Allergy check across all 67 for the food stations."],["Dec 22 to 28","Captains fill their slots. Nobody on back-to-back legs, two drinking legs max each, swimmers are strong swimmers."],["By Dec 28","Name the zone marshals: house, terrace, lawn, pool, finish."],["Dec 29","Test-freeze one T-shirt and try to break it by hand."],["Dec 29","Buy non-perishables: cups, saltines, tobacco, tees, flags. Set the drinks aside."],["Dec 30","Freeze 5 T-shirts. Fireball into the freezer."],["Dec 31, morning","Buy fresh: Rich Tea, limes, watermelons, Magnums (straight into the freezer)."],["Dec 31, morning","Pre-order Happy Meals for pickup 30 min before start."],["Start minus 3h","Set the course: tape, station cards, halfway and checkpoint markers. Hide the Ices."],["Start minus 1h","Pool check with the lifeguard. Towels and robes at the pool house."],["Start minus 30","Captains' briefing: rules, opt-outs, safety, how the finish works."],["Start minus 15","Teams at the start line in colours. Group photo."],["Start","Relay goes."],["Finish","Tug of war bonus, awards, dry clothes for swimmers, food out."],["By 23:30","Course cleared, everyone warm and fed."],["Midnight","Happy New Year."]];
-$('prepList').innerHTML=[...new Set(P.map(p=>p[0]))].map(d=>`<li>${burn(d)}<div>${P.filter(p=>p[0]===d).map(p=>`<p>${esc(p[1])}</p>`).join('')}</div></li>`).join('');
-
-const I=[["Coffee & Fireball", "Plastic shot glasses (50)", 1, 4], ["Saltine Crackers", "Saltine crackers (box)", 2, 6], ["Long Division", "Printing + pens", 1, 5], ["Magnum Ice Cream", "Magnum Classic (4 pack)", 3, 13.5], ["Belly-Button Tequila", "Limes", 10, 3], ["Belly-Button Tequila", "Salt", 1, 0.75], ["Watermelon Bowl", "Watermelon", 2, 8], ["Great British Dunk", "Rich Tea biscuits (300g)", 3, 2.4], ["Drive on the Roof", "Plastic baseball bat", 2, 16], ["Happy Meal Showdown", "Happy Meal", 5, 24], ["Flip Cup", "Plastic party cups (50)", 1, 6], ["Boob Luge & Beer Dive", "Beer funnel", 2, 20], ["Rolling Station", "Rolling tobacco 30g", 1, 26], ["Rolling Station", "Papers, filters, lighters", 1, 5], ["Rolling Station", "Herbal smoking blend", 1, 8], ["Royal Formation", "Union Jack flag", 1, 6], ["Frozen T-Shirt Finale", "White tees (5 pack)", 1, 10], ["Frozen T-Shirt Finale", "Freezer bags", 1, 2], ["Frozen T-Shirt Finale", "Team colour flags", 4, 24], ["Frozen T-Shirt Finale", "Garden canes (flag poles)", 1, 4], ["Set-up", "Coloured tape, one per team", 4, 6.4], ["Set-up", "Sharpies + printed station cards", 1, 12], ["Set-up", "First aid kit", 1, 15], ["Set-up", "Whistles (5)", 1, 5]];
-const items=I.filter(i=>i[0]!=="Set-up"),setup=I.filter(i=>i[0]==="Set-up"),add=a=>a.reduce((t,i)=>t+i[3],0);
-const B=[["Station supplies",add(items)],["Set-up",add(setup)]];B.push(["Buffer (15%)",Math.round((B[0][1]+B[1][1])*.15)]);
-const gbp=n=>'£'+n.toFixed(2);
-const total=B.reduce((t,b)=>t+b[1],0);$('perHead').textContent=$('headNote').textContent=gbp(total/67);
-$('sum').innerHTML=B.map(b=>`<li><span>${esc(b[0])}</span>${burn(gbp(b[1]))}</li>`).join('')+`<li class="all"><span>All in</span>${burn(gbp(B.reduce((t,b)=>t+b[1],0)))}</li>`;
-
-const D=[["Lager, 440ml cans","33 (Boob Luge & Beer Dive 10, Watermelon 9, Flip Cup 9, Drive on the Roof 5)"],["Smirnoff Ice","7 (4 hidden + 3 spares)"],["Fireball","1 bottle, kept in the freezer"],["Tequila","1 bottle (4 shots)"],["Coffee","4 espresso shots, or a 1L cold brew"],["Tea","1 big pot with milk, for the Dunk"]];
-$('drinks').innerHTML=D.map(d=>`<li><b>${esc(d[0])}</b><span>${esc(d[1])}</span></li>`).join('');
-
-// Shopping checklist: ticks keyed by station+item so a reorder keeps them.
-const key=i=>i[0]+'|'+i[1];
-// Shared state (claude.ai link): edits and ticks live in the artifact's db so everyone sees one plan.
-let DB=null,CAN=false,RO='Loading the shared plan…',got=new Set;
-const tid=k=>k.replace(/[^A-Za-z0-9]+/g,'-').slice(0,180);
-const syncTicks=()=>{document.querySelectorAll('#items input').forEach(i=>{i.checked=got.has(key(I[i.dataset.n]));i.disabled=!CAN});tally()};
-const tally=()=>{const b=I.filter(i=>got.has(key(i)));$('got').textContent=`${b.length} of ${I.length} bought · ${gbp(add(b))} of ${gbp(add(I))}`};
-$('items').innerHTML=I.map((i,n)=>`<li><label><input type="checkbox" data-n="${n}" disabled><span>${esc(i[1])}<small>${esc(i[0])} · qty ${i[2]}</small></span><b>${gbp(i[3])}</b></label></li>`).join('');
-$('items').addEventListener('change',e=>{if(!CAN)return syncTicks();const k=key(I[e.target.dataset.n]),on=e.target.checked;on?got.add(k):got.delete(k);tally();
-  DB.doc('bought/'+tid(k)).set({k,got:on}).catch(()=>{on?got.delete(k):got.add(k);syncTicks()})});
-tally();
-// Prep shopping list, split by when to buy (matches the Dec 29 / Dec 31 prep rows).
-const FRESH=/Rich Tea|Limes|Watermelon|Magnum|Happy Meal/;
-const when=[["Dec 29: non-perishables",I.filter(i=>!FRESH.test(i[1]))],["Dec 31 morning: fresh",I.filter(i=>FRESH.test(i[1]))],["Drinks to set aside (from what we have)",D.map(d=>[0,d[0],d[1]])]];
-$('shopList').innerHTML=when.map(([h,l])=>`<h3>${esc(h)}</h3><ul>${l.map(i=>`<li>${esc(i[1])} <small>${typeof i[2]==='number'?'qty '+i[2]+' · '+gbp(i[3]):esc(i[2])}</small></li>`).join('')}</ul>`).join('');
-$('shopText').value=when.map(([h,l])=>h+'\n'+l.map(i=>'- '+i[1]+(typeof i[2]==='number'?` x${i[2]} (${gbp(i[3])})`:` (${i[2]})`)).join('\n')).join('\n\n')+`\n\nTotal: ${gbp(add(I))}`;
-$('copyShop').addEventListener('click',async e=>{try{await navigator.clipboard.writeText($('shopText').value);e.target.textContent='Copied'}catch{$('shopText').select();e.target.textContent='Selected, press copy'}setTimeout(()=>e.target.textContent='Copy list',2000)});
-
-const W=[["Greggs Showdown","Swap for Happy Meal Showdown","Same rules; the meal is a Greggs sausage roll, a bag of crisps and a Fruit Shoot. Cheaper and easier to buy ahead on NYE."],["Christmas Cracker Duel","Add next to the Showdown","Pull a cracker with the next runner who arrives. Winner wears the paper crown and reads the joke out loud; loser downs a cup of mulled wine."],["Donut on a String","Swap back for the Dunk","Hands behind your back. Eat the whole donut off the string; nothing left hanging."],["Mince Pie & Mulled Wine","Swap for Coffee & Fireball","Eat a whole mince pie, then down a cup of warm mulled wine. Warms people up outside."],["Pancake Race","Add on the lawn","Run to the cone and back with a frying pan, flipping the pancake three times on the way. Drop it, restart from that spot."],["Egg and Spoon","Swap for Long Division","Spoon in your mouth, raw egg on the spoon, hands behind your back. Cone and back. Drop it, start over."],["Sack Race","Swap for Dizzy Bat","Hop to the cone and back in a potato sack, then chug a cider at the line. Fewer face-plants on wet grass."],["Apple Bob & Cider","Backup for the pool","One bobs an apple out of a tub, hands behind back, and drops it in partner's hand; partner shotguns a cider."],["Three-Legged Race","Add on the lawn","Tie your inside ankles together, run to the cone and back carrying a full cup, then split the chug."],["Marmite Spoon","Add in the house","Eat a heaped teaspoon of Marmite, no water until it's gone, then tell the judge it was lovely."],["Gymnastics","Add after Dizzy Bat","Forward roll, cartwheel attempt, stick the landing on a mat. Judge scores out of 10; under 5, go again."],["Christmas Jumper Squeeze","Swap for the Frozen T-Shirt","Both partners get into one ugly Christmas jumper, one arm each, run to the flag and raise it together."],["Tug of War","Bonus once all teams finish","Bracket tug of war between finished teams; winner takes a time bonus."]];
-const WK={"Greggs Showdown":['food'],"Christmas Cracker Duel":['drink'],"Donut on a String":['food'],"Mince Pie & Mulled Wine":['drink','food'],"Pancake Race":['physical'],"Egg and Spoon":['physical'],"Sack Race":['drink','physical'],"Apple Bob & Cider":['drink'],"Three-Legged Race":['drink','physical'],"Marmite Spoon":['food'],"Gymnastics":['physical'],"Christmas Jumper Squeeze":['physical'],"Tug of War":['physical']};
-$('swapList').innerHTML=W.map(w=>`<details><summary><span>${esc(w[0])}<small>${esc(w[1])}</small></span>${tags(WK[w[0]]||['task'])}</summary><p>${esc(w[2])}</p></details>`).join('');
-
-const ROSTER={"Abnegation": ["Nico Hughes", "Ariadne Xenopoulos", "Ava Spotts", "Elena Hughes", "Grace Sipp", "Malachi", "Noam", "Rorke Kuttel", "Maggie Krassner", "Charlie Broadbent", "Lizzy Rueppel", "Sean Ervine", "Trenton Bricken", "Henry Pearson", "Aubrey Warley", "Ruhi Kamdar"], "Amity": ["Ayomide Soleye", "Charles Bacha", "Chloe Ventura", "Harrison Burke", "Emma Frati", "India Wilcox", "Khefri Wilcox", "Mehar Makker", "Nate Jones", "Nicolas Machado", "Sabrina Salgado", "Shaina Zafar", "Sienna Santer", "Arianna Shooshani", "Anastasia Ahani", "Josie Hughes", "Amenti"], "Candor": ["Felipe Mendez", "Ali Soufraki", "Alina", "Cassandra Galli", "Diego", "Ed Bracey", "John Pohmer", "Kristen Lewis", "Marco Hughes", "Sophie O’Reilly", "Will Sheng", "Nafsika", "Chloe Azar", "George Liatis", "Kelsey Zeng", "Kailey Dubinsky", "Dariush"], "Erudite": ["Alexander Bricken", "Bella Dunbar", "Cay O’Connor", "Emily Lennon", "Emily W", "Josh Siegel", "Maya Bluthenthal", "Zoe Metalios", "Palmer Nix", "Devan Jeffery", "Tomasz Wislicki", "Ben Rifkin", "Michael Cantor", "Noor", "Cate Delafield", "Juan Borges", "Michael Rubin"]};
-const CAPTAIN={"Erudite": "Alexander Bricken"};
-const ASSIGN={"Abnegation": {"a": {"1": ["Ava Spotts"], "2": ["Sean Ervine", "Trenton Bricken"], "3": ["Rorke Kuttel", "Charlie Broadbent"], "4": ["Henry Pearson", "Lizzy Rueppel"], "5": ["Elena Hughes", "Nico Hughes"], "6": ["Ariadne Xenopoulos", "Ava Spotts"], "7": ["Aubrey Warley", "Henry Pearson"], "8": ["Maggie Krassner", "Grace Sipp"], "9": ["Ruhi Kamdar"], "10": ["Nico Hughes"], "11": ["Rorke Kuttel", "Malachi", "Noam"], "12": ["Charlie Broadbent", "Sean Ervine"], "13": ["Elena Hughes", "Ruhi Kamdar", "Henry Pearson", "Grace Sipp", "Aubrey Warley", "Trenton Bricken", "Maggie Krassner", "Noam"], "14": ["Ariadne Xenopoulos", "Malachi"], "15": ["Lizzy Rueppel", "Nico Hughes"]}, "legs": {"Nico Hughes": [5, 10, 15], "Ariadne Xenopoulos": [6, 14], "Ava Spotts": [1, 6], "Elena Hughes": [5, 13], "Grace Sipp": [8, 13], "Malachi": [11, 14], "Noam": [11, 13], "Rorke Kuttel": [3, 11], "Maggie Krassner": [8, 13], "Charlie Broadbent": [3, 12], "Lizzy Rueppel": [4, 15], "Sean Ervine": [2, 12], "Trenton Bricken": [2, 13], "Henry Pearson": [4, 7, 13], "Aubrey Warley": [7, 13], "Ruhi Kamdar": [9, 13]}}, "Amity": {"a": {"1": ["Emma Frati"], "2": ["Ayomide Soleye", "Amenti"], "3": ["Josie Hughes", "India Wilcox"], "4": ["Anastasia Ahani", "Arianna Shooshani"], "5": ["Nicolas Machado", "Chloe Ventura"], "6": ["Sabrina Salgado", "Nate Jones"], "7": ["Ayomide Soleye", "Emma Frati"], "8": ["Shaina Zafar", "Josie Hughes"], "9": ["Mehar Makker"], "10": ["Anastasia Ahani"], "11": ["Sienna Santer", "Charles Bacha", "Khefri Wilcox"], "12": ["Chloe Ventura", "Sabrina Salgado"], "13": ["Mehar Makker", "Shaina Zafar", "Khefri Wilcox", "Arianna Shooshani", "Amenti", "Nate Jones", "India Wilcox", "Harrison Burke"], "14": ["Charles Bacha", "Nicolas Machado"], "15": ["Harrison Burke", "Sienna Santer"]}, "legs": {"Ayomide Soleye": [2, 7], "Charles Bacha": [11, 14], "Chloe Ventura": [5, 12], "Emma Frati": [1, 7], "India Wilcox": [3, 13], "Khefri Wilcox": [11, 13], "Mehar Makker": [9, 13], "Nate Jones": [6, 13], "Nicolas Machado": [5, 14], "Sabrina Salgado": [6, 12], "Shaina Zafar": [8, 13], "Sienna Santer": [11, 15], "Arianna Shooshani": [4, 13], "Anastasia Ahani": [4, 10], "Josie Hughes": [3, 8], "Amenti": [2, 13], "Harrison Burke": [13, 15]}}, "Candor": {"a": {"1": ["Kelsey Zeng"], "2": ["George Liatis", "Will Sheng"], "3": ["Chloe Azar", "Dariush"], "4": ["John Pohmer", "Ali Soufraki"], "5": ["Felipe Mendez", "Marco Hughes"], "6": ["Cassandra Galli", "Kelsey Zeng"], "7": ["John Pohmer", "Felipe Mendez"], "8": ["Alina", "Kailey Dubinsky"], "9": ["Kristen Lewis"], "10": ["Diego"], "11": ["Ed Bracey", "Cassandra Galli", "Nafsika"], "12": ["Ali Soufraki", "George Liatis"], "13": ["Marco Hughes", "Ed Bracey", "Chloe Azar", "Kristen Lewis", "Kailey Dubinsky", "Sophie O’Reilly", "Will Sheng", "Alina"], "14": ["Dariush", "Nafsika"], "15": ["Diego", "Sophie O’Reilly"]}, "legs": {"Felipe Mendez": [5, 7], "Ali Soufraki": [4, 12], "Alina": [8, 13], "Cassandra Galli": [6, 11], "Diego": [10, 15], "John Pohmer": [4, 7], "Kristen Lewis": [9, 13], "Marco Hughes": [5, 13], "Sophie O’Reilly": [13, 15], "Will Sheng": [2, 13], "Nafsika": [11, 14], "Chloe Azar": [3, 13], "George Liatis": [2, 12], "Kelsey Zeng": [1, 6], "Kailey Dubinsky": [8, 13], "Dariush": [3, 14], "Ed Bracey": [11, 13]}}, "Erudite": {"a": {"1": ["Bella Dunbar"], "2": ["Palmer Nix", "Devan Jeffery"], "3": ["Zoe Metalios", "Cate Delafield"], "4": ["Palmer Nix", "Cay O’Connor"], "5": ["Michael Cantor", "Maya Bluthenthal"], "6": ["Zoe Metalios", "Alexander Bricken"], "7": ["Emily Lennon", "Ben Rifkin"], "8": ["Michael Rubin", "Noor"], "9": ["Emily W"], "10": ["Michael Cantor"], "11": ["Devan Jeffery", "Josh Siegel", "Juan Borges"], "12": ["Tomasz Wislicki", "Michael Rubin"], "13": ["Emily Lennon", "Ben Rifkin", "Cate Delafield", "Josh Siegel", "Cay O’Connor", "Emily W", "Noor", "Juan Borges"], "14": ["Tomasz Wislicki", "Maya Bluthenthal"], "15": ["Alexander Bricken", "Bella Dunbar"]}, "legs": {"Alexander Bricken": [6, 15], "Bella Dunbar": [1, 15], "Cay O’Connor": [4, 13], "Emily Lennon": [7, 13], "Emily W": [9, 13], "Josh Siegel": [11, 13], "Maya Bluthenthal": [5, 14], "Zoe Metalios": [3, 6], "Palmer Nix": [2, 4], "Devan Jeffery": [2, 11], "Tomasz Wislicki": [12, 14], "Ben Rifkin": [7, 13], "Michael Cantor": [5, 10], "Noor": [8, 13], "Cate Delafield": [3, 13], "Juan Borges": [11, 13], "Michael Rubin": [8, 12]}}};
-const FLAG={12:"Opt-in same-gender pair, strong swimmers, placeholder",14:"Smokers only, placeholder",15:"Opt-in, placeholder"};
-const tcol=Object.fromEntries(teams.map(t=>[t[0],t[1]]));
-// Editable plan: the published draft, overridden per team by the shared db docs plan/<team>.
-const DRINKS=new Set(S.filter(s=>s[7]).map(s=>s[0])),SN=Object.fromEntries(S.map(s=>[s[0],s]));
-const fresh=n=>Object.fromEntries(S.map(s=>[s[0],[...ASSIGN[n].a[s[0]]]]));
-let PLAN={};
-const q={};// one write at a time per team doc
-const save=(t=team)=>{if(!DB||!CAN||!t)return Promise.resolve(false);const body={a:JSON.parse(JSON.stringify(PLAN[t]))};
-  return q[t]=(q[t]||Promise.resolve()).then(()=>DB.doc('plan/'+t).set(body)).then(()=>true,e=>{RO='Not saved: '+(e&&e.code==='invalid_argument'?'you can view this plan but not edit it.':'try again.');if(e&&e.code==='invalid_argument')CAN=false;redraw();return false})};
-let team=null,sel=null,drag=null;
-const plan=()=>PLAN[team]||(PLAN[team]=fresh(team));
-const legsOf=p=>S.map(s=>s[0]).filter(n=>plan()[n].includes(p));
-const issues=p=>{const L=legsOf(p),w=[];
-  if(L.length<2)w.push(L.length?'only 1 station':'no stations');
-  if(L.some((x,i)=>i&&x-L[i-1]<2))w.push('back to back');
-  if(L.filter(x=>DRINKS.has(x)).length>2)w.push('more than 2 drinking stations');
-  return w};
-const chip=(p,s)=>`<span class="chip${sel&&sel.p===p&&sel.from===s?' sel':''}" draggable="true" tabindex="0" role="button" data-p="${esc(p)}" data-s="${s}">${esc(p)}${s?`<button class="x" type="button" aria-label="Remove ${esc(p)} from ${esc(SN[s][1])}">×</button>`:''}</span>`;
-const crews=()=>document.querySelectorAll('.crew').forEach(d=>{const n=+d.dataset.s;d.innerHTML=teams.map(([tn,c])=>{const w=(PLAN[tn]||fresh(tn))[n];return `<div><dt><i class="sw" style="--c:var(--${c})"></i>${tn}</dt><dd${w.length?'':' class="open"'}>${w.length?w.map(esc).join(', '):'Nobody yet'}</dd></div>`}).join('')});
-$('list').addEventListener('render',()=>crews());
-const render=()=>{crews();
-  const st=plan(),ppl=ROSTER[team];
-  $('asgList').innerHTML=S.map(s=>{const w=st[s[0]],gap=s[2]-w.length;return `<li data-s="${s[0]}">${burn(s[0])}<b>${esc(s[1])}<span class="icons">${s.kinds.map(k=>`<i class="k-${k}" title="${K[k]}">${icon(k)}</i>`).join('')}</span></b><span class="who">${w.map(p=>chip(p,s[0])).join('')}${gap>0?`<span class="need">needs ${gap} more</span>`:gap<0?`<span class="need">${-gap} extra</span>`:''}${FLAG[s[0]]?`<small class="open">${FLAG[s[0]]}</small>`:''}</span></li>`}).join('');
-  $('freeList').innerHTML=ppl.map(p=>{const L=legsOf(p),w=issues(p);return `<li><div class="pr">${chip(p,0)}${CAPTAIN[team]===p?'<small>captain</small>':''}<span class="cnt${w.length?' bad':''}" title="${L.length} stations">${L.length}</span></div><ul class="sub">${L.length?L.map(n=>`<li>${burn(n)}${esc(SN[n][1])}</li>`).join(''):'<li class="none">No stations yet</li>'}</ul>${w.length?`<p class="warn">${w.join(', ')}</p>`:''}</li>`}).join('');
-  const filled=S.reduce((a,s)=>a+Math.min(st[s[0]].length,s[2]),0),need=S.reduce((a,s)=>a+s[2],0),bad=ppl.filter(p=>issues(p).length).length;
-  $('peopleMeta').textContent=bad?`${bad} ${bad>1?'need':'needs'} a fix`:'Everyone OK';
-  $('hint').textContent=!CAN?RO:sel?`Moving ${sel.p}: tap a station, or tap a name to swap`:`${filled} of ${need} spots filled. Drag a name onto a station, or tap a name and then a station.`;
-};
-const allTeams=()=>{
-  const tot=teams.reduce((a,t)=>a+ROSTER[t[0]].length,0);
-  $('allMeta').textContent=`${tot} people · ${teams.length} teams`;
-  $('allList').innerHTML=teams.map(([tn,c])=>{const st=PLAN[tn]||fresh(tn);return `<div><h3><i class="sw" style="--c:var(--${c})"></i>${tn}<small>${ROSTER[tn].length}</small></h3><ul>${ROSTER[tn].map(p=>{const k=S.filter(s=>st[s[0]].includes(p)).length;return `<li>${esc(p)}${CAPTAIN[tn]===p?' <small>· captain</small>':''} <small>· ${k} station${k===1?'':'s'}</small></li>`}).join('')}</ul></div>`}).join('');
-};
-const showTeam=n=>{
-  document.querySelectorAll('.tp').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===n));
-  $('allTeams').hidden=!!n;$('teamEdit').hidden=!n;
-  if(!n){team=null;sel=null;crews();return allTeams()}
-  team=n;sel=null;
-  $('teamSw').style.setProperty('--c',`var(--${tcol[n]})`);
-  $('teamName').textContent=n;
-  $('teamMeta').textContent=`${ROSTER[n].length} people · Captain: ${CAPTAIN[n]||'to name'}`;
-  render();
-};
-// Move p (from station `from`, 0 = roster) to station `to`; dropping on `over` swaps the two
-const place=(p,from,to,over)=>{
-  if(!CAN)return;const st=plan();
-  if(from===to&&!over)return;
-  if(over&&over!==p&&st[to].includes(over)){
-    if(from&&st[from].includes(over)&&from!==to)return;
-    st[to][st[to].indexOf(over)]=p;
-    if(from)st[from][st[from].indexOf(p)]=over;
-  }else{
-    if(st[to].includes(p))return;
-    if(from)st[from].splice(st[from].indexOf(p),1);
-    st[to].push(p);
-  }
-  save();
-};
-const unplace=(p,s)=>{if(!CAN)return;const w=plan()[s],i=w.indexOf(p);if(i>-1){w.splice(i,1);save()}};
-const tp=$('teams');
-tp.addEventListener('click',e=>{
-  const x=e.target.closest('.x'),c=e.target.closest('.chip'),row=e.target.closest('.asg>li');
-  if(x){unplace(c.dataset.p,+c.dataset.s);sel=null;return render()}
-  if(c){const p=c.dataset.p,s=+c.dataset.s;
-    if(sel&&sel.p===p&&sel.from===s)sel=null;
-    else if(sel&&s){place(sel.p,sel.from,s,p);sel=null}
-    else sel={p,from:s};
-    return render()}
-  if(row&&sel){place(sel.p,sel.from,+row.dataset.s);sel=null;render()}
-});
-tp.addEventListener('keydown',e=>{const c=e.target.closest('.chip');if(c&&e.target===c&&(e.key==='Enter'||e.key===' ')){e.preventDefault();c.click()}if(e.key==='Escape'&&sel){sel=null;render()}});
-tp.addEventListener('dragstart',e=>{const c=e.target.closest('.chip');if(!c)return;drag={p:c.dataset.p,from:+c.dataset.s};e.dataTransfer.setData('text/plain',drag.p);e.dataTransfer.effectAllowed='move'});
-const zone=e=>e.target.closest('.asg>li')||e.target.closest('.people');
-tp.addEventListener('dragover',e=>{const z=drag&&zone(e);if(!z)return;e.preventDefault();tp.querySelectorAll('.over').forEach(o=>o!==z&&o.classList.remove('over'));z.classList.add('over')});
-tp.addEventListener('dragend',()=>{drag=null;tp.querySelectorAll('.over').forEach(o=>o.classList.remove('over'))});
-tp.addEventListener('drop',e=>{const z=drag&&zone(e);if(!z)return;e.preventDefault();
-  if(z.dataset.s){const c=e.target.closest('.chip');place(drag.p,drag.from,+z.dataset.s,c&&+c.dataset.s===+z.dataset.s?c.dataset.p:null)}
-  else if(drag.from)unplace(drag.p,drag.from);
-  drag=null;sel=null;render()});
-let armed=0;
-$('reset').addEventListener('click',e=>{if(!CAN)return;
-  if(Date.now()-armed>3000){armed=Date.now();e.target.textContent='Tap again to reset';setTimeout(()=>e.target.textContent='Reset team',3000);return}
-  delete PLAN[team];DB.doc('plan/'+team).delete().catch(()=>{});armed=0;e.target.textContent='Reset team';sel=null;render()});
-$('teamPick').innerHTML=`<button class="f tp" data-t="" style="--c:var(--ink)">All teams<small>${teams.reduce((a,t)=>a+ROSTER[t[0]].length,0)}</small></button>`+teams.map(([n,c])=>`<button class="f tp" data-t="${n}" style="--c:var(--${c})"><i class="sw"></i>${n}<small>${ROSTER[n].length}</small></button>`).join('');
-$('teamPick').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b)showTeam(b.dataset.t)});
-showTeam('');
-const redraw=()=>{team?render():(crews(),allTeams());syncTicks();const b=$('live'),m=!CAN&&RO&&!RO.startsWith('Loading')?RO:'';b.hidden=!m;b.textContent=m};
-(async()=>{
-  let db=null;try{db=await window.claude?.use?.('db')}catch(e){}
-  if(!db){RO='You are seeing the last saved copy. Sign in to claude.ai to see live changes.';return redraw()}
-  let w=null;try{const u=await window.claude.use('user');w=u?await u.can('data.write'):null}catch(e){}
-  DB=db;CAN=w!==false;RO=CAN?'':'View only: ask the organiser to make you an Editor to change the plan.';
-  const slow=setTimeout(()=>{if(!CAN)return;RO='Can\'t reach the shared plan yet. Showing the last published version.';CAN=false;redraw()},10000);
-  db.collection('plan').onSnapshot(s=>{
-    if(!s.metadata.fromCache){clearTimeout(slow);if(w!==false&&!CAN&&RO.startsWith('Can')){CAN=true;RO=''}}
-    const next={};for(const d of s.docs){const v=d.data();if(v&&v.a&&ROSTER[d.id]){next[d.id]=Object.fromEntries(S.map(x=>[x[0],Array.isArray(v.a[x[0]])?v.a[x[0]].filter(p=>typeof p==='string'):[]]))}}
-    PLAN=next;
-    sel=null;redraw()},()=>{RO='Live updates stopped. Reload to reconnect.';CAN=false;redraw()});
-  db.collection('bought').onSnapshot(s=>{got=new Set(s.docs.map(d=>d.data()).filter(v=>v&&v.got&&typeof v.k==='string').map(v=>v.k));syncTicks()},()=>{});
-  redraw();
-})();
-
-// Schematic course. Markers follow S in relay order.
 const stops=[
  [239,185,'Fireball','M12 2C14 9 5 8 5 15a7 7 0 0 0 14 0q0-4-3-7l-1 4Q16 6 12 2ZM10 21q-3-4 2-7 5 5 2 7'],
  [239,320,'Saltines','M4 4h16v16H4ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1'],
@@ -594,7 +1209,7 @@ document.body.insertAdjacentHTML('afterbegin',`<svg width="0" height="0" style="
 </defs></svg>`);
 const tree=(x,y,r)=>`<use href="#tr" x="${x-r}" y="${y-r}" width="${2*r}" height="${2*r}"/>`;
 const label=(x,y,t,s='')=>`<text x="${x}" y="${y}"${s?` style="${s}"`:''}>${t}</text>`;
-const marker=(i,[x,y],k=i+1)=>`<a class="mk" href="#s${S[i][0]}" aria-label="Station ${k}, ${esc(S[i][1])}" transform="translate(${x} ${y})"><title>${esc(S[i][1])}</title><circle r="17" fill="transparent"/><circle r="12.5" fill="${i===0||i===14?'#802635':'#14241c'}" filter="url(#lift)" stroke="#f0cf86" stroke-width="2"/><path d="${stops[i][3]}" transform="translate(-7.8 -7.8) scale(.65)" stroke="#fce4ab" stroke-width="2.6" fill="none"/><circle cx="-10" cy="-10" r="7.5" fill="#f8d789" stroke="#15251d" stroke-width="1.3"/><text x="-10" y="-7.3" class="num">${k}</text></a>`;
+const marker=(i,[x,y],k=i+1)=>`<a class="mk" href="#s${S[i][0]}" aria-label="Station ${k}, ${esc(S[i][1])}" transform="translate(${x} ${y})"><title>${esc(S[i][1])}</title><circle r="17" fill="transparent"/><circle r="12.5" fill="${k===1?'#2f9e5a':k===15?'#7d1117':'#14241c'}" filter="url(#lift)" stroke="#f0cf86" stroke-width="2"/><path d="${stops[i][3]}" transform="translate(-7.8 -7.8) scale(.65)" stroke="#fce4ab" stroke-width="2.6" fill="none"/><circle cx="-10" cy="-10" r="7.5" fill="#f8d789" stroke="#15251d" stroke-width="1.3"/><text x="-10" y="-7.3" class="num">${k}</text></a>`;
 const bend=([x1,y1],[x2,y2],k=.18)=>{const mx=(x1+x2)/2-(y2-y1)*k,my=(y1+y2)/2+(x2-x1)*k;return `M${x1} ${y1}Q${mx.toFixed(1)} ${my.toFixed(1)} ${x2} ${y2}`};
 const route=(segs,svg)=>{svg.insertAdjacentHTML('beforeend',segs.map(([d,dash])=>`<path class="rt" d="${d}" fill="none" stroke="#2a1a0c" stroke-width="6.5" opacity=".75"${dash?' stroke-dasharray="2 7"':''}/><path d="${d}" fill="none" stroke="#f3cf7a" stroke-width="3"${dash?' stroke-dasharray="2 7"':''}/>`).join(''));
  svg.querySelectorAll('.rt').forEach(p=>{const L=p.getTotalLength(),a=p.getPointAtLength(L*.55),b=p.getPointAtLength(L*.55+1);svg.insertAdjacentHTML('beforeend',`<path d="M-3 -4L1 0 -3 4" transform="translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})" fill="none" stroke="#2a1a0c" stroke-width="5"/><path d="M-3 -4L1 0 -3 4" transform="translate(${a.x} ${a.y}) rotate(${Math.atan2(b.y-a.y,b.x-a.x)*180/Math.PI})" fill="none" stroke="#fff4cf" stroke-width="1.8"/>`)})};
@@ -673,23 +1288,201 @@ $('mapSvg').querySelectorAll('.mk').forEach(m=>$('mapSvg').appendChild(m));
  tags.forEach((s,fi)=>{if(s.size)out+=`<text x="388" y="${F[fi].bot-1}" style="text-anchor:end;font-size:9px">Back stair: ${[...s].join(', ')}</text>`});
  const svg=$('rainSvg');svg.setAttribute('viewBox',`0 0 400 ${Y}`);svg.innerHTML=out+`<rect width="400" height="${Y}" filter="url(#noise)" style="mix-blend-mode:multiply" opacity=".6"/>`;
  route(segs,svg);svg.insertAdjacentHTML('beforeend',ORD.map((n,i)=>marker(n-1,pt(n),i+1)).join(''));}
+
+// ---- Player app ----
+const HEX={green:'#30a46c',red:'#e5484d',purple:'#8e6cf0',blue:'#0091ff'};
+const TEAM=Object.fromEntries(teams.map(t=>[t[0],t]));
+const TEAMOF={};for(const [t,ps] of Object.entries(ROSTER))ps.forEach(p=>TEAMOF[p]=t);
+const ALL=Object.keys(TEAMOF).sort((a,b)=>a.localeCompare(b));
+const first=p=>p.split(' ')[0];
+const andList=a=>new Intl.ListFormat('en-GB').format(a);
+const shared=p=>ALL.filter(x=>first(x)===first(p)).length>1;
+const col=t=>t?HEX[TEAM[t][1]]:'#e8c26a';
+// station -> names, dry and rainy (rainy has the trades applied)
+const DRY=Object.fromEntries(teams.map(([t])=>[t,ASSIGN[t].a]));
+const WET=Object.fromEntries(teams.map(([t])=>{const a=JSON.parse(JSON.stringify(ASSIGN[t].a));RSWAP.filter(r=>r[0]===t).forEach(([,p,s,q,s2])=>{a[s]=a[s].map(x=>x===p?q:x);a[s2]=a[s2].map(x=>x===q?p:x)});return [t,a]}));
+const ORDER=RAIN.map(r=>r[0]);
+const legs=(plan,p)=>{const t=TEAMOF[p];if(!t)return[];return S.map(s=>s[0]).filter(n=>(plan[t][n]||[]).includes(p))};
+const rainLegs=p=>legs(WET,p).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+const room=n=>RAIN.find(r=>r[0]===n);
+
+let me=null,guest=false;try{me=localStorage.getItem('nye-player')}catch(e){}
+if(!TEAMOF[me])me=null;
+const save=p=>{me=p;try{localStorage.setItem('nye-player',p)}catch(e){}};
+
+// ---- Welcome ----
+const who=$('who'),whoList=$('whoList');
+const norm=s=>s.toLowerCase().replace(/[’'‘`]/g,'');
+// bold the typed letters (escaped piece by piece); prefix matches first, then word starts
+const hl=(p,q)=>{let n='';const m=[];for(let i=0;i<p.length;i++){const c=norm(p[i]);for(let k=0;k<c.length;k++){n+=c[k];m.push(i)}}
+  const at=n.indexOf(q);if(at<0||!q)return esc(p);const s=m[at],e=m[at+q.length-1]+1;return `${esc(p.slice(0,s))}<b>${esc(p.slice(s,e))}</b>${esc(p.slice(e))}`};
+const rank=(p,q)=>{const n=norm(p);return n.startsWith(q)?0:n.split(' ').some(w=>w.startsWith(q))?1:2};
+const listNames=q=>{q=norm(q.trim());whoList.hidden=!q;if(!q){whoList.innerHTML='';return}const hits=ALL.filter(p=>norm(p).includes(q)).sort((a,b)=>rank(a,q)-rank(b,q));
+  whoList.innerHTML=hits.length?hits.map((p,i)=>`<li><button type="button" class="nm" data-p="${esc(p)}"${i===0?' data-top':''}><span class="nmt">${hl(p,q)}</span></button></li>`).join(''):`<li class="none">No match. Try just your first name, or ask your faction leader</li>`};
+who.addEventListener('input',()=>listNames(who.value));
+who.addEventListener('focus',()=>who.scrollIntoView({block:'start'}));
+who.addEventListener('keydown',e=>{if(e.key==='Enter'&&who.value.trim()){const b=whoList.querySelector('.nm');if(b){e.preventDefault();reveal(b.dataset.p)}}});
+whoList.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)reveal(b.dataset.p)});
+
+const confetti=c=>{const box=$('confetti');if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.innerHTML='';return}
+  box.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${i%3?c:'#f3cf7a'};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('')};
+
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const GLY='!<>-_/[]{}=+*^?#%01ABCDEFGHJKLMNPQRSTUVWXYZ';
+const scramble=(el,txt,ms=600)=>new Promise(res=>{const t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
+const SYM={Abnegation:'M30 74c8-4 14-12 20-18 4-4 10-4 13 0l11 12M90 46c-8 4-14 12-20 18-4 4-10 4-13 0L46 52M38 82l10-10M82 38 72 48M34 58c6-10 16-16 26-16M86 62c-6 10-16 16-26 16',
+ Amity:'M60 102V58M60 80 42 64M60 72l20-18M60 62 48 44M60 60l12-24M42 64c-10 0-18-8-18-18 0-12 10-20 20-18M80 54c10 2 18-6 18-16 0-12-12-20-22-16M48 44c-2-12 6-22 12-22s14 10 12 22M30 102h60',
+ Candor:'M60 24v74M40 98h40M28 40h64M60 32a5 5 0 1 0 .1 0M28 40 16 66M28 40l12 26M14 66c4 8 24 8 28 0M92 40 80 66M92 40l12 26M78 66c4 8 24 8 28 0',
+ Erudite:'M14 60c14-22 30-32 46-32s32 10 46 32c-14 22-30 32-46 32S28 82 14 60ZM60 44a16 16 0 1 0 .1 0M60 54a6 6 0 1 0 .1 0M60 92v12M44 88l-6 10M76 88l6 10'};
+const SUB={Abnegation:'Faction of the selfless',Amity:'Faction of the peaceful',Candor:'Faction of the honest',Erudite:'Faction of the intelligent'};
+const symSvg=(t,cls='sym')=>SYM[t]?`<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="1"/><path d="${SYM[t]}" pathLength="1"/></svg>`:'';
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const FX={
+ abnegation:()=>Array.from({length:18},(_,i)=>{const s=rnd(16,38);return `<b style="--x:${rnd(-110,110).toFixed(0)}px;--y:${(rnd(0,26)-(i%3)*s*.6).toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${rnd(-180,180).toFixed(0)}deg;--d:${(.5+i*.045).toFixed(2)}s"></b>`}).join('')+'<em class="dust"></em>',
+ amity:()=>Array.from({length:26},()=>`<b style="--dx:${rnd(-150,150).toFixed(0)}px;--dy:${rnd(-190,-60).toFixed(0)}px;--s:${rnd(4,10).toFixed(0)}px;--d:${rnd(.52,.62).toFixed(2)}s"></b>`).join('')+Array.from({length:22},()=>`<u style="--x:${rnd(5,95).toFixed(0)}%;--s:${rnd(3,7).toFixed(0)}px;--d:${rnd(.6,2).toFixed(2)}s;--w:${rnd(-30,30).toFixed(0)}px"></u>`).join(''),
+ candor:()=>{let c='<svg class="crack" viewBox="-200 -200 400 400" preserveAspectRatio="xMidYMid slice">';for(let i=0;i<11;i++){let a=i/11*Math.PI*2+rnd(-.2,.2),x=0,y=0,d='M0 0';for(let k=1;k<=5;k++){const r=k*48;a+=rnd(-.25,.25);x=Math.cos(a)*r;y=Math.sin(a)*r;d+=`L${x.toFixed(0)} ${y.toFixed(0)}`}c+=`<path d="${d}" pathLength="1"/>`}c+='</svg><em class="flash"></em>';
+  return c+Array.from({length:24},(_,i)=>{const a=rnd(0,Math.PI*2),r=rnd(160,420);return `<b class="${i%2?'k':''}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--r:${rnd(-260,260).toFixed(0)}deg;--s:${rnd(18,52).toFixed(0)}px;--p:${['50% 0,100% 100%,0 70%','0 0,100% 30%,40% 100%','20% 0,100% 50%,0 100%'][i%3]}"></b>`}).join('')},
+ erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
+const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
+  o.querySelector('.cer-fx').innerHTML=FX[f]();o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
+  void o.offsetWidth;o.className='on f-'+f;await wait(2900);if(!live())return;o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
+const reveal=p=>{
+  const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
+  $('step1').hidden=true;$('step2').hidden=false;
+  $('step2').style.setProperty('--c',c);
+  const nm=shared(p)?p:first(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revSym').innerHTML='';$('revRest').hidden=true;
+  $('revMatesH').setAttribute('aria-expanded','false');
+  const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
+  const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revSym').innerHTML=symSvg(t);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})};
+  if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
+    for(const line of ['Running simulation',`Subject: ${nm}`,'Choosing Ceremony']){if(!live())return;st.dataset.t=line;await scramble(st,line,300);await wait(200)}
+    if(!live())return;sim.className='on out';await wait(460);sim.hidden=true;sim.className='';if(!live())return;
+    await ceremony(t,c,live);if(!live())return;
+    $('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
+    $('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
+  $('revLegs').innerHTML=L.map(n=>`<li>${burn(n)}<b>${esc(S[n-1][1])}</b></li>`).join('');
+  $('revMates').innerHTML=mates.map(x=>`<li>${esc(x)}</li>`).join('');
+  $('revGo').dataset.p=p;
+  $('step2').scrollIntoView({block:'start'});$('revBack').focus({preventScroll:true});
+};
+$('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;enter();return}
+  r.style.setProperty('--c',col(tm));r.hidden=false;r.className='on r-'+f;
+  setTimeout(()=>{save(p);enter.back=false;enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
+  setTimeout(()=>{r.className='';r.hidden=true},1700)});
+$('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+$('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
+$('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
+$('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
+$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();LG.refresh()});
+$('switchBtn').addEventListener('click',()=>$('meBtn').click());
+
+// ---- Highlight helpers ----
+const light=(svg,L,c)=>{svg.querySelectorAll('.mk').forEach(m=>{const n=+m.getAttribute('href').slice(2);m.querySelectorAll('.halo').forEach(h=>h.remove());const ci=m.querySelector('circle[filter]');
+  if(!ci.dataset.f)ci.dataset.f=ci.getAttribute('fill');
+  const on=L.includes(n);m.classList.toggle('dim',!on);m.classList.toggle('me',on);ci.setAttribute('fill',on?c:ci.dataset.f);
+  if(on){m.querySelector('circle').insertAdjacentHTML('afterend',`<circle class="halo" r="20" fill="none" stroke="#fff3cf" stroke-width="5"/><circle class="halo" r="20" fill="none" stroke="${c}" stroke-width="2.5"/>`);m.parentNode.appendChild(m)}})};
+const rivals=(plan,n,t)=>teams.filter(([x])=>x!==t).map(([x])=>[x,plan[x][n]||[]]);
+const crew=(plan,n,p)=>`<dl class="crew">${teams.map(([x,c])=>{const w=plan[x][n]||[];return `<div class="${x===TEAMOF[p]?'mine':''}" style="--c:${HEX[c]}"><dt><i class="sw"></i>${x}</dt><dd>${w.length?w.map(q=>q===p?`<mark>${esc(q)} (you)</mark>`:esc(q)).join(', '):`No one from ${x} on this one`}</dd></div>`}).join('')}</dl>`;
+
+// ---- Overview ----
+const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
+  $('mineSec').hidden=!me;
+  $('suitBox').hidden=!legs(DRY,me).includes(12);
+  if(!me){$('heroEye').textContent='The Race';$('heroLine').textContent='Four factions. One relay race. One winner';$('heroSub').textContent='You’re looking around as a guest. Find your name to see your team, your stations and who you’re up against';
+   $('mapKey').innerHTML='Find your name to light up yours';light($('mapSvg'),[],c);
+   $('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}">${burn(s[0])}<b>${esc(s[1])}</b></a>`).join('')}</div></li>`).join('');return}
+  $('heroEye').textContent=`${enter.back?'Welcome back':'Welcome'}, ${first(me)} · ${t} initiate`;
+  $('heroLine').textContent=`${first(me)}, ${t} is counting on you`;
+  $('heroSub').textContent=`You run ${L.length} station${L.length>1?'s':''} tonight: ${andList(L.map(n=>S[n-1][1]))}. Finish yours and pass the baton`;
+  $('myList').innerHTML=L.map(n=>{const s=S[n-1],mates=DRY[t][n].filter(x=>x!==me);return `<li><a href="#s${n}" class="myst">${burn(n)}<span><b>${esc(s[1])}</b><small>${esc(s[3])}${mates.length?` · with ${mates.map(esc).join(', ')}`:' · solo'}</small><span class="vsh">Racing you here</span><span class="vsb">${rivals(DRY,n,t).map(([x,w])=>`<span style="--c:${col(x)}"><em><i></i>${x}</em><b>${w.length?w.map(esc).join(' & '):'No one'}</b></span>`).join('')}</span></span></a></li>`}).join('');
+  $('mapKey').innerHTML=`<i class="sw" style="--c:${c}"></i>Yours glow in ${t} ${TEAM[t][1]}`;
+  light($('mapSvg'),L,c);
+  $('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}" class="${L.includes(s[0])?'on':''}" style="--c:${c}">${burn(s[0])}<b>${esc(s[1])}</b>${L.includes(s[0])?'<span class="you">You</span>':''}</a>`).join('')}</div></li>`).join('');
+};
+
+// ---- Teams ----
+let shownTeam=null;
+const renderTeams=()=>{const t=shownTeam||TEAMOF[me]||teams[0][0];
+  $('teamPick').innerHTML=teams.map(([x,c,n])=>`<button class="f tp" style="--c:${HEX[c]}" data-t="${x}" aria-pressed="${x===t}"><i class="sw"></i>${x}<small>${ROSTER[x].length}</small></button>`).join('');
+  const L=p=>legs(DRY,p);
+  $('teamHead').innerHTML=`<i class="sw" style="--c:${col(t)}"></i><h2>${t}</h2><span>${ROSTER[t].length} initiates${t===TEAMOF[me]?' · your faction':''}</span>`;
+  $('teamRoster').innerHTML=[...ROSTER[t]].sort((a,b)=>(b===me)-(a===me)||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}">${esc(p)}${p===me?' <span class="you">You</span>':''}</li>`).join('');
+  $('teamList').innerHTML=[...ROSTER[t]].sort((a,b)=>(Math.min(...L(a))-Math.min(...L(b)))||a.localeCompare(b)).map(p=>`<li class="${p===me?'me':''}" style="--c:${col(t)}"><div class="pn"><b>${esc(p)}</b>${p===me?'<span class="you">You</span>':''}</div><div class="pl">${[...L(p)].sort((x,y)=>x-y).map(n=>`<a href="#s${n}">${burn(n)}${p===me?ico(n):''}${esc(S[n-1][1])}</a>`).join('')}</div></li>`).join('');
+};
+$('teamPick').addEventListener('click',e=>{const b=e.target.closest('.tp');if(b){shownTeam=b.dataset.t;renderTeams()}});
+
+// ---- Stations ----
+let onlyMine=false;
+const renderStations=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
+  $('stFilter').hidden=!me;$('stFilter').innerHTML=`<button class="f" data-m="0" aria-pressed="${!onlyMine}">All stations<small>${S.length}</small></button><button class="f" data-m="1" aria-pressed="${onlyMine}" style="--k:${c}">Mine<small>${L.length}</small></button>`;
+  $('list').innerHTML=zones.map(z=>{const r=S.filter(s=>s[4]===z&&(!onlyMine||L.includes(s[0])));return r.length?`<section class="pane"><div class="ph"><h2>${esc(z)}</h2><span>${r.length} station${r.length>1?'s':''}</span></div>${r.map(s=>{const on=L.includes(s[0]);return `<article class="st${on?' mine':''}" id="s${s[0]}" style="--c:${c}">${burn(s[0])}<div class="in"><div>${on?'<p class="flag">You’re on this one</p>':''}<h3>${esc(s[1])}${ico(s[0])}</h3><p class="meta">${esc(s[3])} · ${ppl(s[2])} a team</p></div><div class="rule"><p>${esc(s[5])}</p><p class="meta">If it rains: ${esc(room(s[0])[2])}</p></div></div><p class="whohd">Who’s up</p>${crew(DRY,s[0],me)}</article>`}).join('')}</section>`:''}).join('');
+};
+$('stFilter').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){onlyMine=b.dataset.m==='1';renderStations()}});
+
+// ---- Rainy day ----
+const renderRain=()=>{const t=TEAMOF[me],c=col(t),L=me?rainLegs(me):[];
+  light($('rainSvg'),L,c);
+  $('rainList').innerHTML=RAIN.map((r,i)=>[...r,i+1]).reduce((a,r)=>(a.length&&a[a.length-1][0]===r[1]?a[a.length-1][1].push(r):a.push([r[1],[r]]),a),[]).map(([f,rs])=>`<li><h3>${esc(f)}</h3><div>${rs.map(([n,,rm,,k])=>`<a href="#s${n}" class="${L.includes(n)?'on':''}" style="--c:${c}">${burn(k)}<b>${esc(S[n-1][1])}</b>${L.includes(n)?'<span class="you">You</span>':`<span class="rm">${esc(rm)}</span>`}</a>`).join('')}</div></li>`).join('');
+  const sw=RSWAP.find(r=>r[1]===me||r[3]===me);
+  $('rainMine').innerHTML=!me?'<p>Find your name to see where you’ll be if it rains</p>':`<p><b>Your rainy stations:</b> ${L.map(n=>`${esc(S[n-1][1])} (${esc(room(n)[2])})`).join(', ')}</p>`+(sw?`<p class="trade">Rain trade: ${sw[1]===me?`you do ${esc(S[sw[4]-1][1])} instead of ${esc(S[sw[2]-1][1])}, and ${esc(sw[3])} takes yours`:`you do ${esc(S[sw[2]-1][1])} instead of ${esc(S[sw[4]-1][1])}, and ${esc(sw[1])} takes yours`}. The new order would otherwise put you on back-to-back stations</p>`:'');
+  $('rainNotes').innerHTML=RAIN.filter(r=>r[3]).map(([n,,,cm])=>`<li><b>${esc(S[n-1][1])}</b><p class="meta">${esc(cm)}</p></li>`).join('');
+};
+
+// ---- Routing ----
 const pages=[...document.querySelectorAll('.page')];
 const open=hash=>{
   const st=/^#s\d+$/.test(hash)&&S.some(s=>'#s'+s[0]===hash);
   const id=st?'stations':pages.some(p=>'#'+p.id===hash)?hash.slice(1):'overview';
   pages.forEach(p=>p.hidden=p.id!==id);
-  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+  document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const tb=document.querySelector('.tabbar');tb.style.setProperty('--i',Math.max(0,[...tb.querySelectorAll('a')].findIndex(x=>x.hasAttribute('aria-current'))))}
+  LG.refresh();
+  {const cur=document.querySelector('.tabbar a[aria-current] span');if(cur){$('largeTitle').textContent=cur.textContent;$('inlineTitle').textContent=cur.textContent}}
   document.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));
-  if(st){show('all');const x=$(hash.slice(1));x.classList.add('on');x.scrollIntoView()}else scrollTo(0,0);
+  if(st){if(onlyMine&&!legs(DRY,me).includes(+hash.slice(2))){onlyMine=false;renderStations()}const x=$(hash.slice(1));x.classList.add('on');x.scrollIntoView()}else scrollTo(0,0);
 };
 const go=h=>{history.pushState(null,'',h);open(h)};
-document.addEventListener('click',e=>{
-  const a=e.target.closest('a[href^="#"]'),b=e.target.closest('.blk');
-  if(a){e.preventDefault();go(a.getAttribute('href'))}else if(b)go('#s'+b.dataset.s);
-});
-addEventListener('popstate',()=>open(location.hash));
-open(location.hash);
+{const bar=$('top'),lt=$('largeTitle');let io=null;
+ const cb=es=>{const e=es[es.length-1],h=bar.offsetHeight,r=e.boundingClientRect;
+  const gone=!e.isIntersecting&&r.bottom<=h+1&&r.height>0,under=gone||(e.intersectionRatio<1&&r.top<h&&r.height>0);
+  bar.classList.toggle('edge',under);bar.classList.toggle('titled',gone)};
+ const watch=()=>{if(io)io.disconnect();
+  const o={rootMargin:`-${bar.offsetHeight}px 0px 0px 0px`,threshold:[0,1]};
+  try{io=new IntersectionObserver(cb,{root:document,...o})}catch(_){io=new IntersectionObserver(cb,o)}
+  io.observe(lt)};
+ if('IntersectionObserver' in window){watch();addEventListener('resize',watch)}}
+document.addEventListener('click',e=>{const a=e.target.closest('a[href^="#"]');if(a&&!$('app').hidden){e.preventDefault();go(a.getAttribute('href'))}});
+addEventListener('popstate',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;open(location.hash)}});
+
+const enter=()=>{const t=TEAMOF[me];
+  document.documentElement.style.setProperty('--me',col(t));
+  $('meBtn').innerHTML=me?`<i class="sw" style="--c:${col(t)}"></i><span>${esc(me)}</span>`:'<span>Find your name</span>';
+  $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${first(me)}? Back to the start`:'Find your name';
+  $('heroSym').innerHTML=t?symSvg(t,'hero-sym'):'';document.documentElement.dataset.f=t?t.toLowerCase():'';
+  shownTeam=null;renderOverview();renderTeams();renderStations();renderRain();
+  $('welcome').hidden=true;$('app').hidden=false;open(location.hash);$('meBtn').focus({preventScroll:true});
+};
+whoList.hidden=true;
+/* Liquid Glass (dashersw/liquid-glass-js): real WebGL refraction of the page behind the search field, back button, player pill and tab bar.
+   The plain CSS glass stays until a shape's WebGL is ready, and stays for good where WebGL or html2canvas is missing. */
+window.glassControls={edgeIntensity:.022,rimIntensity:.07,baseIntensity:.012,edgeDistance:.16,rimDistance:.9,baseDistance:.1,cornerBoost:.02,rippleEffect:.08,blurRadius:6};
+const LG={items:[],
+ ok(){return !!(window.Container&&window.html2canvas)&&!matchMedia('(prefers-reduced-transparency: reduce)').matches&&!!document.createElement('canvas').getContext('webgl')},
+ add(el,type,tint=.16){if(!el||el.dataset.lg)return;el.dataset.lg=type;if(getComputedStyle(el).position==='static')el.style.position='relative';
+  const c=new Container({type,borderRadius:parseFloat(getComputedStyle(el).borderTopLeftRadius)||18,tintOpacity:tint});c.element.classList.add('lg-layer');el.prepend(c.element);c.host=el;this.items.push(c);
+  const t0=Date.now(),wait=()=>{if(c.webglInitialized){el.classList.add('lg');c.render&&c.render()}else if(Date.now()-t0<15000)setTimeout(wait,120)};wait()},
+ refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{const v=this.v=(this.v||0)+1;
+  html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
+  .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>{})},350)},
+ init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add($('meBtn'),'pill',.18);this.add(document.querySelector('.tabbar'),'pill',.2);
+  addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
+addEventListener('load',()=>LG.init());
+if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
+
 }
 </script>
+<script src="lib/html2canvas.min.js" defer></script>
+<script src="lib/liquid-glass.js" defer></script>
 </body>
 </html>
