@@ -823,12 +823,88 @@ main{display:block}
 .app .pl a .sico{margin-right:2px}
 .app .st.mine h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{margin:0;vertical-align:0}
 .app .st h3{display:flex;align-items:center;gap:8px}.app .st h3 .sico{width:22px;height:22px;stroke:var(--label-2)}.app .st.mine h3 .sico{stroke:var(--c)}
+
+/* ===== round 4: Divergent reveal ===== */
+#sim{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:#000;overflow:hidden}
+#sim::before{content:"";position:absolute;inset:0;background:repeating-linear-gradient(0deg,rgba(255,255,255,.05) 0 1px,transparent 1px 3px);animation:sim-scan 160ms steps(2) infinite}
+#sim::after{content:"";position:absolute;inset:-20% 0;background:linear-gradient(transparent,color-mix(in srgb,var(--c) 22%,transparent),transparent);height:30%;animation:sim-sweep 1.4s linear infinite}
+#sim .sim-in{position:relative;z-index:1;display:grid;justify-items:center;gap:10px;padding:0 24px;text-align:center;animation:sim-jit 2.2s steps(1) infinite}
+#sim .sim-k{margin:0;font:600 13px/18px ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.24em;text-transform:uppercase;color:var(--c)}
+#sim .sim-t{position:relative;margin:0;min-height:34px;font:700 28px/34px var(--w-display,system-ui);letter-spacing:.02em;color:#fff;text-shadow:2px 0 rgba(255,45,85,.8),-2px 0 rgba(0,229,255,.8);animation:sim-rgb 180ms steps(2) infinite}
+#sim .sim-bar{display:block;width:180px;height:3px;border-radius:2px;background:rgba(255,255,255,.12);overflow:hidden}
+#sim .sim-bar i{display:block;height:100%;background:var(--c);animation:sim-load 2.1s cubic-bezier(.3,.6,.4,1) forwards}
+#sim.out{animation:sim-out 460ms steps(6) forwards}
+@keyframes sim-scan{to{transform:translateY(3px)}}
+@keyframes sim-sweep{from{transform:translateY(-100%)}to{transform:translateY(500%)}}
+@keyframes sim-rgb{0%{text-shadow:2px 0 rgba(255,45,85,.85),-2px 0 rgba(0,229,255,.85)}50%{text-shadow:-3px 1px rgba(255,45,85,.85),3px -1px rgba(0,229,255,.85)}}
+@keyframes sim-jit{0%,100%{transform:none;clip-path:none}31%{transform:translateX(-6px) skewX(8deg);clip-path:inset(20% 0 45% 0)}33%{transform:translateX(5px);clip-path:inset(55% 0 10% 0)}35%{transform:none;clip-path:none}72%{transform:translate(4px,-2px) skewX(-6deg)}74%{transform:none}}
+@keyframes sim-load{from{width:0}to{width:100%}}
+@keyframes sim-out{0%{opacity:1;transform:none;filter:none}30%{transform:scaleY(.02) scaleX(1.2);filter:brightness(3)}60%{opacity:1;transform:scale(1.4,.004)}100%{opacity:0;transform:scale(0,.004)}}
+#welcome .wel-yn.fade{animation:wel-fadein 600ms ease both}
+#welcome .wel-card:has(.wel-tm:empty) .wel-yn{animation:none}
+#welcome .wel-tm.gl{animation:sim-rgb 120ms steps(2) infinite,gl-jit 300ms steps(3) infinite;text-shadow:2px 0 rgba(255,45,85,.85),-2px 0 rgba(0,229,255,.85)}
+@keyframes gl-jit{0%{transform:translateX(-2px)}50%{transform:translateX(3px) skewX(-6deg)}100%{transform:none}}
+@keyframes wel-fadein{from{opacity:0;filter:blur(6px);transform:translateY(6px)}to{opacity:1;filter:none;transform:none}}
+#welcome .wel-reveal:has(#revRest[hidden]) .wel-foot-rev{visibility:hidden;opacity:0}
+#welcome .wel-foot-rev{animation:wel-fadein 600ms ease 300ms both}
+#welcome #revRest>*{animation:wel-fadein 560ms ease both}
+#welcome #revRest>*:nth-child(2){animation-delay:90ms}#welcome #revRest>*:nth-child(3){animation-delay:180ms}#welcome #revRest>*:nth-child(4){animation-delay:270ms}#welcome #revRest>*:nth-child(5){animation-delay:360ms}
+/* See your faction dropdown */
+#welcome .wel-more{display:flex;align-items:center;justify-content:space-between;width:100%;min-height:44px;margin-top:24px;padding:11px 16px;border:0;border-radius:26px;background:#1c1c1e;color:#fff;font:600 17px/22px var(--w-font,system-ui);letter-spacing:-.43px;text-align:left;cursor:pointer;transition:border-radius 300ms ease}
+#welcome .wel-more[aria-expanded="true"]{border-radius:26px 26px 0 0}
+#welcome .wel-more svg{width:18px;height:18px;fill:none;stroke:var(--c);stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round;transition:transform 380ms var(--w-ease,ease)}
+#welcome .wel-more[aria-expanded="true"] svg{transform:rotate(180deg)}
+#welcome .wel-drop{display:grid;grid-template-rows:0fr;visibility:hidden;transition:grid-template-rows 460ms var(--w-ease,ease),visibility 0s 460ms}
+#welcome .wel-more[aria-expanded="true"]+.wel-drop{grid-template-rows:1fr;visibility:visible;transition:grid-template-rows 460ms var(--w-ease,ease)}
+#welcome .wel-drop>div{overflow:hidden;min-height:0}
+#welcome .wel-drop .wel-mates{margin-top:0;border-radius:0 0 26px 26px}
+#welcome .wel-more[aria-expanded="true"]+.wel-drop li{animation:wel-fadein 420ms ease both}
+/* ===== Join your faction: one rite per faction ===== */
+#rite{position:fixed;inset:0;z-index:70;pointer-events:none;overflow:hidden}
+#rite i{position:absolute;inset:0;display:block}
+/* Abnegation: selfless and plain, a quiet grey veil that settles and lifts */
+#rite.r-abnegation i:nth-child(1){background:linear-gradient(#3a3a3c,#1c1c1e);animation:ab-veil 1.7s cubic-bezier(.4,0,.2,1) forwards}
+#rite.r-abnegation i:nth-child(2){background:radial-gradient(60% 40% at 50% 60%,color-mix(in srgb,var(--c) 35%,transparent),transparent);animation:ab-veil 1.7s cubic-bezier(.4,0,.2,1) forwards}
+@keyframes ab-veil{0%{opacity:0;transform:translateY(100%)}32%{opacity:1;transform:none}55%{opacity:1;transform:none;filter:none}100%{opacity:0;transform:translateY(-6%);filter:blur(24px)}}
+/* Amity: warm and open, a bloom that blossoms out from the middle */
+#rite.r-amity i:nth-child(1){background:radial-gradient(circle,color-mix(in srgb,var(--c) 90%,#ffd27a),color-mix(in srgb,var(--c) 70%,#000));clip-path:circle(0% at 50% 60%);animation:am-bloom 1.7s cubic-bezier(.34,1.3,.64,1) forwards}
+#rite.r-amity i:nth-child(2),#rite.r-amity i:nth-child(3){background:radial-gradient(4px 4px at 20% 80%,#ffe9b0,transparent),radial-gradient(5px 5px at 70% 90%,#fff,transparent),radial-gradient(3px 3px at 40% 70%,#ffd27a,transparent),radial-gradient(4px 4px at 85% 75%,#ffe9b0,transparent),radial-gradient(3px 3px at 55% 95%,#fff,transparent);animation:am-rise 1.7s ease-out forwards}
+#rite.r-amity i:nth-child(3){transform:translateX(12%);animation-delay:.15s}
+@keyframes am-bloom{0%{clip-path:circle(0% at 50% 60%)}40%{clip-path:circle(120% at 50% 60%);opacity:1}62%{opacity:1}100%{clip-path:circle(120% at 50% 60%);opacity:0}}
+@keyframes am-rise{0%{opacity:0;transform:translateY(20%)}30%{opacity:1}100%{opacity:0;transform:translateY(-60%)}}
+/* Candor: black and white, the truth cuts straight through */
+#rite.r-candor i:nth-child(1){right:50%;background:#fff;animation:ca-l 1.5s cubic-bezier(.77,0,.18,1) forwards}
+#rite.r-candor i:nth-child(2){left:50%;background:#000;animation:ca-r 1.5s cubic-bezier(.77,0,.18,1) forwards}
+#rite.r-candor i:nth-child(3){left:calc(50% - 1px);right:calc(50% - 1px);background:var(--c);box-shadow:0 0 24px 4px var(--c);animation:ca-line 1.5s ease forwards}
+@keyframes ca-l{0%{transform:translateX(-100%)}30%,52%{transform:none}100%{transform:translateX(-101%)}}
+@keyframes ca-r{0%{transform:translateX(100%)}30%,52%{transform:none}100%{transform:translateX(101%)}}
+@keyframes ca-line{0%,28%{opacity:0;transform:scaleY(0)}36%{opacity:1;transform:scaleY(1)}55%{opacity:1}70%,100%{opacity:0}}
+/* Erudite: precise and clever, a blue data grid scans the page in */
+#rite.r-erudite i:nth-child(1){background:linear-gradient(color-mix(in srgb,var(--c) 30%,#000),#000);animation:er-wipe 1.6s cubic-bezier(.65,0,.35,1) forwards}
+#rite.r-erudite i:nth-child(2){background:repeating-linear-gradient(0deg,color-mix(in srgb,var(--c) 45%,transparent) 0 1px,transparent 1px 28px),repeating-linear-gradient(90deg,color-mix(in srgb,var(--c) 45%,transparent) 0 1px,transparent 1px 28px);animation:er-wipe 1.6s cubic-bezier(.65,0,.35,1) forwards}
+#rite.r-erudite i:nth-child(3){height:2px;inset:auto 0 auto 0;top:0;background:var(--c);box-shadow:0 0 18px 3px var(--c);animation:er-scan 1.6s cubic-bezier(.65,0,.35,1) forwards}
+@keyframes er-wipe{0%{clip-path:inset(0 0 100% 0)}30%,50%{clip-path:inset(0 0 0 0)}100%{clip-path:inset(100% 0 0 0)}}
+@keyframes er-scan{0%{top:0;opacity:1}30%{top:100%;opacity:1}50%{top:0;opacity:1}100%{top:100%;opacity:0}}
+/* the app arriving, in each faction's manner */
+.app[class*="in-"] .lt,.app[class*="in-"] main>.page>*{animation-fill-mode:both}
+.app.in-abnegation .lt,.app.in-abnegation main>.page>*{animation:in-ab 900ms cubic-bezier(.2,.7,.2,1) both}
+.app.in-amity .lt,.app.in-amity main>.page>*{animation:in-am 760ms cubic-bezier(.34,1.56,.64,1) both}
+.app.in-candor .lt,.app.in-candor main>.page>*{animation:in-ca 620ms cubic-bezier(.77,0,.18,1) both}
+.app.in-erudite .lt,.app.in-erudite main>.page>*{animation:in-er 640ms cubic-bezier(.2,.8,.2,1) both}
+.app[class*="in-"] main>.page>*:nth-child(1){animation-delay:120ms}.app[class*="in-"] main>.page>*:nth-child(2){animation-delay:220ms}.app[class*="in-"] main>.page>*:nth-child(3){animation-delay:320ms}.app[class*="in-"] main>.page>*:nth-child(n+4){animation-delay:420ms}
+.app[class*="in-"] .tabbar{animation:in-ab 700ms ease 500ms both}
+@keyframes in-ab{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+@keyframes in-am{from{opacity:0;transform:scale(.9) translateY(10px)}to{opacity:1;transform:none}}
+@keyframes in-ca{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0 0 0 0)}}
+@keyframes in-er{from{opacity:0;transform:translateX(-18px);filter:blur(6px)}to{opacity:1;transform:none;filter:none}}
+@media (prefers-reduced-motion:reduce){#sim,#rite{display:none!important}.app[class*="in-"] *{animation:none!important}}
 </style>
 
 </head>
 <body>
 <div id="welcome" class="wel" hidden>
   <div id="confetti" aria-hidden="true"></div>
+  <div id="sim" aria-hidden="true" hidden><div class="sim-in"><p class="sim-k">Aptitude test</p><p class="sim-t" id="simT"></p><span class="sim-bar"><i></i></span></div></div>
   <div class="wel-photo"><img src="house.jpg" width="1270" height="1796" alt="North Cadbury Court from the lawn, with the terrace steps" fetchpriority="high" decoding="async"></div>
   <div class="wel-ext" aria-hidden="true"><img src="house.jpg" alt="" decoding="async"></div>
   <button class="wel-back" id="backIn" type="button" aria-label="Back to the Games" hidden><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
@@ -858,8 +934,8 @@ main{display:block}
         <p class="wel-note">Faction before blood. Find your faction now: you race together, and only one faction wins.</p>
         <h2 class="wel-h">Your stations</h2>
         <ol class="wel-group wel-legs" id="revLegs"></ol>
-        <h2 class="wel-h" id="revMatesH">Your faction</h2>
-        <ul class="wel-group wel-mates" id="revMates"></ul>
+        <button class="wel-more" id="revMatesH" type="button" aria-expanded="false" aria-controls="revMatesWrap"><span>See your faction</span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 9l6 6 6-6"/></svg></button>
+        <div class="wel-drop" id="revMatesWrap"><div><ul class="wel-group wel-mates" id="revMates"></ul></div></div>
       </div>
       <div class="wel-foot wel-foot-rev">
         <button class="wel-go" id="revGo" type="button">Join your faction</button>
@@ -869,6 +945,7 @@ main{display:block}
   </div>
 </div>
 
+<div id="rite" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <div class="app" id="app" hidden>
 <header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player"></button></header>
 <h1 class="lt" id="largeTitle">The Games</h1>
@@ -1141,21 +1218,36 @@ whoList.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)reveal
 const confetti=c=>{const box=$('confetti');if(matchMedia('(prefers-reduced-motion: reduce)').matches){box.innerHTML='';return}
   box.innerHTML=Array.from({length:60},(_,i)=>`<i style="left:${Math.random()*100}%;background:${i%3?c:'#f3cf7a'};animation-delay:${(Math.random()*.5).toFixed(2)}s;animation-duration:${(1.6+Math.random()*1.4).toFixed(2)}s;transform:rotate(${Math.random()*360|0}deg)"></i>`).join('')};
 
+const wait=ms=>new Promise(r=>setTimeout(r,ms));
+const GLY='!<>-_/[]{}=+*^?#%01ABCDEFGHJKLMNPQRSTUVWXYZ';
+const scramble=(el,txt,ms=600)=>new Promise(res=>{const t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
   $('step2').style.setProperty('--c',c);
   const nm=shared(p)?p:first(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
-  $('revName').textContent=`${nm}, the Choosing Ceremony has spoken`;$('revTeam').textContent='';$('revRest').hidden=true;
-  clearTimeout(reveal.t);reveal.t=setTimeout(()=>{$('revName').textContent=`${nm}, you belong to`;$('revTeam').textContent=t;$('revRest').hidden=false;confetti(c);$('revGo').focus({preventScroll:true})},calm?0:900);
+  $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revRest').hidden=true;
+  $('revMatesH').setAttribute('aria-expanded','false');
+  const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
+  const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revRest').hidden=false;confetti(c);$('revGo').focus({preventScroll:true})};
+  if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
+    for(const line of ['Running simulation',`Subject: ${nm}`,'Reading your fears','Choosing Ceremony']){if(!live())return;st.dataset.t=line;await scramble(st,line,300);await wait(200)}
+    if(!live())return;sim.className='on out';await wait(460);sim.hidden=true;sim.className='';if(!live())return;
+    $('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');await wait(420);if(!live())return;
+    const tm=$('revTeam');tm.classList.add('gl');await scramble(tm,t,700);tm.classList.remove('gl');if(!live())return;
+    confetti(c);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
   $('revLegs').innerHTML=L.map(n=>`<li>${burn(n)}<b>${esc(S[n-1][1])}</b></li>`).join('');
-  $('revMatesH').textContent=`Your faction · ${mates.length} others`;
   $('revMates').innerHTML=mates.map(x=>`<li>${esc(x)}</li>`).join('');
   $('revGo').dataset.p=p;
   $('step2').scrollIntoView({block:'start'});$('revBack').focus({preventScroll:true});
 };
-$('revGo').addEventListener('click',()=>{save($('revGo').dataset.p);enter()});
-$('revBack').addEventListener('click',()=>{$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
+$('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter();return}
+  r.style.setProperty('--c',col(tm));r.hidden=false;r.className='on r-'+f;
+  setTimeout(()=>{save(p);enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
+  setTimeout(()=>{r.className='';r.hidden=true},1700)});
+$('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
+$('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;$('sim').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
 $('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus()});
