@@ -1103,8 +1103,8 @@ main{display:block}
 #wheel .wi{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
 #wheel .sp{stroke:rgba(255,255,255,.14);stroke-width:1.5}
 #wheel .rim{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2}
-#wheel .wh-hub rect{fill:#1c1c1e;stroke:rgba(255,255,255,.16);stroke-width:1.5}
-#wheel .wh-hub text{font:700 13px/1 var(--font);letter-spacing:.18em;fill:#fff;text-anchor:middle}
+#wheel .wh-hub polygon{fill:#1c1c1e;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+#wheel .wh-hub text{font:600 10px/1 var(--font);letter-spacing:.14em;fill:#fff;text-anchor:middle}
 #wheel .wh-pt{position:absolute;left:50%;top:-14px;width:24px;transform:translateX(-50%);z-index:2;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
 /* Land: the winning wedge lights up, the rest step back (staging) */
 #wheel .wd{transition:opacity .45s var(--p-io),filter .45s var(--p-io)}
@@ -1118,6 +1118,51 @@ main{display:block}
 #wheel.zoom .wh-k{opacity:0;transition:opacity .2s}
 #wheel.zoom{background:#000;transition:background .5s}
 @media (prefers-reduced-motion:reduce){#wheel{display:none}}
+
+/* After the ceremony: a full liquid-glass page in the faction's light, no photo */
+#welcome:has(#step2:not([hidden])){background:#050506}
+#welcome:has(#step2:not([hidden])) :is(.wel-photo,.wel-ext,.wel-head){display:none}
+#welcome:has(#step2:not([hidden]))::before{content:"";position:fixed;inset:-10%;z-index:0;pointer-events:none;
+ background:radial-gradient(60% 45% at 20% 12%,color-mix(in srgb,var(--c) 55%,transparent),transparent 70%),
+  radial-gradient(55% 40% at 85% 38%,color-mix(in srgb,var(--c) 32%,transparent),transparent 72%),
+  radial-gradient(70% 50% at 40% 95%,color-mix(in srgb,var(--c) 26%,transparent),transparent 70%);
+ filter:blur(30px) saturate(1.2);animation:g-drift 14s ease-in-out infinite alternate}
+@keyframes g-drift{to{transform:translate3d(4%,-3%,0) scale(1.08)}}
+#welcome:has(#step2:not([hidden])) .wel-in{position:relative;z-index:1;min-height:100svh;justify-content:flex-start;padding-top:max(56px,calc(env(safe-area-inset-top) + 24px));padding-bottom:max(24px,env(safe-area-inset-bottom))}
+#step2{position:relative;padding:20px;border-radius:32px;
+ background:linear-gradient(160deg,rgba(255,255,255,.14),rgba(255,255,255,.04) 40%,rgba(255,255,255,.07));
+ -webkit-backdrop-filter:blur(28px) saturate(1.8);backdrop-filter:blur(28px) saturate(1.8);
+ box-shadow:inset 0 1px 0 rgba(255,255,255,.35),inset 0 -1px 0 rgba(255,255,255,.08),inset 0 0 0 1px rgba(255,255,255,.1),0 40px 100px -40px color-mix(in srgb,var(--c) 70%,transparent);
+ animation:g-in 700ms var(--p-out) both}
+#step2::before{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.14) 48%,transparent 60%) no-repeat;background-size:260% 100%;animation:p-sheen 2s var(--p-io) .3s both}
+@keyframes g-in{from{opacity:0;transform:translateY(24px) scale(.97);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+#step2 .wel-card{background:rgba(255,255,255,.06);border-radius:22px}
+@media (prefers-reduced-motion:reduce){#welcome::before,#step2,#step2::before{animation:none!important}}
+
+#step2 :is(.wel-group,.wel-more,.wel-drop>div){background:rgba(255,255,255,.07)!important;-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:inset 0 1px 0 rgba(255,255,255,.16),inset 0 0 0 1px rgba(255,255,255,.06)}
+#step2 .wel-group li{border-color:rgba(255,255,255,.08)!important}
+
+#welcome:has(#step2:not([hidden])) .wel-in{margin-top:0!important}
+/* Candor: a lightning bolt strikes the centre, then the glass cracks */
+#cer.f-candor .bolt{position:absolute;left:50%;top:0;width:34%;height:52%;transform:translateX(-50%);fill:none;stroke:#fff;stroke-width:3.4;stroke-linejoin:round;stroke-linecap:round;filter:drop-shadow(0 0 6px #fff) drop-shadow(0 0 18px var(--c));stroke-dasharray:1;stroke-dashoffset:1;opacity:0;z-index:2}
+#cer.f-candor .bolt .br{stroke-width:2}
+#cer.on.f-candor .bolt{animation:bolt-on .55s ease-out .4s forwards}
+#cer.on.f-candor .bolt path{animation:draw .12s linear .4s forwards}
+@keyframes bolt-on{0%{opacity:1}30%{opacity:.4}45%{opacity:1}100%{opacity:0}}
+#cer.f-candor .flash2{position:absolute;inset:0;background:radial-gradient(60% 50% at 50% 30%,#fff,color-mix(in srgb,var(--c) 60%,transparent) 60%,transparent);opacity:0}
+#cer.on.f-candor .flash2{animation:flash .4s ease-out .42s}
+/* Amity: a flower blooms behind the tree */
+#cer.f-amity .bloom{position:absolute;left:50%;top:50%;width:min(84vw,340px)!important;height:min(84vw,340px)!important;transform:translate(-50%,-58%);overflow:visible;z-index:0}
+#cer.f-amity .bloom .pt{fill:color-mix(in srgb,var(--c) 55%,#ffb3a0);fill-opacity:.16;stroke:color-mix(in srgb,var(--c) 70%,#fff);stroke-opacity:.55;stroke-width:.8;transform-box:view-box;transform-origin:60px 60px;transform:rotate(var(--r)) scale(0)}
+#cer.f-amity .bloom .pt.in{fill-opacity:.24}
+#cer.f-amity .bloom .ctr{fill:#ffe39a;transform-box:view-box;transform-origin:60px 60px;transform:scale(0);filter:drop-shadow(0 0 6px #ffb347)}
+#cer.on.f-amity .bloom .pt{animation:petal 1s var(--p-out) calc(.55s + var(--k)*.06s) forwards}
+#cer.on.f-amity .bloom .pt.in{animation-delay:calc(.8s + var(--k)*.05s)}
+#cer.on.f-amity .bloom .ctr{animation:petal-c .6s var(--p-out) 1.15s forwards}
+#cer.on.f-amity .bloom{animation:bloom-turn 3s var(--p-out) .5s both}
+@keyframes petal{to{transform:rotate(var(--r)) scale(1)}}
+@keyframes petal-c{to{transform:scale(1)}}
+@keyframes bloom-turn{from{rotate:-25deg}to{rotate:0deg}}
 </style>
 
 </head>
@@ -1170,7 +1215,7 @@ main{display:block}
 <div class="app" id="app" hidden>
 <header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player" hidden></button></header>
 <h1 class="lt" id="largeTitle">The Games</h1>
-<nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 1 1 1.6-9.7A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><span>Rainy day</span></a></nav>
+<nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a><a href="#rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 1 1 1.6-9.7A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><span>Rainy day</span></a></nav>
 <main>
 <div class="page" id="overview">
   <section class="suit" id="suitBox" hidden><p class="suit-k">Specially selected</p><h2>Go grab your bathing suit</h2><p>Your faction picked you for the Beer Dive &amp; Boob Luge at the pool. Change before the race starts and be on the pool deck before the baton reaches you. Dauntless would be proud</p><a href="#s12">See the pool rules</a></section>
@@ -1447,7 +1492,8 @@ const confetti=c=>{const box=$('confetti');if(matchMedia('(prefers-reduced-motio
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const GLY='!<>-_/[]{}=+*^?#%01ABCDEFGHJKLMNPQRSTUVWXYZ';
 const scramble=(el,txt,ms=600)=>new Promise(res=>{const t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
-const SYM={Abnegation:'M104 42 78 56M108 54 84 66M16 78l26-12M12 90l26-12M42 66c8-6 20-9 32-10 4 0 8 2 4 6l-8 6M38 78c10 4 22 4 32-2l14-12M50 66c2 6 2 10 0 14M58 64c2 6 2 10 0 14M66 62c2 5 2 9 0 13M74 56c-3-6-11-7-16-3',
+const SYM={Dauntless:'M60 100c-18 0-28-12-28-27 0-14 9-22 13-34 6 8 7 16 4 23 6-5 10-15 8-28 13 9 23 23 23 39 0 15-9 27-20 27ZM60 100c-8 0-13-6-13-13 0-8 6-12 8-19 5 6 11 11 11 19 0 7-3 13-6 13',
+ Abnegation:'M104 42 78 56M108 54 84 66M16 78l26-12M12 90l26-12M42 66c8-6 20-9 32-10 4 0 8 2 4 6l-8 6M38 78c10 4 22 4 32-2l14-12M50 66c2 6 2 10 0 14M58 64c2 6 2 10 0 14M66 62c2 5 2 9 0 13M74 56c-3-6-11-7-16-3',
  Amity:'M56 96C57 84 57 72 54 62M64 96C63 84 63 72 66 62M54 62C46 56 36 54 26 46M54 62C50 50 44 42 36 30M60 64V24M66 62C70 50 76 42 84 30M66 62C74 56 84 54 94 46M26 46l-6-8M26 46l-8 2M36 30l-2-8M36 30l-8-2M60 24l-5-6M60 24l5-6M84 30l2-8M84 30l8-2M94 46l6-8M94 46l8 2M46 55l-5-10M74 55l5-10M56 96C48 98 38 98 28 102M64 96c8 2 18 2 28 6M58 96l-8 10M62 96l8 10',
  Candor:'M60 8v104M48 112h24M26 40h68M54 30h12M28 40 18 68M28 40l10 28M14 68c3 8 25 8 28 0ZM92 40 82 68M92 40l10 28M78 68c3 8 25 8 28 0Z',
  Erudite:'M60 14a26 26 0 1 0 .1 0M60 54a26 26 0 1 0 .1 0M20 60c12-14 26-20 40-20s28 6 40 20c-12 14-26 20-40 20S32 74 20 60ZM60 51a9 9 0 1 0 .1 0'};
@@ -1456,8 +1502,8 @@ const symSvg=(t,cls='sym')=>SYM[t]?`<svg class="${cls}" viewBox="0 0 120 120" ar
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const FX={
  abnegation:()=>Array.from({length:18},(_,i)=>{const s=rnd(16,38);return `<b style="--x:${rnd(-110,110).toFixed(0)}px;--y:${(rnd(0,26)-(i%3)*s*.6).toFixed(0)}px;--s:${s.toFixed(0)}px;--r:${rnd(-180,180).toFixed(0)}deg;--d:${(.5+i*.045).toFixed(2)}s"></b>`}).join('')+'<em class="dust"></em>',
- amity:()=>Array.from({length:26},()=>`<b style="--dx:${rnd(-150,150).toFixed(0)}px;--dy:${rnd(-190,-60).toFixed(0)}px;--s:${rnd(4,10).toFixed(0)}px;--d:${rnd(.52,.62).toFixed(2)}s"></b>`).join('')+Array.from({length:22},()=>`<u style="--x:${rnd(5,95).toFixed(0)}%;--s:${rnd(3,7).toFixed(0)}px;--d:${rnd(.6,2).toFixed(2)}s;--w:${rnd(-30,30).toFixed(0)}px"></u>`).join(''),
- candor:()=>{let c='<svg class="crack" viewBox="-200 -200 400 400" preserveAspectRatio="xMidYMid slice">';for(let i=0;i<11;i++){let a=i/11*Math.PI*2+rnd(-.2,.2),x=0,y=0,d='M0 0';for(let k=1;k<=5;k++){const r=k*48;a+=rnd(-.25,.25);x=Math.cos(a)*r;y=Math.sin(a)*r;d+=`L${x.toFixed(0)} ${y.toFixed(0)}`}c+=`<path d="${d}" pathLength="1"/>`}c+='</svg><em class="flash"></em>';
+ amity:()=>`<svg class="bloom" viewBox="0 0 120 120">${[0,1,2,3,4,5,6,7].map(k=>`<ellipse class="pt" cx="60" cy="22" rx="10" ry="18" style="--k:${k};--r:${k*45}deg"/>`).join('')}${[0,1,2,3,4,5,6,7].map(k=>`<ellipse class="pt in" cx="60" cy="30" rx="6" ry="12" style="--k:${k};--r:${k*45+22.5}deg"/>`).join('')}</svg>`+Array.from({length:26},()=>`<b style="--dx:${rnd(-150,150).toFixed(0)}px;--dy:${rnd(-190,-60).toFixed(0)}px;--s:${rnd(4,10).toFixed(0)}px;--d:${rnd(.52,.62).toFixed(2)}s"></b>`).join('')+Array.from({length:22},()=>`<u style="--x:${rnd(5,95).toFixed(0)}%;--s:${rnd(3,7).toFixed(0)}px;--d:${rnd(.6,2).toFixed(2)}s;--w:${rnd(-30,30).toFixed(0)}px"></u>`).join(''),
+ candor:()=>{let c='<svg class="crack" viewBox="-200 -200 400 400" preserveAspectRatio="xMidYMid slice">';for(let i=0;i<11;i++){let a=i/11*Math.PI*2+rnd(-.2,.2),x=0,y=0,d='M0 0';for(let k=1;k<=5;k++){const r=k*48;a+=rnd(-.25,.25);x=Math.cos(a)*r;y=Math.sin(a)*r;d+=`L${x.toFixed(0)} ${y.toFixed(0)}`}c+=`<path d="${d}" pathLength="1"/>`}c+='</svg><em class="flash"></em><svg class="bolt" viewBox="0 0 100 200" preserveAspectRatio="xMidYMin meet"><path d="M60 0 38 78h18L30 136h16L22 200" pathLength="1"/><path class="br" d="M44 78 20 110M50 136l26 30" pathLength="1"/></svg><em class="flash2"></em>';
   return c+Array.from({length:24},(_,i)=>{const a=rnd(0,Math.PI*2),r=rnd(160,420);return `<b class="${i%2?'k':''}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--r:${rnd(-260,260).toFixed(0)}deg;--s:${rnd(18,52).toFixed(0)}px;--p:${['50% 0,100% 100%,0 70%','0 0,100% 30%,40% 100%','20% 0,100% 50%,0 100%'][i%3]}"></b>`}).join('')},
  erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
 const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
@@ -1466,15 +1512,13 @@ const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setP
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
-  $('step2').style.setProperty('--c',c);
+  $('step2').style.setProperty('--c',c);$('welcome').style.setProperty('--c',c);
   const nm=shared(p)?p:first(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revSym').innerHTML='';$('revRest').hidden=true;
   $('revMatesH').setAttribute('aria-expanded','false');
   const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
   const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revSym').innerHTML=symSvg(t);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})};
-  if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
-    {const line='Running simulation';st.dataset.t=line;SFX.play('glitch');await scramble(st,line,320);await wait(160)}
-    if(!live())return;sim.className='on out';await wait(300);sim.hidden=true;sim.className='';if(!live())return;
+  if(calm)finish();else(async()=>{
     await wheel(t,live);if(!live())return;
     await ceremony(t,c,live);if(!live())return;
     SFX.play('stamp',t.toLowerCase());$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
@@ -1482,7 +1526,7 @@ const reveal=p=>{
   $('revLegs').innerHTML=L.map(n=>`<li>${burn(n)}<b>${esc(S[n-1][1])}</b></li>`).join('');
   $('revMates').innerHTML=mates.map(x=>`<li>${esc(x)}</li>`).join('');
   $('revGo').dataset.p=p;
-  $('step2').scrollIntoView({block:'start'});$('revBack').focus({preventScroll:true});
+  [$('welcome'),document.querySelector('#welcome .wel-in')].forEach(e=>e&&(e.scrollTop=0));scrollTo(0,0);$('revBack').focus({preventScroll:true});
 };
 $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;enter();return}
@@ -1655,10 +1699,10 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
   whoosh:(t=0,v=.18)=>noise({t,a:.25,d:.35,v,f:300,to:4200,q:.8}),
   riser:(t=0,d=1.1,v=.12)=>{noise({t,a:d*.9,d:.15,v,f:400,to:6000,q:1.5});tone(110,{t,type:'sawtooth',a:d*.9,d:.15,v:v*.4,to:440})},
   ceremony:f=>({
-   abnegation:()=>{P.riser(0,.45,.08);for(let i=0;i<6;i++)thud(.5+i*.13,70+Math.random()*30,.42-i*.04);noise({t:.55,a:.3,d:1.2,v:.07,type:'lowpass',f:700})},
-   amity:()=>{P.whoosh(.1,.1);[523.25,659.25,783.99,1046.5].forEach((n,i)=>tone(n,{t:.48+i*.06,type:'triangle',a:.25,d:1.6,v:.07,pan:(i-1.5)*.4}));for(let i=0;i<14;i++)noise({t:.6+Math.random()*1.4,a:.001,d:.03,v:.05,type:'highpass',f:5000})},
-   candor:()=>{P.riser(0,.42,.1);noise({t:.45,a:.001,d:.25,v:.5,type:'highpass',f:2500});thud(.45,60,.5);[2093,2637,3322,4186].forEach((n,i)=>tone(n*(1+Math.random()*.02),{t:.47+i*.02,a:.001,d:.9-i*.12,v:.05,pan:(i%2?.5:-.5)}));for(let i=0;i<10;i++)tone(3000+Math.random()*3000,{t:.6+Math.random()*.9,a:.001,d:.06,v:.03})},
-   erudite:()=>{tone(220,{type:'sawtooth',a:.5,d:.2,v:.05,to:880});for(let i=0;i<5;i++){tone(880*Math.pow(2,i/5),{t:.55+i*.22,type:'square',a:.002,d:.08,v:.05});noise({t:.55+i*.22,a:.002,d:.05,v:.04,type:'highpass',f:6000})}tone(1760,{t:1.7,a:.01,d:.8,v:.06,type:'sine'})}
+   abnegation:()=>{P.riser(0,.45,.07);for(let i=0;i<6;i++)thud(.5+i*.13,70+Math.random()*30,.4-i*.04);noise({t:.55,a:.3,d:1.2,v:.06,type:'lowpass',f:700});[98,146.83,196].forEach((n,i)=>tone(n,{t:.9+i*.05,a:.5,d:1.6,v:.07,type:'sine'}))},
+   amity:()=>{noise({t:.1,a:.4,d:.8,v:.05,type:'lowpass',f:900,to:2400});[523.25,587.33,659.25,783.99,880,1046.5,1174.66,1318.51].forEach((n,i)=>tone(n,{t:.55+i*.07,type:'triangle',a:.01,d:1.3,v:.055,pan:(i%2?.35:-.35)}));tone(1567.98,{t:1.25,a:.02,d:1.6,v:.045});tone(2093,{t:1.32,a:.02,d:1.4,v:.03});for(let i=0;i<10;i++)noise({t:.7+Math.random()*1.4,a:.001,d:.03,v:.04,type:'highpass',f:5000})},
+   candor:()=>{P.riser(0,.38,.09);noise({t:.42,a:.001,d:.18,v:.55,type:'highpass',f:2200});noise({t:.44,a:.02,d:1.9,v:.32,type:'lowpass',f:260,to:90});thud(.43,48,.55);for(let k=0;k<11;k++)tone(2400+Math.random()*3600,{t:.55+k*.022,type:'square',a:.001,d:.014,v:.06});noise({t:.9,a:.001,d:.42,v:.32,type:'highpass',f:3000});[2093,2637,3322,4186].forEach((n,i)=>tone(n*(1+Math.random()*.02),{t:.92+i*.02,a:.001,d:.9-i*.12,v:.045,pan:(i%2?.5:-.5)}));for(let i=0;i<10;i++)tone(3000+Math.random()*3000,{t:1+Math.random()*.9,a:.001,d:.06,v:.03})},
+   erudite:()=>{tone(220,{type:'sawtooth',a:.5,d:.2,v:.05,to:880});for(let i=0;i<5;i++){tone(880*Math.pow(2,i/5),{t:.55+i*.22,type:'square',a:.002,d:.08,v:.05});noise({t:.55+i*.22,a:.002,d:.05,v:.04,type:'highpass',f:6000})}tone(1760,{t:1.7,a:.01,d:.8,v:.06,type:'sine'});tone(2637,{t:1.74,a:.01,d:.6,v:.03})}
   }[f]||(()=>{}))(),
   stamp:f=>{thud(0,f==='candor'?140:110,.3);tone({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440,{t:.02,type:'triangle',a:.01,d:1.2,v:.09})},
   rite:f=>{P.whoosh(0,.16);thud(.05,f==='abnegation'?55:75,.45);tone({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220,{t:.1,type:'triangle',a:.08,d:1.4,v:.08});tone(({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220)*1.5,{t:.25,type:'sine',a:.1,d:1.3,v:.05})}
@@ -1668,11 +1712,11 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
 })();
 /* Faction wheel: the loading screen. Spins fast, ticks as each faction passes the pointer, decelerates (slow-out),
    lands on the player's faction, then zooms into its emblem and hands off to the ceremony. */
-const WHEEL=['Amity','Abnegation','Candor','Erudite'];
+const WHEEL=['Amity','Abnegation','Dauntless','Candor','Erudite'],WCOL={Dauntless:'#f76b15'};
 const wheel=(t,live)=>new Promise(res=>{
  const box=document.createElement('div');box.id='wheel';box.setAttribute('aria-hidden','true');
  const R=150,seg=360/WHEEL.length,pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
- const wedges=WHEEL.map((f,i)=>{const a0=i*seg-seg/2,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[ix,iy]=pt(i*seg,82),[lx,ly]=pt(i*seg,128),c=col(f);
+ const wedges=WHEEL.map((f,i)=>{const a0=i*seg-seg/2,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[ix,iy]=pt(i*seg,82),[lx,ly]=pt(i*seg,128),c=WCOL[f]||col(f);
   return `<g class="wd" style="--c:${c}"><path d="M0 0L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="url(#wg${i})"/>
   <radialGradient id="wg${i}" cx="${(ix/R/2+.5).toFixed(3)}" cy="${(iy/R/2+.5).toFixed(3)}" r=".55"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset=".55" stop-color="${c}" stop-opacity=".1"/><stop offset="1" stop-color="#141416" stop-opacity="0"/></radialGradient>
   <g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${i*seg}) translate(-30 -30) scale(.5)" class="wi"><circle cx="60" cy="60" r="54"/><path d="${SYM[f]}"/></g>
@@ -1681,7 +1725,7 @@ const wheel=(t,live)=>new Promise(res=>{
  box.innerHTML=`<div class="wh-in"><p class="wh-k">Choosing Ceremony</p><div class="wh-st"><svg class="wh-pt" viewBox="0 0 24 20"><path d="M12 20 2 2h20Z"/></svg>
   <svg class="wh-svg" viewBox="-160 -160 320 320"><defs><filter id="whgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
   <g class="wh-rot"><circle r="${R}" fill="#141416"/>${wedges}<circle r="${R}" fill="#000" filter="url(#whgrain)"/><circle r="${R}" class="rim"/></g>
-  <g class="wh-hub"><rect x="-34" y="-34" width="68" height="68" rx="10" transform="rotate(45)"/><text dy="4">NYE</text></g></svg></div>
+  <g class="wh-hub"><polygon points="${[0,1,2,3,4].map(k=>pt(k*72,50).map(v=>v.toFixed(1)).join(' ')).join(' ')}"/><text dy="3.5">DIVERGENT</text></g></svg></div>
   <p class="wh-sub">Your faction is being chosen</p></div>`;
  document.body.appendChild(box);
  const i=Math.max(0,WHEEL.indexOf(t)),turns=5,end=turns*360+(360-i*seg)%360+(Math.random()*12-6),rot=box.querySelector('.wh-rot'),D=3000;
