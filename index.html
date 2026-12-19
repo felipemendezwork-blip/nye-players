@@ -1015,6 +1015,11 @@ main{display:block}
 .mtip a{display:inline-block;margin-top:4px;font:600 12px/16px var(--font);color:var(--me)}
 @keyframes tipin{from{opacity:0;transform:translateY(3px) scale(.97)}}
 @media (prefers-reduced-motion:reduce){.mtip{animation:none}}
+
+/* Tab bar shrinks on scroll */
+.tabbar{scale:1;translate:0 0;transform-origin:50% 100%;transition:scale .35s var(--ease),translate .35s var(--ease),opacity .35s var(--ease)}
+.tabbar.mini{scale:.84;translate:0 6px}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
 </style>
 
 </head>
@@ -1520,6 +1525,10 @@ const tip=(()=>{let el,cur;
  document.addEventListener('keydown',e=>{if(e.key==='Escape')hide()});
  addEventListener('hashchange',hide);
  return {hide}})();
+/* Tab bar: full size at the top of each tab, shrinks a little once you scroll (like Instagram) */
+{const tb=document.querySelector('.tabbar');let raf=0;
+ const sync=()=>{raf=0;tb.classList.toggle('mini',scrollY>24)};
+ addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});sync();}
 addEventListener('load',()=>LG.init());
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
