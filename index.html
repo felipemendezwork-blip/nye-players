@@ -1089,6 +1089,35 @@ main{display:block}
 .wel-go{box-shadow:0 10px 30px -10px color-mix(in srgb,var(--c,#0091ff) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
 .switch #sndBtn{margin-left:12px}
 @media (prefers-reduced-motion:reduce){.app .page.pg-in>*,.app .hero::after,.app #myList .burn,#mapSvg .mk.me .halo,.app #mineSec .warn,.mtip,#cer::after{animation:none!important}}
+/* Faction wheel */
+#wheel{position:fixed;inset:0;z-index:80;display:grid;place-items:center;background:radial-gradient(70% 50% at 50% 45%,#1d1d22 0%,#060607 70%);opacity:0;transition:opacity .35s var(--p-out)}
+#wheel.on{opacity:1}
+#wheel .wh-in{display:grid;justify-items:center;gap:18px;transform:scale(.92);transition:transform .7s var(--p-out)}
+#wheel.on .wh-in{transform:none}
+#wheel .wh-k{margin:0;font:600 12px/16px var(--font);letter-spacing:.22em;text-transform:uppercase;color:rgba(235,235,245,.6)}
+#wheel .wh-sub{margin:0;font:400 15px/20px var(--font);color:rgba(235,235,245,.6);transition:opacity .3s}
+#wheel .wh-st{position:relative;width:min(84vw,360px);aspect-ratio:1}
+#wheel .wh-svg{width:100%;height:100%;overflow:visible;filter:drop-shadow(0 30px 60px rgba(0,0,0,.6))}
+#wheel .wh-rot{will-change:transform}
+#wheel .wd text{font:700 11px/1 var(--font);letter-spacing:.16em;fill:var(--c)}
+#wheel .wi{fill:none;stroke:var(--c);stroke-width:4;stroke-linecap:round;stroke-linejoin:round;opacity:.9}
+#wheel .sp{stroke:rgba(255,255,255,.14);stroke-width:1.5}
+#wheel .rim{fill:none;stroke:rgba(255,255,255,.12);stroke-width:2}
+#wheel .wh-hub rect{fill:#1c1c1e;stroke:rgba(255,255,255,.16);stroke-width:1.5}
+#wheel .wh-hub text{font:700 13px/1 var(--font);letter-spacing:.18em;fill:#fff;text-anchor:middle}
+#wheel .wh-pt{position:absolute;left:50%;top:-14px;width:24px;transform:translateX(-50%);z-index:2;fill:#fff;filter:drop-shadow(0 0 8px rgba(255,255,255,.6))}
+/* Land: the winning wedge lights up, the rest step back (staging) */
+#wheel .wd{transition:opacity .45s var(--p-io),filter .45s var(--p-io)}
+#wheel.landed .wd:not(.won){opacity:.28;filter:saturate(.4)}
+#wheel .wd.won{filter:drop-shadow(0 0 18px var(--c))}
+#wheel .wd.won .wi{opacity:1;stroke-width:5}
+#wheel.landed .wh-sub{opacity:0}
+/* Zoom into the emblem (it sits under the pointer at the top), then hand off */
+#wheel .wh-st{transition:transform .52s cubic-bezier(.7,0,.84,0),opacity .5s var(--p-in);transform-origin:50% 24.4%}
+#wheel.zoom .wh-st{transform:scale(5.2);opacity:0}
+#wheel.zoom .wh-k{opacity:0;transition:opacity .2s}
+#wheel.zoom{background:#000;transition:background .5s}
+@media (prefers-reduced-motion:reduce){#wheel{display:none}}
 </style>
 
 </head>
@@ -1418,10 +1447,10 @@ const confetti=c=>{const box=$('confetti');if(matchMedia('(prefers-reduced-motio
 const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const GLY='!<>-_/[]{}=+*^?#%01ABCDEFGHJKLMNPQRSTUVWXYZ';
 const scramble=(el,txt,ms=600)=>new Promise(res=>{const t0=performance.now(),f=now=>{const p=Math.min(1,(now-t0)/ms),n=Math.floor(p*txt.length);el.textContent=txt.slice(0,n)+[...txt.slice(n)].map(ch=>ch===' '?' ':GLY[Math.random()*GLY.length|0]).join('');p<1?requestAnimationFrame(f):res()};requestAnimationFrame(f)});
-const SYM={Abnegation:'M30 74c8-4 14-12 20-18 4-4 10-4 13 0l11 12M90 46c-8 4-14 12-20 18-4 4-10 4-13 0L46 52M38 82l10-10M82 38 72 48M34 58c6-10 16-16 26-16M86 62c-6 10-16 16-26 16',
- Amity:'M60 102V58M60 80 42 64M60 72l20-18M60 62 48 44M60 60l12-24M42 64c-10 0-18-8-18-18 0-12 10-20 20-18M80 54c10 2 18-6 18-16 0-12-12-20-22-16M48 44c-2-12 6-22 12-22s14 10 12 22M30 102h60',
- Candor:'M60 24v74M40 98h40M28 40h64M60 32a5 5 0 1 0 .1 0M28 40 16 66M28 40l12 26M14 66c4 8 24 8 28 0M92 40 80 66M92 40l12 26M78 66c4 8 24 8 28 0',
- Erudite:'M14 60c14-22 30-32 46-32s32 10 46 32c-14 22-30 32-46 32S28 82 14 60ZM60 44a16 16 0 1 0 .1 0M60 54a6 6 0 1 0 .1 0M60 92v12M44 88l-6 10M76 88l6 10'};
+const SYM={Abnegation:'M104 42 78 56M108 54 84 66M16 78l26-12M12 90l26-12M42 66c8-6 20-9 32-10 4 0 8 2 4 6l-8 6M38 78c10 4 22 4 32-2l14-12M50 66c2 6 2 10 0 14M58 64c2 6 2 10 0 14M66 62c2 5 2 9 0 13M74 56c-3-6-11-7-16-3',
+ Amity:'M56 96C57 84 57 72 54 62M64 96C63 84 63 72 66 62M54 62C46 56 36 54 26 46M54 62C50 50 44 42 36 30M60 64V24M66 62C70 50 76 42 84 30M66 62C74 56 84 54 94 46M26 46l-6-8M26 46l-8 2M36 30l-2-8M36 30l-8-2M60 24l-5-6M60 24l5-6M84 30l2-8M84 30l8-2M94 46l6-8M94 46l8 2M46 55l-5-10M74 55l5-10M56 96C48 98 38 98 28 102M64 96c8 2 18 2 28 6M58 96l-8 10M62 96l8 10',
+ Candor:'M60 8v104M48 112h24M26 40h68M54 30h12M28 40 18 68M28 40l10 28M14 68c3 8 25 8 28 0ZM92 40 82 68M92 40l10 28M78 68c3 8 25 8 28 0Z',
+ Erudite:'M60 14a26 26 0 1 0 .1 0M60 54a26 26 0 1 0 .1 0M20 60c12-14 26-20 40-20s28 6 40 20c-12 14-26 20-40 20S32 74 20 60ZM60 51a9 9 0 1 0 .1 0'};
 const SUB={Abnegation:'Faction of the selfless',Amity:'Faction of the peaceful',Candor:'Faction of the honest',Erudite:'Faction of the intelligent'};
 const symSvg=(t,cls='sym')=>SYM[t]?`<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="1"/><path d="${SYM[t]}" pathLength="1"/></svg>`:'';
 const rnd=(a,b)=>a+Math.random()*(b-a);
@@ -1444,8 +1473,9 @@ const reveal=p=>{
   const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
   const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revSym').innerHTML=symSvg(t);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})};
   if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
-    for(const line of ['Running simulation',`Subject: ${nm}`,'Choosing Ceremony']){if(!live())return;st.dataset.t=line;SFX.play('glitch');await scramble(st,line,300);await wait(200)}
-    if(!live())return;sim.className='on out';await wait(460);sim.hidden=true;sim.className='';if(!live())return;
+    {const line='Running simulation';st.dataset.t=line;SFX.play('glitch');await scramble(st,line,320);await wait(160)}
+    if(!live())return;sim.className='on out';await wait(300);sim.hidden=true;sim.className='';if(!live())return;
+    await wheel(t,live);if(!live())return;
     await ceremony(t,c,live);if(!live())return;
     SFX.play('stamp',t.toLowerCase());$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
     $('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
@@ -1617,6 +1647,8 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
  const thud=(t,f=90,v=.5)=>{tone(f,{t,a:.004,d:.35,v,to:f*.45});noise({t,a:.002,d:.12,v:v*.5,type:'lowpass',f:900})};
  const P={
   tick:()=>tone(2200,{a:.002,d:.04,v:.05,to:1800}),
+  wtick:p=>{tone(1500-p*500,{a:.001,d:.035,v:.1,type:'square'});noise({a:.001,d:.025,v:.06,type:'highpass',f:4500})},
+  land:f=>{thud(0,80,.5);tone({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440,{t:.03,type:'triangle',a:.005,d:.9,v:.1});tone(({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440)*2,{t:.08,a:.005,d:.7,v:.05})},
   blip:()=>{tone(1320,{a:.003,d:.08,v:.08});tone(1980,{t:.05,a:.003,d:.12,v:.05})},
   select:()=>{tone(784,{a:.004,d:.16,v:.12,type:'triangle'});tone(1175,{t:.07,a:.004,d:.3,v:.1,type:'triangle'})},
   glitch:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*1800,{t:i*.035,type:'square',a:.001,d:.025,v:.035});noise({a:.002,d:.18,v:.06,type:'highpass',f:3000})},
@@ -1634,6 +1666,34 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
  const btn=()=>{const b=document.getElementById('sndBtn');if(b){b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on)}};
  return {play:(k,...a)=>{try{P[k]&&P[k](...a)}catch(e){}},toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
 })();
+/* Faction wheel: the loading screen. Spins fast, ticks as each faction passes the pointer, decelerates (slow-out),
+   lands on the player's faction, then zooms into its emblem and hands off to the ceremony. */
+const WHEEL=['Amity','Abnegation','Candor','Erudite'];
+const wheel=(t,live)=>new Promise(res=>{
+ const box=document.createElement('div');box.id='wheel';box.setAttribute('aria-hidden','true');
+ const R=150,seg=360/WHEEL.length,pt=(a,r)=>[Math.sin(a*Math.PI/180)*r,-Math.cos(a*Math.PI/180)*r];
+ const wedges=WHEEL.map((f,i)=>{const a0=i*seg-seg/2,a1=a0+seg,[x0,y0]=pt(a0,R),[x1,y1]=pt(a1,R),[ix,iy]=pt(i*seg,82),[lx,ly]=pt(i*seg,128),c=col(f);
+  return `<g class="wd" style="--c:${c}"><path d="M0 0L${x0.toFixed(1)} ${y0.toFixed(1)}A${R} ${R} 0 0 1 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="url(#wg${i})"/>
+  <radialGradient id="wg${i}" cx="${(ix/R/2+.5).toFixed(3)}" cy="${(iy/R/2+.5).toFixed(3)}" r=".55"><stop offset="0" stop-color="${c}" stop-opacity=".34"/><stop offset=".55" stop-color="${c}" stop-opacity=".1"/><stop offset="1" stop-color="#141416" stop-opacity="0"/></radialGradient>
+  <g transform="translate(${ix.toFixed(1)} ${iy.toFixed(1)}) rotate(${i*seg}) translate(-30 -30) scale(.5)" class="wi"><circle cx="60" cy="60" r="54"/><path d="${SYM[f]}"/></g>
+  <text transform="translate(${lx.toFixed(1)} ${ly.toFixed(1)}) rotate(${i*seg})" text-anchor="middle" dy="4">${f.toUpperCase()}</text></g>`}).join('')
+  +WHEEL.map((f,i)=>{const [x,y]=pt(i*seg-seg/2,R);return `<path d="M0 0L${x.toFixed(1)} ${y.toFixed(1)}" class="sp"/>`}).join('');
+ box.innerHTML=`<div class="wh-in"><p class="wh-k">Choosing Ceremony</p><div class="wh-st"><svg class="wh-pt" viewBox="0 0 24 20"><path d="M12 20 2 2h20Z"/></svg>
+  <svg class="wh-svg" viewBox="-160 -160 320 320"><defs><filter id="whgrain"><feTurbulence type="fractalNoise" baseFrequency=".9" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 1  0 0 0 0 1  0 0 0 0 1  0 0 0 .07 0"/><feComposite in2="SourceGraphic" operator="in"/></filter></defs>
+  <g class="wh-rot"><circle r="${R}" fill="#141416"/>${wedges}<circle r="${R}" fill="#000" filter="url(#whgrain)"/><circle r="${R}" class="rim"/></g>
+  <g class="wh-hub"><rect x="-34" y="-34" width="68" height="68" rx="10" transform="rotate(45)"/><text dy="4">NYE</text></g></svg></div>
+  <p class="wh-sub">Your faction is being chosen</p></div>`;
+ document.body.appendChild(box);
+ const i=Math.max(0,WHEEL.indexOf(t)),turns=5,end=turns*360+(360-i*seg)%360+(Math.random()*12-6),rot=box.querySelector('.wh-rot'),D=3000;
+ const ease=x=>1-Math.pow(1-x,4);// slow-out: fast start, long settle
+ let t0=null,last=0;SFX.play('whoosh',0,.12);
+ const f=now=>{if(!live()){box.remove();return res()}t0??=now;const p=Math.min(1,(now-t0)/D),a=end*ease(p);rot.style.transform=`rotate(${a}deg)`;
+  const k=Math.floor((a+seg/2)/seg);if(k!==last){last=k;SFX.play('wtick',p)}
+  if(p<1)return requestAnimationFrame(f);
+  box.classList.add('landed');box.querySelectorAll('.wd')[i].classList.add('won');SFX.play('land',t.toLowerCase());
+  setTimeout(()=>{if(!live()){box.remove();return res()}box.classList.add('zoom');SFX.play('whoosh',0,.2);setTimeout(()=>{res();setTimeout(()=>box.remove(),260)},520)},620)};
+ requestAnimationFrame(()=>{box.classList.add('on');requestAnimationFrame(f)});
+});
 window.SFX=SFX;
 /* sound hooks that don't need code changes elsewhere */
 document.addEventListener('click',e=>{const t=e.target;
