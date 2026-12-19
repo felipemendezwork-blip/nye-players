@@ -1043,6 +1043,52 @@ main{display:block}
 /* No sticky header: the large title scrolls away with the page */
 #top{display:none!important}
 .app #largeTitle{padding-top:max(16px,env(safe-area-inset-top))}
+/* ===== Premium motion & light =====
+   Curves: enter = ease-out (OpenMotion ui-animation), on-screen = ease-in-out, premium 0% overshoot.
+   Disney: anticipation on press, staging (dim), follow-through (stagger 60ms), slow in/out, secondary action (glow trails motion). */
+:root{--p-out:cubic-bezier(.16,1,.3,1);--p-io:cubic-bezier(.4,0,.2,1);--p-in:cubic-bezier(.4,0,1,1);--p-drawer:cubic-bezier(.32,.72,0,1)}
+/* Anticipation: every pressable dips before it acts, then settles back slow-out */
+.app a,.app button,#welcome button,.wel-results li{transition:transform 380ms var(--p-out),background-color .25s var(--p-io),color .25s var(--p-io),opacity .25s var(--p-io)}
+.app a:active,.app button:active,#welcome button:active,.wel-results li:active{transform:scale(.965);transition-duration:90ms;transition-timing-function:var(--p-in)}
+/* Page entrance: children overlap in by 60ms, rise on a slight arc, light (secondary action) arrives a beat later */
+@keyframes pg-rise{0%{opacity:0;transform:translate3d(-6px,22px,0) scale(.985);filter:blur(6px)}60%{filter:blur(0)}100%{opacity:1;transform:none;filter:none}}
+.app .page.pg-in>*{animation:pg-rise 620ms var(--p-out) both}
+.app .page.pg-in>*:nth-child(2){animation-delay:60ms}.app .page.pg-in>*:nth-child(3){animation-delay:120ms}.app .page.pg-in>*:nth-child(4){animation-delay:180ms}.app .page.pg-in>*:nth-child(5){animation-delay:240ms}.app .page.pg-in>*:nth-child(n+6){animation-delay:300ms}
+/* Lighting: a sheen sweeps across the hero photo, then the card's rim catches the faction light */
+.app .hero{position:relative;isolation:isolate}
+.app .hero::after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;z-index:3;
+ background:linear-gradient(105deg,transparent 30%,rgba(255,255,255,.16) 46%,rgba(255,255,255,.04) 52%,transparent 64%) no-repeat;background-size:250% 100%;background-position:120% 0;
+ box-shadow:inset 0 0 0 1px color-mix(in srgb,var(--me,#fff) 22%,transparent),0 30px 80px -40px color-mix(in srgb,var(--me,#fff) 55%,transparent);animation:p-sheen 1.8s var(--p-io) .35s both}
+@keyframes p-sheen{from{background-position:120% 0}to{background-position:-40% 0}}
+/* Your stations: lit rows. The badge glows like a lamp, a slow light breathes along the row (ambient = sine) */
+.app #myList .myst{position:relative;overflow:hidden}
+.app #myList .myst .burn{box-shadow:0 0 0 3px color-mix(in srgb,var(--me) 22%,transparent),0 0 18px 2px color-mix(in srgb,var(--me) 60%,transparent);animation:p-lamp 3.2s ease-in-out infinite}
+.app #myList li:nth-child(2) .burn{animation-delay:-1.6s}
+@keyframes p-lamp{0%,100%{box-shadow:0 0 0 3px color-mix(in srgb,var(--me) 18%,transparent),0 0 12px 1px color-mix(in srgb,var(--me) 45%,transparent)}50%{box-shadow:0 0 0 4px color-mix(in srgb,var(--me) 30%,transparent),0 0 26px 4px color-mix(in srgb,var(--me) 75%,transparent)}}
+.app #myList .myst::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(120px 60px at 0% 50%,color-mix(in srgb,var(--me) 22%,transparent),transparent 70%);opacity:.9}
+/* Active tab: a lamp under the pill */
+.app .tabbar a[aria-current] svg{filter:drop-shadow(0 0 6px color-mix(in srgb,var(--me) 80%,transparent))}
+.app .tabbar::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.18),0 0 24px -4px color-mix(in srgb,var(--me) 70%,transparent);transition:transform 520ms var(--p-drawer),box-shadow .4s var(--p-io)!important}
+/* Map: your markers are lit. A soft bloom breathes and a light ring orbits them */
+#mapSvg .mk.me .halo:first-of-type{animation:p-bloom 2.8s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
+#mapSvg .mk.me .halo:last-of-type{stroke-dasharray:22 104;animation:p-orbit 3.6s linear infinite;transform-box:fill-box;transform-origin:center;filter:drop-shadow(0 0 4px currentColor)}
+@keyframes p-bloom{0%,100%{opacity:.35;transform:scale(.92)}50%{opacity:.9;transform:scale(1.12)}}
+@keyframes p-orbit{to{transform:rotate(360deg)}}
+/* Warning under Your stations: light runs along the underline */
+.app #mineSec .warn{background:linear-gradient(90deg,var(--me),color-mix(in srgb,var(--me) 40%,#fff),var(--me));background-size:200% 100%;-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;text-decoration-color:var(--me);animation:p-run 4s ease-in-out infinite}
+@keyframes p-run{0%,100%{background-position:100% 0}50%{background-position:0 0}}
+/* Map bubble: anticipates from the marker, follows through */
+.mtip{animation:p-tip 360ms var(--p-out) both!important;transform-origin:50% 100%}
+@keyframes p-tip{0%{opacity:0;transform:translateY(8px) scale(.9)}100%{opacity:1;transform:none}}
+/* Ceremony staging: lift the light on the faction name as it lands */
+#cer .cer-name{text-shadow:0 0 28px color-mix(in srgb,var(--c) 70%,transparent),0 0 2px #fff}
+#cer::after{content:"";position:absolute;inset:-20%;pointer-events:none;background:radial-gradient(40% 30% at 50% 45%,color-mix(in srgb,var(--c) 35%,transparent),transparent 70%);opacity:0;animation:p-godray 2.6s var(--p-io) .4s both}
+#cer.on::after{opacity:1}
+@keyframes p-godray{0%{opacity:0;transform:scale(.7)}35%{opacity:1}100%{opacity:.55;transform:scale(1.15)}}
+#step2 .wel-card{box-shadow:0 0 0 1px color-mix(in srgb,var(--c) 30%,transparent),0 30px 90px -30px color-mix(in srgb,var(--c) 65%,transparent);transition:box-shadow .9s var(--p-out)}
+.wel-go{box-shadow:0 10px 30px -10px color-mix(in srgb,var(--c,#0091ff) 80%,transparent),inset 0 1px 0 rgba(255,255,255,.3)}
+.switch #sndBtn{margin-left:12px}
+@media (prefers-reduced-motion:reduce){.app .page.pg-in>*,.app .hero::after,.app #myList .burn,#mapSvg .mk.me .halo,.app #mineSec .warn,.mtip,#cer::after{animation:none!important}}
 </style>
 
 </head>
@@ -1158,7 +1204,7 @@ main{display:block}
   <section class="pane"><div class="ph"><h2>What changes indoors</h2></div><ol class="rows" id="rainNotes"></ol></section>
 </div>
 </main>
-<div class="switch"><button type="button" id="switchBtn">Back to the start · pick a different name</button></div>
+<div class="switch"><button type="button" id="switchBtn">Back to the start · pick a different name</button><button type="button" id="sndBtn" aria-pressed="true">Sound on</button></div>
 <footer>Happy New Year from the organisers. See you on the terrace</footer>
 </div>
 <!-- Icons: lucide -->
@@ -1387,7 +1433,7 @@ const FX={
  erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
 const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
   o.querySelector('.cer-fx').innerHTML=FX[f]();o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
-  void o.offsetWidth;o.className='on f-'+f;await wait(2900);if(!live())return;o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
+  void o.offsetWidth;o.className='on f-'+f;SFX.play('ceremony',f);await wait(2900);if(!live())return;o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
@@ -1398,10 +1444,10 @@ const reveal=p=>{
   const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
   const finish=()=>{$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revTeam').textContent=t;$('revSym').innerHTML=symSvg(t);$('revRest').hidden=false;$('revGo').focus({preventScroll:true})};
   if(calm)finish();else(async()=>{const sim=$('sim'),st=$('simT');sim.style.setProperty('--c',c);sim.hidden=false;sim.className='on';
-    for(const line of ['Running simulation',`Subject: ${nm}`,'Choosing Ceremony']){if(!live())return;st.dataset.t=line;await scramble(st,line,300);await wait(200)}
+    for(const line of ['Running simulation',`Subject: ${nm}`,'Choosing Ceremony']){if(!live())return;st.dataset.t=line;SFX.play('glitch');await scramble(st,line,300);await wait(200)}
     if(!live())return;sim.className='on out';await wait(460);sim.hidden=true;sim.className='';if(!live())return;
     await ceremony(t,c,live);if(!live())return;
-    $('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
+    SFX.play('stamp',t.toLowerCase());$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
     $('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
   $('revLegs').innerHTML=L.map(n=>`<li>${burn(n)}<b>${esc(S[n-1][1])}</b></li>`).join('');
   $('revMates').innerHTML=mates.map(x=>`<li>${esc(x)}</li>`).join('');
@@ -1410,7 +1456,7 @@ const reveal=p=>{
 };
 $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;enter();return}
-  r.style.setProperty('--c',col(tm));r.hidden=false;r.className='on r-'+f;
+  r.style.setProperty('--c',col(tm));r.hidden=false;SFX.play('rite',f);r.className='on r-'+f;
   setTimeout(()=>{save(p);enter.back=false;enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
@@ -1552,6 +1598,53 @@ const tip=(()=>{let el,cur;
 {const tb=document.querySelector('.tabbar');let raf=0;
  const sync=()=>{raf=0;tb.classList.toggle('mini',scrollY>24)};
  addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});sync();}
+/* ===== Premium motion + sound (Disney principles via LottieFiles motion-design; UI curves via OpenMotion ui-animation) ===== */
+const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('nye-sound')!=='off'}catch(e){}
+ const init=()=>{if(ctx)return ctx;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();
+  master=ctx.createDynamicsCompressor();master.threshold.value=-18;master.ratio.value=6;const g=ctx.createGain();g.gain.value=.9;master.connect(g).connect(ctx.destination);return ctx};
+ const unlock=()=>{const c=init();if(c&&c.state==='suspended')c.resume()};
+ ['pointerdown','touchend','keydown'].forEach(e=>addEventListener(e,unlock,{passive:true,capture:true}));
+ const T=()=>ctx.currentTime;
+ const env=(g,t,a,peak,d)=>{g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(peak,t+a);g.gain.exponentialRampToValueAtTime(.0001,t+a+d)};
+ const tone=(f,{t=0,type='sine',a=.005,d=.2,v=.2,to=null,pan=0}={})=>{if(!ok())return;const s=T()+t,o=ctx.createOscillator(),g=ctx.createGain(),p=ctx.createStereoPanner?ctx.createStereoPanner():null;
+  o.type=type;o.frequency.setValueAtTime(f,s);if(to)o.frequency.exponentialRampToValueAtTime(to,s+a+d);env(g,s,a,v,d);
+  if(p){p.pan.value=pan;o.connect(g).connect(p).connect(master)}else o.connect(g).connect(master);o.start(s);o.stop(s+a+d+.05)};
+ let nb=null;const noiseBuf=()=>{if(nb)return nb;nb=ctx.createBuffer(1,ctx.sampleRate*2,ctx.sampleRate);const d=nb.getChannelData(0);for(let i=0;i<d.length;i++)d[i]=Math.random()*2-1;return nb};
+ const noise=({t=0,a=.01,d=.3,v=.2,type='bandpass',f=1200,to=null,q=1}={})=>{if(!ok())return;const s=T()+t,src=ctx.createBufferSource(),fl=ctx.createBiquadFilter(),g=ctx.createGain();
+  src.buffer=noiseBuf();fl.type=type;fl.Q.value=q;fl.frequency.setValueAtTime(f,s);if(to)fl.frequency.exponentialRampToValueAtTime(to,s+a+d);env(g,s,a,v,d);
+  src.connect(fl).connect(g).connect(master);src.start(s,Math.random());src.stop(s+a+d+.05)};
+ const ok=()=>on&&ctx&&ctx.state==='running';
+ const thud=(t,f=90,v=.5)=>{tone(f,{t,a:.004,d:.35,v,to:f*.45});noise({t,a:.002,d:.12,v:v*.5,type:'lowpass',f:900})};
+ const P={
+  tick:()=>tone(2200,{a:.002,d:.04,v:.05,to:1800}),
+  blip:()=>{tone(1320,{a:.003,d:.08,v:.08});tone(1980,{t:.05,a:.003,d:.12,v:.05})},
+  select:()=>{tone(784,{a:.004,d:.16,v:.12,type:'triangle'});tone(1175,{t:.07,a:.004,d:.3,v:.1,type:'triangle'})},
+  glitch:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*1800,{t:i*.035,type:'square',a:.001,d:.025,v:.035});noise({a:.002,d:.18,v:.06,type:'highpass',f:3000})},
+  whoosh:(t=0,v=.18)=>noise({t,a:.25,d:.35,v,f:300,to:4200,q:.8}),
+  riser:(t=0,d=1.1,v=.12)=>{noise({t,a:d*.9,d:.15,v,f:400,to:6000,q:1.5});tone(110,{t,type:'sawtooth',a:d*.9,d:.15,v:v*.4,to:440})},
+  ceremony:f=>({
+   abnegation:()=>{P.riser(0,.45,.08);for(let i=0;i<6;i++)thud(.5+i*.13,70+Math.random()*30,.42-i*.04);noise({t:.55,a:.3,d:1.2,v:.07,type:'lowpass',f:700})},
+   amity:()=>{P.whoosh(.1,.1);[523.25,659.25,783.99,1046.5].forEach((n,i)=>tone(n,{t:.48+i*.06,type:'triangle',a:.25,d:1.6,v:.07,pan:(i-1.5)*.4}));for(let i=0;i<14;i++)noise({t:.6+Math.random()*1.4,a:.001,d:.03,v:.05,type:'highpass',f:5000})},
+   candor:()=>{P.riser(0,.42,.1);noise({t:.45,a:.001,d:.25,v:.5,type:'highpass',f:2500});thud(.45,60,.5);[2093,2637,3322,4186].forEach((n,i)=>tone(n*(1+Math.random()*.02),{t:.47+i*.02,a:.001,d:.9-i*.12,v:.05,pan:(i%2?.5:-.5)}));for(let i=0;i<10;i++)tone(3000+Math.random()*3000,{t:.6+Math.random()*.9,a:.001,d:.06,v:.03})},
+   erudite:()=>{tone(220,{type:'sawtooth',a:.5,d:.2,v:.05,to:880});for(let i=0;i<5;i++){tone(880*Math.pow(2,i/5),{t:.55+i*.22,type:'square',a:.002,d:.08,v:.05});noise({t:.55+i*.22,a:.002,d:.05,v:.04,type:'highpass',f:6000})}tone(1760,{t:1.7,a:.01,d:.8,v:.06,type:'sine'})}
+  }[f]||(()=>{}))(),
+  stamp:f=>{thud(0,f==='candor'?140:110,.3);tone({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440,{t:.02,type:'triangle',a:.01,d:1.2,v:.09})},
+  rite:f=>{P.whoosh(0,.16);thud(.05,f==='abnegation'?55:75,.45);tone({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220,{t:.1,type:'triangle',a:.08,d:1.4,v:.08});tone(({abnegation:196,amity:261.63,candor:233.08,erudite:293.66}[f]||220)*1.5,{t:.25,type:'sine',a:.1,d:1.3,v:.05})}
+ };
+ const btn=()=>{const b=document.getElementById('sndBtn');if(b){b.textContent=on?'Sound on':'Sound off';b.setAttribute('aria-pressed',on)}};
+ return {play:(k,...a)=>{try{P[k]&&P[k](...a)}catch(e){}},toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
+})();
+window.SFX=SFX;
+/* sound hooks that don't need code changes elsewhere */
+document.addEventListener('click',e=>{const t=e.target;
+ if(t.closest('.tabbar a'))SFX.play('tick');
+ else if(t.closest('#whoList li'))SFX.play('select');
+ else if(t.closest('.mk'))SFX.play('blip');
+ else if(t.closest('#myList a,.wel-more,.faq summary,details summary'))SFX.play('tick');},true);
+{const b=document.getElementById('sndBtn');if(b){SFX.btn();b.addEventListener('click',()=>SFX.toggle())}}
+/* Page entrance with overlapping follow-through, re-run on every tab change */
+const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
+addEventListener('hashchange',()=>requestAnimationFrame(pgIn));
 addEventListener('load',()=>LG.init());
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
