@@ -1204,7 +1204,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .ht{position:relative}
 .ht>img{opacity:0!important}
 .ht>.ht-cv{position:absolute;inset:0;display:block;pointer-events:none}
-#welcome .wel-ext{display:none}
 #welcome .wel-photo::after,.app .hero-ph::after,.app .band::after{z-index:1}
 .app .hero-ph::after{background:linear-gradient(180deg,rgba(11,11,13,0) 46%,rgba(11,11,13,.8) 78%,#0b0b0d 100%)}
 /* the reveal page: same black and beams instead of the coloured haze */
@@ -1228,6 +1227,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .ht>:not(img):not(.ht-cv){position:relative;z-index:2}
 .app .band.ht>span{position:absolute}
 #welcome .wel-eyebrow{letter-spacing:.12em!important;font-size:11px!important}
+/* home screen: the house in full colour, only lightly dithered, no stage light */
+#welcome .wel-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,transparent 1.05px,rgba(0,0,0,.26) 1.5px) 0 0/3px 3px}
 </style>
 
 </head>
@@ -1968,8 +1969,8 @@ document.addEventListener('click',e=>{const t=e.target;
 const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
 addEventListener('hashchange',()=>requestAnimationFrame(pgIn));
 addEventListener('load',()=>LG.init());
-/* photos as halftone: the welcome house in every faction's light, the rest in yours */
-{const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('#welcome .wel-photo'),{pos:[.5,.34]});HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45]});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine}))}
+/* photos as halftone: the house on the home screen stays a colour photo; the rest in your light */
+{const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45]});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine}))}
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
