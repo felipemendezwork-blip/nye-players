@@ -1384,6 +1384,18 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .app #list .whohd{grid-column:2;grid-row:1;margin:4px 0 8px}
 .app #list .crew{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;align-content:start;margin:0}
 .app #list .crew::before{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:1px;background:var(--sep)}}
+/* Searching on a phone: title and search move to the top, the names fit the space above the keyboard (--vvh) */
+#welcome.find:has(#step1:not([hidden])) .wel-in{margin-top:calc(72px - clamp(320px,var(--w-hero),720px))!important;animation:wel-fadein 260ms ease both!important}
+#welcome.find:has(#step1:not([hidden])) .wel-body{display:none}
+#welcome.find:has(#step1:not([hidden])) .wel-title{animation:none!important;font-size:min(36px,8.4vw);line-height:46px;white-space:nowrap}
+#welcome.find .wel-pick{margin-top:24px;animation:none!important}
+#welcome.find .wel-search{animation:none!important;flex:none}
+#welcome.find .wel-photo img{filter:brightness(.45)}
+#welcome.find #whoList{flex:none;max-height:max(96px,calc(var(--vvh,100svh) - 224px));overflow-y:auto;overscroll-behavior:contain}
+@media(max-height:600px){
+#welcome.find:has(#step1:not([hidden])) .wel-head{display:none}
+#welcome.find .wel-pick{margin-top:0}
+#welcome.find #whoList{max-height:max(96px,calc(var(--vvh,100svh) - 154px))}}
 </style>
 
 </head>
@@ -1700,7 +1712,10 @@ const rank=(p,q)=>{const n=norm(p);return n.startsWith(q)?0:n.split(' ').some(w=
 const listNames=q=>{q=norm(q.trim());whoList.hidden=!q;if(!q){whoList.innerHTML='';return}const hits=ALL.filter(p=>norm(p).includes(q)).sort((a,b)=>rank(a,q)-rank(b,q));
   whoList.innerHTML=hits.length?hits.map((p,i)=>`<li><button type="button" class="nm" data-p="${esc(p)}"${i===0?' data-top':''}><span class="nmt">${hl(p,q)}</span></button></li>`).join(''):`<li class="none">No match. Try just your first name, or ask your faction leader</li>`};
 who.addEventListener('input',()=>listNames(who.value));
-who.addEventListener('focus',()=>who.scrollIntoView({block:'start'}));
+/* a phone keyboard covers the lower half, and the page can't scroll, so the search moves to the top while it's in use */
+const phone=matchMedia('(max-width:759px),(pointer:coarse)'),finding=()=>{const w=$('welcome'),on=phone.matches&&(document.activeElement===who||!!who.value);if(on!==w.classList.contains('find')){w.classList.toggle('find',on);scrollTo(0,0)}};
+const vv=window.visualViewport,fitKb=()=>$('welcome').style.setProperty('--vvh',Math.round(vv.height)+'px');if(vv){fitKb();vv.addEventListener('resize',fitKb)}
+['focus','blur','input'].forEach(e=>who.addEventListener(e,finding));
 who.addEventListener('keydown',e=>{if(e.key==='Enter'&&who.value.trim()){const b=whoList.querySelector('.nm');if(b){e.preventDefault();reveal(b.dataset.p)}}});
 whoList.addEventListener('click',e=>{const b=e.target.closest('.nm');if(b)reveal(b.dataset.p)});
 
@@ -1758,7 +1773,7 @@ $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribu
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;document.querySelectorAll('.rv-skip,#apt').forEach(b=>b.remove());$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
-$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();LG.refresh()});
+$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();finding();LG.refresh()});
 $('switchBtn').addEventListener('click',()=>$('meBtn').click());
 
 // ---- Highlight helpers ----
