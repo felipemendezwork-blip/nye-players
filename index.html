@@ -1172,7 +1172,7 @@ main{display:block}
 #welcome .wel-foot-rev .wel-plain{min-height:32px!important}
 /* ===== Fate layer: the head scan's look across the whole app =====
    Pure black, a faint field of silver halftone dots, chrome edges and type, and faction colour only as moving stage light. */
-:root{--bg-2:#0b0b0d;--bg-3:#141417;--bg-4:#1e1e22;--sep:rgba(200,206,216,.14);--fill-2:rgba(200,206,216,.13);
+:root{--bg-2:#0b0b0d;--bg-3:#141417;--bg-4:#1e1e22;--sep:rgba(200,206,216,.14);
  --chrome:linear-gradient(180deg,#fff 0%,#e4e7ec 34%,#9ba1ab 58%,#d6dae1 80%,#f4f5f7 100%);
  --chrome-disc:radial-gradient(circle at 34% 28%,#fff 0,#e3e6eb 22%,#9da3ad 58%,#5d626b 82%,#b7bcc4 100%);
  --edge:inset 0 .5px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(200,206,216,.10);
@@ -1195,10 +1195,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .app :is(#largeTitle,.ph h2,.hero h2),#welcome .wel-title{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
 /* small labels read like the scan's caption */
 .app :is(.hero .eyebrow,.route h3,.relay-h),#welcome .wel-eyebrow{font-family:var(--mono)!important;font-size:12px!important;line-height:16px!important;letter-spacing:.2em!important;text-transform:uppercase;font-weight:600!important}
-/* number badges: chrome discs; yours are lit in your faction's colour */
-.app .burn{background:var(--chrome-disc);color:#0b0b0d;font-family:var(--mono);font-weight:700;box-shadow:inset 0 -1px 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.6)}
-.app .myst .burn,.app .route a.on .burn,.app #teamList li.me .burn,.app .st.mine>.burn{background:var(--c,var(--me));color:#000;box-shadow:0 0 14px -2px var(--c,var(--me))}
-.app .hero .stats .burn{background:none;box-shadow:none;color:var(--label)}
 /* the tab bar keeps its liquid glass, a shade darker, with a chrome rim on the selection */
 .app .tabbar{--glass:rgba(10,10,12,.62)}
 .app .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important}
