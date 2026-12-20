@@ -1257,8 +1257,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 
 /* inside the app (after you join): no animations at all, so it moves fast. Only the tab bar keeps its shrink on scroll and its sliding pill */
 .app,.app *,.app *::before,.app *::after,.app::before{animation:none!important}
-/* the tab bar starts shrinking on the first bit of scroll and is done almost at once */
-.tabbar{transition:scale .13s cubic-bezier(.22,1,.36,1),translate .13s cubic-bezier(.22,1,.36,1),opacity .35s var(--ease);will-change:scale,translate}
+/* the tab bar starts on the first bit of scroll and eases all the way down to its small size */
+.tabbar{transition:scale .3s cubic-bezier(.4,0,.2,1),translate .3s cubic-bezier(.4,0,.2,1),opacity .35s var(--ease);will-change:scale,translate}
 @media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
 </style>
 
