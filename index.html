@@ -1945,7 +1945,7 @@ const aptitude=(t,live,nm)=>new Promise(async res=>{
  for(let r=1;r<=12;r++){const s=[];const R=r/4;for(let v=-Math.ceil(R);v<=Math.ceil(R);v++)for(let u=-Math.ceil(R);u<=Math.ceil(R);u++)if(u*u+v*v<=R*R+.25)s.push(u,v);stamps[r]=s}
  /* stage beams: three soft bars of light that swing across the head, each in a faction colour that keeps changing */
  const BM=[0,1,2].map(i=>({ph:i*2.1+Math.random()*3,sp:.35+i*.12,ci:Math.floor(Math.random()*5)}));
- const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=8600,cx=W/2,cy=H/2;let won=false,pass=-1,said=0;
+ const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=7100,cx=W/2,cy=H/2;let won=false,pass=-1,said=0;
  const say=s=>{st.textContent=s;st.classList.remove('ap-sw');void st.offsetWidth;st.classList.add('ap-sw')};
  snd=SFX.scan&&SFX.scan();
  const frame=n=>{if(!live()||!box.isConnected)return bye();
