@@ -1396,6 +1396,19 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 #welcome.find:has(#step1:not([hidden])) .wel-head{display:none}
 #welcome.find .wel-pick{margin-top:0}
 #welcome.find #whoList{max-height:max(96px,calc(var(--vvh,100svh) - 154px))}}
+/* Find your faction: the whole screen glows in your colour, to hold up and find each other */
+#glow{position:fixed;inset:0;z-index:60;overflow:hidden;background:var(--c);animation:wel-fadein 500ms ease both}
+#glow[hidden]{display:none}
+#glow::before,#glow::after{content:"";position:absolute;inset:-20%;pointer-events:none}
+#glow::before{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 55%,#fff),color-mix(in srgb,var(--c) 85%,#fff) 45%,transparent)}
+#glow::after{background:radial-gradient(closest-side,color-mix(in srgb,var(--c) 30%,#fff),transparent 80%);animation:glow-pulse 1.8s ease-in-out infinite alternate}
+@keyframes glow-pulse{from{opacity:.1;transform:scale(.8)}to{opacity:.9;transform:scale(1.1)}}
+#found{position:absolute;z-index:1;left:16px;right:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 40px);max-width:520px;height:56px;margin-inline:auto;padding:0 16px;border:0;border-radius:28px;background:var(--chrome);color:#08080a;font:600 17px/24px var(--font);letter-spacing:-.43px;box-shadow:0 8px 32px rgba(0,0,0,.3),inset 0 1px 0 #fff;cursor:pointer;animation:found-in 600ms var(--ease) both}
+#found[hidden]{display:none}
+#found:active{transform:scale(.97)}
+#found:focus-visible{outline:2px solid #fff;outline-offset:4px}
+@keyframes found-in{from{opacity:0;translate:0 24px}}
+@media(prefers-reduced-motion:reduce){#glow,#glow::after,#found{animation:none}#glow::after{opacity:.5}}
 </style>
 
 </head>
@@ -1437,13 +1450,14 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
         <div class="wel-drop" id="revMatesWrap"><div><ul class="wel-group wel-mates" id="revMates"></ul></div></div>
       </div>
       <div class="wel-foot wel-foot-rev">
-        <button class="wel-go" id="revGo" type="button">Join your faction</button>
+        <button class="wel-go" id="revGo" type="button">Find your faction</button>
         <button class="wel-plain" id="revBack" type="button">Not you? Pick again</button>
       </div>
     </div>
   </div>
 </div>
 
+<div id="glow" role="dialog" aria-label="Your faction colour. Hold up your phone and find the others" hidden><button id="found" type="button" hidden>Faction found</button></div>
 <div id="rite" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <div class="app" id="app" hidden>
 <header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player" hidden></button></header>
@@ -1764,10 +1778,17 @@ const reveal=p=>{
   $('revGo').dataset.p=p;
   [$('welcome'),document.querySelector('#welcome .wel-in')].forEach(e=>e&&(e.scrollTop=0));scrollTo(0,0);$('revBack').focus({preventScroll:true});
 };
-$('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
-  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;history.replaceState(null,'','#overview');enter();return}
+/* Find your faction: glow in your colour (screen kept awake), then after 3 seconds offer the way in */
+const glow={tint:document.querySelector('meta[name=theme-color]'),
+ on(){const t=TEAMOF[$('revGo').dataset.p],g=$('glow'),b=$('found');g.style.setProperty('--c',col(t));b.hidden=true;g.hidden=false;this.tint.content=col(t);SFX.play('land',t.toLowerCase());
+  this.lock=navigator.wakeLock?navigator.wakeLock.request('screen').catch(()=>null):null;
+  setTimeout(()=>{b.hidden=false;b.focus({preventScroll:true})},3000)},
+ off(){$('glow').hidden=true;this.tint.content='#000000';if(this.lock)this.lock.then(l=>l&&l.release())}};
+$('revGo').addEventListener('click',()=>{if($('glow').hidden)glow.on()});
+$('found').addEventListener('click',()=>{$('found').disabled=true;setTimeout(()=>{$('found').disabled=false},1700);const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
+  if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;history.replaceState(null,'','#overview');enter();glow.off();return}
   r.style.setProperty('--c',col(tm));r.hidden=false;SFX.play('rite',f);r.className='on';HT.rite(r,f,col(tm));
-  setTimeout(()=>{save(p);enter.back=false;history.replaceState(null,'','#overview');enter();scrollTo(0,0);},f==='abnegation'?560:480);
+  setTimeout(()=>{save(p);enter.back=false;history.replaceState(null,'','#overview');enter();scrollTo(0,0);glow.off();},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;document.querySelectorAll('.rv-skip,#apt').forEach(b=>b.remove());$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
