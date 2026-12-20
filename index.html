@@ -1409,8 +1409,8 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 #found:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @keyframes found-in{from{opacity:0;translate:0 24px}}
 @media(prefers-reduced-motion:reduce){#glow,#glow::after,#found{animation:none}#glow::after{opacity:.5}}
-#glow .gl-t{position:absolute;z-index:1;left:16px;right:16px;top:50%;translate:0 -50%;margin:0;text-align:center;font:700 min(40px,10vw)/48px var(--display);letter-spacing:-.4px;color:#08080a}
-#glow .gl-t span{display:block}
+/* quiet on purpose: readable up close, lost in the glow from across the room */
+#glow .gl-t{position:absolute;z-index:1;left:16px;right:16px;bottom:calc(max(16px,env(safe-area-inset-bottom)) + 112px);margin:0;text-align:center;font:500 17px/24px var(--font);letter-spacing:-.2px;color:rgba(255,255,255,.9)}
 </style>
 
 </head>
@@ -1459,7 +1459,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   </div>
 </div>
 
-<div id="glow" role="dialog" aria-labelledby="glowT" hidden><p class="gl-t" id="glowT"><span>Raise your phone</span><span>Find your faction</span></p><button id="found" type="button" hidden>Faction found</button></div>
+<div id="glow" role="dialog" aria-labelledby="glowT" hidden><p class="gl-t" id="glowT">Raise your phone, find your faction</p><button id="found" type="button" hidden>Faction found</button></div>
 <div id="rite" aria-hidden="true" hidden><i></i><i></i><i></i></div>
 <div class="app" id="app" hidden>
 <header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player" hidden></button></header>
