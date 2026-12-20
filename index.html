@@ -1254,6 +1254,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .app .suit{display:flex;align-items:center;gap:10px;margin-top:4px;padding:14px 16px;border-radius:18px;background:#ffd60a;color:#1a1400;text-decoration:none;box-shadow:0 8px 28px -10px rgba(255,214,10,.65)}
 .app .suit b{font:700 15px/20px var(--font);letter-spacing:-.2px}
 .app .suit span{font-size:20px;line-height:1}
+
+/* inside the app (after you join): no animations at all, so it moves fast. Only the tab bar keeps its shrink on scroll and its sliding pill */
+.app,.app *,.app *::before,.app *::after,.app::before{animation:none!important}
 </style>
 
 </head>
@@ -1625,7 +1628,7 @@ const reveal=p=>{
 $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;history.replaceState(null,'','#overview');enter();return}
   r.style.setProperty('--c',col(tm));r.hidden=false;SFX.play('rite',f);r.className='on';HT.rite(r,f,col(tm));
-  setTimeout(()=>{save(p);enter.back=false;history.replaceState(null,'','#overview');enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
+  setTimeout(()=>{save(p);enter.back=false;history.replaceState(null,'','#overview');enter();scrollTo(0,0);},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;document.querySelectorAll('.rv-skip,#apt').forEach(b=>b.remove());$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
@@ -1693,7 +1696,7 @@ const open=hash=>{
   const id=st?'stations':pages.some(p=>'#'+p.id===hash)?hash.slice(1):'overview';
   pages.forEach(p=>p.hidden=p.id!==id);
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const tb=document.querySelector('.tabbar');tb.style.setProperty('--i',Math.max(0,[...tb.querySelectorAll('a')].findIndex(x=>x.hasAttribute('aria-current'))))}
-  LG.refresh();
+  if(!LG.snapped&&LG.items.length){LG.snapped=1;LG.refresh()}
   {const cur=document.querySelector('.tabbar a[aria-current] span');if(cur){$('largeTitle').textContent=cur.textContent;$('inlineTitle').textContent=cur.textContent}}
   document.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));
   if(st){if(onlyMine&&!legs(DRY,me).includes(+hash.slice(2))){onlyMine=false;renderStations()}const x=$(hash.slice(1));x.classList.add('on');x.scrollIntoView()}else scrollTo(0,0);
@@ -1731,7 +1734,7 @@ const LG={items:[],
  refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{const v=this.v=(this.v||0)+1;
   html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
   .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>{})},350)},
- init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add(document.querySelector('.tabbar'),'pill',.2);
+ init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add(document.querySelector('.tabbar'),'pill',.2);if(!$('app').hidden&&!this.snapped){this.snapped=1;this.refresh()}
   addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
 
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
@@ -1846,7 +1849,7 @@ const HT=(()=>{
   return[bx,-h*.15,Math.sin(a),Math.cos(a),Math.max(w,h)*(.08+.03*i),rgb(cols[ci]),f<.2?f/.2:f>.8?(1-f)/.2:1]});
  const light=(bs,X,Y)=>{let r=0,g=0,b=0,ws=0;for(const [bx,by,sx,cy,bw,c,fd] of bs){const d=(X-bx)*cy-(Y-by)*sx,w=Math.exp(-(d*d)/(bw*bw))*fd;if(w<.02)continue;r+=c[0]*w;g+=c[1]*w;b+=c[2]*w;ws+=w}return ws?[r/ws,g/ws,b/ws,Math.min(.8,ws)]:null};
  /* a photo as halftone. el holds the <img>; colours() says which faction colours light it */
- const photo=(el,{colours=()=>ALL,sp=4.2,pos=[.5,.5],beamsN=2}={})=>{const img=el&&el.querySelector('img');if(!img)return;
+ const photo=(el,{colours=()=>ALL,sp=4.2,pos=[.5,.5],beamsN=2,still=false}={})=>{const img=el&&el.querySelector('img');if(!img)return;
   const cv=document.createElement('canvas');cv.className='ht-cv';cv.setAttribute('aria-hidden','true');el.appendChild(cv);el.classList.add('ht');
   let S,G,raf=0,vis=true,last=0,seed=Math.random()*9;
   const build=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h||!img.naturalWidth)return;S=surf(cv,w,h);
@@ -1861,7 +1864,7 @@ const HT=(()=>{
     dot(S,X,Y,sp*.47*Math.sqrt(L),r,g,b)}
    S.x.putImageData(S.im,0,0)};
   const loop=n=>{raf=0;if(!vis||document.hidden||calm())return;if(n-last>33&&n-(window.__scr||0)>180){last=n;draw(n)}raf=requestAnimationFrame(loop)};
-  const go=()=>{if(!raf&&vis&&!calm())raf=requestAnimationFrame(loop)};
+  const go=()=>{if(!still&&!raf&&vis&&!calm())raf=requestAnimationFrame(loop)};
   new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis?go():(cancelAnimationFrame(raf),raf=0)}).observe(el);
   let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)}).observe(el);
   document.addEventListener('visibilitychange',go);
@@ -1993,10 +1996,10 @@ document.addEventListener('click',e=>{const t=e.target;
 {const b=document.getElementById('sndBtn');if(b){SFX.btn();b.addEventListener('click',()=>SFX.toggle())}}
 /* Page entrance with overlapping follow-through, re-run on every tab change */
 const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
-addEventListener('hashchange',()=>requestAnimationFrame(pgIn));
+
 addEventListener('load',()=>LG.init());
 /* photos as halftone: the house on the home screen stays a colour photo; the rest in your light */
-{const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45]});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine}))}
+{const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45],still:true});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine,still:true}))}
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
