@@ -1349,7 +1349,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
     <div class="ph"><h2>Questions</h2></div>
     <details><summary>When do I need to be ready?</summary><p>At your first station before the start. After that, follow the baton to your next one</p></details>
     <details><summary>How do I find my station?</summary><p>Your stations glow in your team colour on the map. Tap any marker for the rules and who you’re up against</p></details>
-    <details><summary>What if it rains?</summary><p>The whole relay moves into the house and basement, in a new order. Check the Rainy day tab: a few runners trade one station</p></details>
+    <details><summary>What if it rains?</summary><p>The whole relay moves into the house and basement, in a new order. You keep the same stations, even if that puts two of yours back to back. Check the Rainy day tab for the order</p></details>
     <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station, a bathing suit too</p></details>
     <details><summary>How does a faction win?</summary><p>It’s a race. The first faction to finish the Shatter the Shirt Finale and signal the win takes it all. There is no second place</p></details>
   </section>
@@ -1427,8 +1427,6 @@ const RAIN=[[1,"Ground floor","Terrace start line",""],[2,"Ground floor","Kitche
 [10,"Basement","Basement Casino","Moved down from the lawn"],[11,"Basement","Basement Casino","Moved down from the lawn: played on a casino table"],
 [13,"Ground floor","Ballroom","Moved in from the finish lawn"],[14,"Ground floor","Terrace","Moved to the terrace, under cover"],
 [12,"Ground floor","Indoor pool","Stays at the pool, always second to last"],[15,"Outside","Front lawn","The only station outside: on the front lawn inside the drive loop, always last"]];
-const RSWAP=[["Abnegation","Noam",11,"Nico Hughes",10],["Amity","Khefri Wilcox",11,"Anastasia Ahani",10],["Candor","Ed Bracey",11,"Diego",10],
-["Erudite","Josh Siegel",11,"Michael Cantor",10],["Erudite","Juan Borges",13,"Maya Bluthenthal",14],["Erudite","Tomasz Wislicki",12,"Bella Dunbar",15]];
 const stops=[
  [239,185,'Fireball','M12 2C14 9 5 8 5 15a7 7 0 0 0 14 0q0-4-3-7l-1 4Q16 6 12 2ZM10 21q-3-4 2-7 5 5 2 7'],
  [239,320,'Saltines','M4 4h16v16H4ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1'],
@@ -1557,12 +1555,11 @@ const first=p=>p.split(' ')[0];
 const andList=a=>new Intl.ListFormat('en-GB').format(a);
 const shared=p=>ALL.filter(x=>first(x)===first(p)).length>1;
 const col=t=>t?HEX[TEAM[t][1]]:'#e8c26a';
-// station -> names, dry and rainy (rainy has the trades applied)
+// station -> names, the same rain or shine
 const DRY=Object.fromEntries(teams.map(([t])=>[t,ASSIGN[t].a]));
-const WET=Object.fromEntries(teams.map(([t])=>{const a=JSON.parse(JSON.stringify(ASSIGN[t].a));RSWAP.filter(r=>r[0]===t).forEach(([,p,s,q,s2])=>{a[s]=a[s].map(x=>x===p?q:x);a[s2]=a[s2].map(x=>x===q?p:x)});return [t,a]}));
 const ORDER=RAIN.map(r=>r[0]);
 const legs=(plan,p)=>{const t=TEAMOF[p];if(!t)return[];return S.map(s=>s[0]).filter(n=>(plan[t][n]||[]).includes(p))};
-const rainLegs=p=>legs(WET,p).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
+const rainLegs=p=>legs(DRY,p).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
 const room=n=>RAIN.find(r=>r[0]===n);
 
 let me=null,guest=false;try{me=localStorage.getItem('nye-player')}catch(e){}
@@ -1687,8 +1684,7 @@ $('stFilter').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){
 const renderRain=()=>{const t=TEAMOF[me],c=col(t),L=me?rainLegs(me):[];
   light($('rainSvg'),L,c);
   $('rainList').innerHTML=RAIN.map((r,i)=>[...r,i+1]).reduce((a,r)=>(a.length&&a[a.length-1][0]===r[1]?a[a.length-1][1].push(r):a.push([r[1],[r]]),a),[]).map(([f,rs])=>`<li><h3>${esc(f)}</h3><div>${rs.map(([n,,rm,,k])=>`<a href="#s${n}" class="${L.includes(n)?'on':''}" style="--c:${c}">${burn(k)}<b>${esc(S[n-1][1])}</b>${L.includes(n)?'<span class="you">You</span>':`<span class="rm">${esc(rm)}</span>`}</a>`).join('')}</div></li>`).join('');
-  const sw=RSWAP.find(r=>r[1]===me||r[3]===me);
-  $('rainMine').innerHTML=!me?'<p>Find your name to see where you’ll be if it rains</p>':`<p><b>Your rainy stations:</b> ${L.map(n=>`${esc(S[n-1][1])} (${esc(room(n)[2])})`).join(', ')}</p>`+(sw?`<p class="trade">Rain trade: ${sw[1]===me?`you do ${esc(S[sw[4]-1][1])} instead of ${esc(S[sw[2]-1][1])}, and ${esc(sw[3])} takes yours`:`you do ${esc(S[sw[2]-1][1])} instead of ${esc(S[sw[4]-1][1])}, and ${esc(sw[1])} takes yours`}. The new order would otherwise put you on back-to-back stations</p>`:'');
+  $('rainMine').innerHTML=!me?'<p>Find your name to see where you’ll be if it rains</p>':`<p><b>Your rainy stations:</b> ${L.map(n=>`${esc(S[n-1][1])} (${esc(room(n)[2])})`).join(', ')}</p>`;
   $('rainNotes').innerHTML=RAIN.filter(r=>r[3]).map(([n,,,cm])=>`<li><b>${esc(S[n-1][1])}</b><p class="meta">${esc(cm)}</p></li>`).join('');
 };
 
