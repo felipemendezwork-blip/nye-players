@@ -1795,7 +1795,9 @@ $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;document.que
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
 $('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();finding();LG.refresh()});
-$('switchBtn').addEventListener('click',()=>$('meBtn').click());
+/* Back to the start: forget everything this app saved and load fresh, as on a first visit */
+const startOver=()=>{try{['nye-player','nye-sound'].forEach(k=>localStorage.removeItem(k))}catch(e){}history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);location.reload()};
+$('switchBtn').addEventListener('click',startOver);
 
 // ---- Highlight helpers ----
 const light=(svg,L,c)=>{svg.querySelectorAll('.mk').forEach(m=>{const n=+m.getAttribute('href').slice(2);m.querySelectorAll('.halo').forEach(h=>h.remove());const ci=m.querySelector('circle[filter]');
