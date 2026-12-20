@@ -1360,6 +1360,30 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 #welcome .wel-sym{height:56px}
 #welcome .wel-sym .sym{display:block;margin:0 auto}
 #welcome .wel-tm{line-height:32px}
+/* ===== Stations: the race line. Phone: rule full width, teams 2x2 under it. Desktop: details left, who's up right ===== */
+.app #list .pane,.app #list .pane>*{overflow:visible}
+.app #list .pane{background:none;box-shadow:none;border:0}
+.app #list .st{display:block;position:relative;margin-left:56px;padding:16px;border-radius:24px!important;background:var(--bg-2);scroll-margin-top:24px}
+.app #list .st.mine{background:color-mix(in srgb,var(--c) 10%,var(--bg-2))}
+.app #list .st+.st{margin-top:16px}
+.app #list .st+.st::before{display:none}
+.app #list .st h3{font-size:20px;letter-spacing:-.4px}
+.app #list .st>.burn{position:absolute;left:-56px;top:12px;width:40px!important;height:40px;border-radius:20px;font-size:18px;margin:0;translate:none;z-index:1}
+.app #list .st::after{content:"";position:absolute;left:-37px;top:52px;bottom:-28px;width:2px;background:var(--sep)}
+.app #list .st:last-child::after{bottom:0}
+@media(max-width:359px){
+.app #list .st{margin-left:48px;padding:12px}
+.app #list .st>.burn{left:-48px;top:8px}
+.app #list .st::after{left:-29px;top:48px;bottom:-24px}
+.app #list .crew>div{padding:8px}}
+@media(min-width:760px){
+.app #list .st{margin-left:72px;padding:24px;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);grid-template-rows:auto 1fr;column-gap:48px}
+.app #list .st>.burn{left:-72px;top:16px;width:48px!important;height:48px;border-radius:24px;font-size:20px}
+.app #list .st::after{left:-49px;top:64px}
+.app #list .in{display:block;grid-column:1;grid-row:1/span 2}
+.app #list .whohd{grid-column:2;grid-row:1;margin:4px 0 8px}
+.app #list .crew{grid-column:2;grid-row:2;grid-template-columns:1fr 1fr;align-content:start;margin:0}
+.app #list .crew::before{content:"";position:absolute;left:50%;top:24px;bottom:24px;width:1px;background:var(--sep)}}
 </style>
 
 </head>
