@@ -1778,11 +1778,11 @@ const reveal=p=>{
   $('revGo').dataset.p=p;
   [$('welcome'),document.querySelector('#welcome .wel-in')].forEach(e=>e&&(e.scrollTop=0));scrollTo(0,0);$('revBack').focus({preventScroll:true});
 };
-/* Find your faction: glow in your colour (screen kept awake), then after 3 seconds offer the way in */
+/* Find your faction: glow in your colour (screen kept awake), then after half a second offer the way in */
 const glow={tint:document.querySelector('meta[name=theme-color]'),
  on(){const t=TEAMOF[$('revGo').dataset.p],g=$('glow'),b=$('found');g.style.setProperty('--c',col(t));b.hidden=true;g.hidden=false;this.tint.content=col(t);SFX.play('land',t.toLowerCase());
   this.lock=navigator.wakeLock?navigator.wakeLock.request('screen').catch(()=>null):null;
-  setTimeout(()=>{b.hidden=false;b.focus({preventScroll:true})},3000)},
+  setTimeout(()=>{b.hidden=false;b.focus({preventScroll:true})},500)},
  off(){$('glow').hidden=true;this.tint.content='#000000';if(this.lock)this.lock.then(l=>l&&l.release())}};
 $('revGo').addEventListener('click',()=>{if($('glow').hidden)glow.on()});
 $('found').addEventListener('click',()=>{$('found').disabled=true;setTimeout(()=>{$('found').disabled=false},1700);const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
