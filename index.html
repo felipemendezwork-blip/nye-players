@@ -1260,6 +1260,106 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* the tab bar starts on the first bit of scroll and eases all the way down to its small size */
 .tabbar{transition:scale .3s cubic-bezier(.4,0,.2,1),translate .3s cubic-bezier(.4,0,.2,1),opacity .35s var(--ease);will-change:scale,translate}
 @media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
+/* ===== 8px grid, every screen after the welcome screen =====
+   tight 8, default 16, section 32. Rows pad 12 around a 24px line, so a row is 48. Text lines are 16, 24 or 32 tall. */
+:root{--margin:16px!important;--tab-h:64px!important}
+.app .page{row-gap:16px}
+.app .page>.pane{margin-top:16px}
+.app .ph{column-gap:8px;row-gap:0;padding:0 0 8px}
+.app .ph h2{line-height:32px}
+.app .ph>span,.app .ph #mapKey{gap:8px;line-height:24px}
+.app #mineSec .warn{margin:0;line-height:24px}
+/* tab bar */
+.tabbar{width:min(440px,calc(100% - 32px))}
+.tabbar a{gap:4px;padding:0}
+/* filters and buttons */
+.app #stFilter,.app #teamPick{padding:4px;height:auto}
+.app #stFilter .f,.app #teamPick .f{height:32px;gap:4px}
+.app #teamPick .f{padding:0 4px}
+.app .switch{padding:8px 0 0;gap:8px}
+.app .switch button{min-height:48px;padding:0 16px}
+/* top card */
+.app .suit{margin-top:0;padding:16px;gap:8px}
+.app .suit b{line-height:24px}
+.app .hero{padding-bottom:24px}
+.app .hero>:not(.hero-ph){margin-left:16px;margin-right:16px}
+.app .hero #heroEye{margin:0 16px}
+.app .hero .hero-ph{aspect-ratio:auto;height:200px;height:round(nearest,clamp(176px,51vw,304px),8px);max-height:none;margin-bottom:-48px}
+.app .hero h2{margin-top:8px;margin-bottom:0;line-height:32px}
+.app .hero .relay{margin-top:16px;padding-top:16px;border-top:0;box-shadow:inset 0 1px 0 var(--sep)}
+.app .hero .relay-h{margin-bottom:8px}
+.app .hero .relay ol{gap:8px}
+.app .hero .relay li{gap:8px;line-height:24px}
+.app .hero .relay li::before{width:24px;height:24px}
+/* rows: number badge in a 32px column, then 8, so every list starts its text on the same line */
+.app .myst,.app .rules li{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding:12px 16px}
+.app .myst{grid-template-columns:32px minmax(0,1fr) 8px;min-height:48px}
+.app .myst b{gap:8px;line-height:24px}
+.app .myst small{margin-top:0;line-height:24px}
+.app .rules b{padding-top:0;line-height:24px;display:block}
+.app .rules p{margin-top:0;line-height:24px}
+.app .rules .n,.app .st>.burn{margin-top:0;translate:0 -2px;height:28px;margin-bottom:-4px}
+.app .route h3{padding:16px 16px 8px!important;line-height:16px}
+.app .route a{gap:8px;min-height:48px;padding:12px 16px}
+.app .route a>.burn{margin:-2px 2px -2px 0}
+.app .route a :is(b,.rm){line-height:24px}
+.app .faq summary{gap:8px;min-height:48px;padding:12px 16px;line-height:24px}
+.app .faq p{padding:0 16px 16px;line-height:24px}
+.app .rows>li{min-height:48px;padding:12px 16px}
+.app .route>li,.app #myList>li{padding:0;min-height:0}
+.app #rainNotes b{line-height:24px}
+.app #rainNotes .meta{margin:0;line-height:24px}
+.app .rainme{padding:16px;gap:8px}
+.app .rainme p{line-height:24px}
+/* stations */
+.app .st{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding:16px}
+.app .st h3{line-height:24px}
+.app .st .flag{margin:0;line-height:24px}
+.app .st .meta{margin:0 0 8px;line-height:24px}
+.app .st .rule p{line-height:24px}
+.app .st .whohd{margin-top:16px;line-height:16px}
+.app .st .crew{margin-top:8px}
+.app .crew>div{padding:8px 12px}
+.app .crew dt{gap:8px;line-height:16px}
+.app .crew dd{margin:0;line-height:24px}
+/* factions */
+.app .roster li{gap:8px;min-height:48px;line-height:24px}
+.app #teamList>li{gap:0;padding:12px 16px}
+.app .pn{line-height:24px}
+.app .pl{gap:0 16px}
+.app .pl a{gap:8px}
+.app .pl a .sico{margin-right:0}
+/* maps: height snapped to the grid */
+.app .mapwrap{container-type:inline-size}
+#mapSvg,#rainSvg{height:round(nearest,calc(min(100cqw,550px) * var(--vh,1.225)),8px)}
+/* join your faction */
+#welcome .wel-card{gap:8px;padding:24px 16px}
+#welcome .wel-note{padding:8px 16px 0;line-height:24px}
+#welcome .wel-h{margin-top:32px;padding:0 16px 8px;line-height:16px}
+#welcome .wel-group li{gap:8px;min-height:48px;padding:12px 16px;line-height:24px}
+#welcome .wel-legs .burn{width:28px;padding:0;margin:-2px 4px -2px 0}
+#welcome .wel-more{margin-top:16px;min-height:48px;padding:12px 16px;line-height:24px}
+#welcome .wel-foot-rev .wel-go{height:56px;min-height:56px;padding:0 16px;border-radius:28px}
+.app .lt{line-height:40px;padding-bottom:16px}
+.app .lt::after{height:4px;margin-top:4px}
+.app .st .rule{margin-top:0}
+.app .st .rule>p:first-child{line-height:24px}
+.app .st .rule .meta{margin:8px 0 0;line-height:16px}
+.app .band{aspect-ratio:auto;height:224px;height:round(nearest,clamp(176px,57vw,360px),8px)}
+.app .band span{left:16px;right:16px;line-height:32px}
+.app .intro{padding:0}
+.app .intro p{line-height:24px}
+.app #list{margin-top:16px}
+.app .pn b{line-height:24px}
+.app .myst>.burn{justify-self:start}
+.app #mineSec .warn{font-size:min(19px,calc((100vw - 2 * var(--margin)) / 24.5))}
+.app #teamPick{display:flex}
+.app #teamPick .f{flex:1 1 auto;min-width:max-content}
+.app .route a b{min-width:min-content}
+#welcome .wel-card .wel-yn{line-height:24px}
+#welcome .wel-sym{height:56px}
+#welcome .wel-sym .sym{display:block;margin:0 auto}
+#welcome .wel-tm{line-height:32px}
 </style>
 
 </head>
@@ -1330,7 +1430,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
   </div>
   <section class="pane">
     <div class="ph"><h2>The course</h2><span class="mapkey" id="mapKey"></span></div>
-    <div class="mapwrap"><svg id="mapSvg" viewBox="0 0 400 490" role="group" aria-label="Map of the course with your stations highlighted"></svg></div>
+    <div class="mapwrap"><svg id="mapSvg" preserveAspectRatio="none" viewBox="0 0 400 490" role="group" aria-label="Map of the course with your stations highlighted"></svg></div>
   </section>
   <section class="pane" id="mineSec"><div class="ph"><h2>Your stations</h2><p class="warn" role="note">Be at your station by the time your faction gets there</p></div><ol class="rows" id="myList"></ol></section>
   <section class="pane">
@@ -1543,7 +1643,7 @@ $('mapSvg').querySelectorAll('.mk').forEach(m=>$('mapSvg').appendChild(m));
  const pt=n=>at[R[n][0]]([R[n][1],R[n][2]]),segs=[];
  ORD.slice(0,-1).forEach((n,i)=>{const m=ORD[i+1],[a,b]=[R[n][0],R[m][0]];if(a===b)segs.push([bend(pt(n),pt(m),.12)]);else{const s1=at[a](STAIR),s2=at[b](STAIR);segs.push([`M${pt(n)}L${s1}`,1],[`M${s2}L${pt(m)}`,1]);tags[a].add((F[b].lvl>F[a].lvl?'up to ':'down to ')+F[b].n.toLowerCase())}});
  tags.forEach((s,fi)=>{if(s.size)out+=`<text x="388" y="${F[fi].bot-1}" style="text-anchor:end;font-size:9px">Back stair: ${[...s].join(', ')}</text>`});
- const svg=$('rainSvg');svg.setAttribute('viewBox',`0 0 400 ${Y}`);svg.innerHTML=out+`<rect width="400" height="${Y}" filter="url(#noise)" style="mix-blend-mode:multiply" opacity=".6"/>`;
+ const svg=$('rainSvg');svg.setAttribute('viewBox',`0 0 400 ${Y}`);svg.setAttribute('preserveAspectRatio','none');svg.style.setProperty('--vh',Y/400);svg.innerHTML=out+`<rect width="400" height="${Y}" filter="url(#noise)" style="mix-blend-mode:multiply" opacity=".6"/>`;
  route(segs,svg);svg.insertAdjacentHTML('beforeend',ORD.map((n,i)=>marker(n-1,pt(n),i+1)).join(''));}
 
 // ---- Player app ----
