@@ -1715,7 +1715,7 @@ const SYM={Dauntless:'M60 100c-18 0-28-12-28-27 0-14 9-22 13-34 6 8 7 16 4 23 6-
  Amity:'M56 96C57 84 57 72 54 62M64 96C63 84 63 72 66 62M54 62C46 56 36 54 26 46M54 62C50 50 44 42 36 30M60 64V24M66 62C70 50 76 42 84 30M66 62C74 56 84 54 94 46M26 46l-6-8M26 46l-8 2M36 30l-2-8M36 30l-8-2M60 24l-5-6M60 24l5-6M84 30l2-8M84 30l8-2M94 46l6-8M94 46l8 2M46 55l-5-10M74 55l5-10M56 96C48 98 38 98 28 102M64 96c8 2 18 2 28 6M58 96l-8 10M62 96l8 10',
  Candor:'M60 8v104M48 112h24M26 40h68M54 30h12M28 40 18 68M28 40l10 28M14 68c3 8 25 8 28 0ZM92 40 82 68M92 40l10 28M78 68c3 8 25 8 28 0Z',
  Erudite:'M60 14a26 26 0 1 0 .1 0M60 54a26 26 0 1 0 .1 0M20 60c12-14 26-20 40-20s28 6 40 20c-12 14-26 20-40 20S32 74 20 60ZM60 51a9 9 0 1 0 .1 0'};
-const SUB={Abnegation:'Faction of the selfless',Amity:'Faction of the peaceful',Candor:'Faction of the honest',Erudite:'Faction of the intelligent'};
+const SUB={Abnegation:'Faction of the selfless',Amity:'Faction of the peaceful',Candor:'Faction of the honest',Erudite:'Faction of technology'};
 const symSvg=(t,cls='sym')=>SYM[t]?`<svg class="${cls}" viewBox="0 0 120 120" aria-hidden="true"><circle cx="60" cy="60" r="54" pathLength="1"/><path d="${SYM[t]}" pathLength="1"/></svg>`:'';
 const rnd=(a,b)=>a+Math.random()*(b-a);
 const FX={
@@ -1726,7 +1726,7 @@ const FX={
  erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
 const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
   o.querySelector('.cer-fx').innerHTML='';o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
-  void o.offsetWidth;o.className='on f-'+f;const stop=HT.ceremony(o.querySelector('.cer-fx'),t,c);SFX.play('ceremony',f);await wait(2900);if(!live()){stop();return}o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
+  void o.offsetWidth;o.className='on f-'+f;const stop=HT.ceremony(o.querySelector('.cer-fx'),t,c);SFX.play('ceremony',f);await wait(Math.max(2900,SFX.line()-700));if(!live()){stop();return}o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
@@ -1739,8 +1739,8 @@ const reveal=p=>{
   document.querySelectorAll('.rv-skip').forEach(b=>b.remove());
   if(calm)finish();else(async()=>{
     const sk=document.createElement('button');sk.className='rv-skip';sk.type='button';sk.innerHTML='Skip<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 3l5 5-5 5M9 3l5 5-5 5"/></svg>';document.body.appendChild(sk);
-    sk.addEventListener('click',()=>{reveal.n++;sk.remove();document.getElementById('apt')?.remove();const o=$('cer');o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML='';SFX.play('stamp',t.toLowerCase());finish()});
-    await aptitude(t,live,nm);if(!live())return;
+    sk.addEventListener('click',()=>{reveal.n++;SFX.hush();sk.remove();document.getElementById('apt')?.remove();const o=$('cer');o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML='';SFX.play('stamp',t.toLowerCase());finish()});
+    SFX.fetchLine(t.toLowerCase());await aptitude(t,live,nm);if(!live())return;
     await ceremony(t,c,live);if(!live())return;
     sk.remove();SFX.play('stamp',t.toLowerCase());$('revName').textContent=`${nm}, you belong to`;$('revName').classList.add('fade');$('revSym').innerHTML=symSvg(t);$('revTeam').textContent=t;
     $('revRest').hidden=false;$('revGo').focus({preventScroll:true})})();
@@ -1951,7 +1951,12 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
     pass(){const n=T();nf.frequency.setValueAtTime(500,n);nf.frequency.exponentialRampToValueAtTime(5000,n+1.6);ng.gain.setValueAtTime(.0001,n);ng.gain.exponentialRampToValueAtTime(.05,n+.2);ng.gain.exponentialRampToValueAtTime(.0001,n+1.8)},
     stop(){clearInterval(id);const n=T();hg.gain.setTargetAtTime(.0001,n,.08);ng.gain.setTargetAtTime(.0001,n,.05);hum.stop(n+.5);src.stop(n+.5)}}}catch(e){return null}},
   /* the robot voice: decoded once, then played through the same output */
-  async voice(b64){if(!ok())return;try{this._vb??=await ctx.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=1.1;s.buffer=this._vb;s.connect(g).connect(master);s.start()}catch(e){}},
+  async voice(b64){if(!ok())return;try{this._vb??=await ctx.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);this.say(this._vb)}catch(e){}},
+  say(b){const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=1.1;s.buffer=b;s.connect(g).connect(master);s.start();this._vs=s},
+  hush(){try{this._vs&&this._vs.stop()}catch(e){}this._vs=null},
+  /* 'You belong to ...': fetched while the scan runs, played as the emblem forms; returns its length in ms, or 0 if it can't play */
+  fetchLine(f){this._ln=null;if(ok())fetch('voice/'+f+'.mp3').then(r=>r.ok?r.arrayBuffer():Promise.reject()).then(b=>ctx.decodeAudioData(b)).then(b=>{this._ln=b}).catch(()=>{})},
+  line(){if(!ok()||!this._ln)return 0;this.hush();this.say(this._ln);return this._ln.duration*1000},
   toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
 })();
 addEventListener('scroll',()=>{window.__scr=performance.now()},{passive:true});
