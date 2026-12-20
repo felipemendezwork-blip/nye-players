@@ -4,6 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#000000">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='16' cy='16' r='15'/%3E%3Cpath d='M11 7v19M11 8h12l-3 4 3 4H11' fill='none' stroke='%23fff' stroke-width='2.5'/%3E%3C/svg%3E">
 <title>NYE Color Olympics: Players</title>
 <style>
 :root{color-scheme:dark;--bg:#0f0f10;--pane:#151516;--head:#19191b;--raised:#232325;--raised-2:#2b2b2e;--line:rgba(237,237,237,.08);--line-2:rgba(237,237,237,.14);--ink:#ededed;--ink-2:#a1a1a6;--ink-3:#8c8c92;
@@ -1472,7 +1473,7 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 <div class="page" id="overview">
   <a class="suit" id="suitBox" href="#s12" hidden><span aria-hidden="true">⚠️</span><b>Warning, you have been specially selected. Go grab your bathing suit</b></a>
   <div class="hero"><div class="hero-symw" id="heroSym" aria-hidden="true"></div>
-    <div class="hero-ph"><img src="aerial.jpg" alt="North Cadbury Court and its lawns from above" fetchpriority="high"></div>
+    <div class="hero-ph"><img id="aerial" src="aerial.jpg" alt="North Cadbury Court and its lawns from above" loading="lazy"></div>
     <p class="eyebrow" id="heroEye">The Race</p>
     <h2 id="heroLine"></h2>
     <p class="s" id="heroSub"></p>
@@ -1862,7 +1863,6 @@ const open=hash=>{
   const id=st?'stations':pages.some(p=>'#'+p.id===hash)?hash.slice(1):'overview';
   pages.forEach(p=>p.hidden=p.id!==id);
   document.querySelectorAll('nav a').forEach(a=>a.hash==='#'+id?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));{const tb=document.querySelector('.tabbar');tb.style.setProperty('--i',Math.max(0,[...tb.querySelectorAll('a')].findIndex(x=>x.hasAttribute('aria-current'))))}
-  if(!LG.snapped&&LG.items.length){LG.snapped=1;LG.refresh()}
   {const cur=document.querySelector('.tabbar a[aria-current] span');if(cur){$('largeTitle').textContent=cur.textContent;$('inlineTitle').textContent=cur.textContent}}
   document.querySelectorAll('.st.on').forEach(x=>x.classList.remove('on'));
   if(st){if(onlyMine&&!legs(DRY,me).includes(+hash.slice(2))){onlyMine=false;renderStations()}const x=$(hash.slice(1));x.classList.add('on');x.scrollIntoView()}else scrollTo(0,0);
@@ -1897,10 +1897,10 @@ const LG={items:[],
  add(el,type,tint=.16){if(!el||el.dataset.lg)return;el.dataset.lg=type;if(getComputedStyle(el).position==='static')el.style.position='relative';
   const c=new Container({type,borderRadius:parseFloat(getComputedStyle(el).borderTopLeftRadius)||18,tintOpacity:tint});c.element.classList.add('lg-layer');el.prepend(c.element);c.host=el;this.items.push(c);
   const t0=Date.now(),wait=()=>{if(c.webglInitialized){el.classList.add('lg');c.render&&c.render()}else if(Date.now()-t0<15000)setTimeout(wait,120)};wait()},
- refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{const v=this.v=(this.v||0)+1;
+ refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{if($('welcome').hidden)return;const v=this.v=(this.v||0)+1;
   html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
-  .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>{})},350)},
- init(){if(!this.ok())return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);this.add(document.querySelector('.tabbar'),'pill',.2);if(!$('app').hidden&&!this.snapped){this.snapped=1;this.refresh()}
+  .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>this.items.forEach(c=>{c.host.classList.remove('lg');c.element.style.display='none'}))},350)},
+ init(){if(!this.ok()||$('welcome').hidden)return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);
   addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
 
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
@@ -2167,7 +2167,7 @@ document.addEventListener('click',e=>{const t=e.target;
 /* Page entrance with overlapping follow-through, re-run on every tab change */
 const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
 
-addEventListener('load',()=>LG.init());
+addEventListener('load',()=>{LG.init();$('aerial').loading='eager'});
 /* photos as halftone: the house on the home screen stays a colour photo; the rest in your light */
 {const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45],still:true});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine,still:true}))}
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
