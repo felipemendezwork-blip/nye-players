@@ -1229,6 +1229,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 #welcome .wel-eyebrow{letter-spacing:.12em!important;font-size:11px!important}
 /* home screen: the house in full colour, only lightly dithered, no stage light */
 #welcome .wel-photo::before{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:radial-gradient(circle,transparent 1.05px,rgba(0,0,0,.26) 1.5px) 0 0/3px 3px}
+/* Your stations: a steady glow in your colour, no moving gradient */
+.app #mineSec .warn{background:none;-webkit-text-fill-color:currentColor;color:var(--me);animation:none;text-shadow:0 0 16px color-mix(in srgb,var(--me) 65%,transparent)}
+.app #myList .myst .burn{animation:none;box-shadow:0 0 0 3px color-mix(in srgb,var(--me) 22%,transparent),0 0 18px 2px color-mix(in srgb,var(--me) 60%,transparent)}
 </style>
 
 </head>
