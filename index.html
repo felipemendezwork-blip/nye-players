@@ -1235,6 +1235,45 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* the warning under Your stations stays on one line: the text scales to the screen width */
 .app #mineSec .warn{white-space:nowrap;font-size:min(19px,calc((100vw - 2 * var(--margin)) / 24));line-height:1.35}
 .app .hero p.s:empty{display:none}
+/* ===== Design notes from the video: The Games in full, the heading and spacing ones on every tab ===== */
+/* every tab: no accent bar under the big title, more air between sections and under headings */
+.app .lt::after{display:none}
+.app .page{--section-gap:40px;gap:40px}
+.app .ph{padding-bottom:14px}
+.app .ph h2{font-size:24px;line-height:30px}
+/* every tab: no hairline outline around the cards */
+.app .pane>:not(.ph),.app .hero,.app .mapwrap,.app .band{box-shadow:none}
+/* The Games: the eyebrow repeated the headline, so it goes; the headline leads */
+.app #overview .hero #heroEye{display:none}
+.app #overview .hero h2{margin:10px 0 4px;font-size:34px;line-height:40px;letter-spacing:-.5px}
+.app #overview .hero{padding-bottom:28px}
+.app #overview .hero .relay{margin-top:22px;padding-top:0;border-top:0}
+.app #overview .hero .relay-h{margin-bottom:14px}
+.app #overview .hero .relay ol{gap:12px}
+.app #overview .hero .relay li{font-size:15px;line-height:22px}
+.app #overview :is(#myList .myst,.rules li,.route a){padding-top:14px;padding-bottom:14px}
+.app #overview .hero-sym{filter:drop-shadow(0 1px 3px rgba(0,0,0,.6))}
+/* The Games: nothing pulses on the map; your stations keep a steady ring */
+#mapSvg .mk.me .halo{animation:none!important}
+/* behind the app: a quiet gradient in your colour with film grain, instead of the swinging glow */
+.app::before{inset:0 0 auto 0;height:110vh;transform:none;filter:none;animation:none;
+ background:radial-gradient(140% 70% at 50% -10%,color-mix(in srgb,var(--me,#8a909a) 30%,#000) 0%,color-mix(in srgb,var(--me,#8a909a) 10%,#000) 45%,#000 80%)}
+.app::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;opacity:.09;
+ background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 1 0 0 0 0 1 0 0 0 0 1 0 0 0 .9 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+/* the selected tab: a soft gradient in your colour instead of a glow */
+.app .tabbar::before{box-shadow:inset 0 1px 0 rgba(255,255,255,.18)!important;background:linear-gradient(180deg,color-mix(in srgb,var(--me) 28%,rgba(255,255,255,.1)),rgba(255,255,255,.04))!important}
+.app .tabbar a[aria-current] svg{filter:none}
+/* The Games loads in order: the headline first, held a beat, then everything else one by one */
+@keyframes ft-head{from{opacity:0;transform:translateY(12px);filter:blur(8px)}to{opacity:1;transform:none;filter:none}}
+@keyframes ft-in{from{opacity:0;transform:translateY(14px)}to{opacity:1;transform:none}}
+.app #overview.pg-in>.hero,.app #overview.pg-in .hero>*{animation:none}
+.app #overview.pg-in .hero>.hero-ph{animation:ft-in 500ms var(--p-out) both}
+.app #overview.pg-in .hero>h2{animation:ft-head 900ms var(--p-out) 150ms both}
+.app #overview.pg-in .hero>:not(.hero-ph):not(h2){animation:ft-in 600ms var(--p-out) 650ms both}
+.app #overview.pg-in>:not(.hero){animation:ft-in 600ms var(--p-out) both;animation-delay:calc(800ms + var(--k,0) * 110ms)}
+.app #overview.pg-in>:nth-child(2){--k:0}.app #overview.pg-in>:nth-child(3){--k:1}.app #overview.pg-in>:nth-child(4){--k:2}.app #overview.pg-in>:nth-child(5){--k:3}.app #overview.pg-in>:nth-child(6){--k:4}.app #overview.pg-in>:nth-child(n+7){--k:5}
+@media (prefers-reduced-motion:reduce){.app #overview.pg-in *,.app #overview.pg-in>*{animation:none!important}}
+.app .hero::after{box-shadow:none!important}
 </style>
 
 </head>
@@ -1977,7 +2016,7 @@ addEventListener('hashchange',()=>requestAnimationFrame(pgIn));
 addEventListener('load',()=>LG.init());
 /* photos as halftone: the house on the home screen stays a colour photo; the rest in your light */
 {const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45]});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine}))}
-if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
+if(me){enter.back=true;enter();requestAnimationFrame(pgIn)}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
 </script>
