@@ -1257,6 +1257,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 
 /* inside the app (after you join): no animations at all, so it moves fast. Only the tab bar keeps its shrink on scroll and its sliding pill */
 .app,.app *,.app *::before,.app *::after,.app::before{animation:none!important}
+/* the tab bar starts shrinking on the first bit of scroll and is done almost at once */
+.tabbar{transition:scale .13s cubic-bezier(.22,1,.36,1),translate .13s cubic-bezier(.22,1,.36,1),opacity .35s var(--ease);will-change:scale,translate}
+@media (prefers-reduced-motion:reduce){.tabbar{transition:none}}
 </style>
 
 </head>
@@ -1766,9 +1769,8 @@ const tip=(()=>{let el,cur;
  addEventListener('hashchange',hide);
  return {hide}})();
 /* Tab bar: full size at the top of each tab, shrinks a little once you scroll (like Instagram) */
-{const tb=document.querySelector('.tabbar');let raf=0;
- const sync=()=>{raf=0;tb.classList.toggle('mini',scrollY>24)};
- addEventListener('scroll',()=>{if(!raf)raf=requestAnimationFrame(sync)},{passive:true});sync();}
+{const tb=document.querySelector('.tabbar'),sync=()=>tb.classList.toggle('mini',scrollY>2);
+ addEventListener('scroll',sync,{passive:true});sync();}
 /* ===== Premium motion + sound (Disney principles via LottieFiles motion-design; UI curves via OpenMotion ui-animation) ===== */
 const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('nye-sound')!=='off'}catch(e){}
  const init=()=>{if(ctx)return ctx;const A=window.AudioContext||window.webkitAudioContext;if(!A)return null;ctx=new A();
