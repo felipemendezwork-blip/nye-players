@@ -1170,6 +1170,68 @@ main{display:block}
 #welcome .wel-foot-rev{position:fixed!important;left:16px;right:16px;bottom:max(14px,env(safe-area-inset-bottom));z-index:5;background:none!important;padding:0!important;margin:0!important;max-width:520px;margin-inline:auto!important}
 #welcome .wel-foot-rev .wel-go{box-shadow:0 10px 30px -8px color-mix(in srgb,var(--c) 70%,transparent),0 2px 8px rgba(0,0,0,.4),inset 0 1px 0 rgba(255,255,255,.35)!important}
 #welcome .wel-foot-rev .wel-plain{min-height:32px!important}
+/* ===== Fate layer: the head scan's look across the whole app =====
+   Pure black, a faint field of silver halftone dots, chrome edges and type, and faction colour only as moving stage light. */
+:root{--bg-2:#0b0b0d;--bg-3:#141417;--bg-4:#1e1e22;--sep:rgba(200,206,216,.14);--fill-2:rgba(200,206,216,.13);
+ --chrome:linear-gradient(180deg,#fff 0%,#e4e7ec 34%,#9ba1ab 58%,#d6dae1 80%,#f4f5f7 100%);
+ --chrome-disc:radial-gradient(circle at 34% 28%,#fff 0,#e3e6eb 22%,#9da3ad 58%,#5d626b 82%,#b7bcc4 100%);
+ --edge:inset 0 .5px 0 rgba(255,255,255,.16),inset 0 0 0 .5px rgba(200,206,216,.10);
+ --mono:ui-monospace,"SF Mono",SFMono-Regular,Menlo,monospace}
+html,body{background:#000}
+/* the dot field, behind everything */
+body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
+ background:radial-gradient(circle,rgba(205,210,220,.11) .65px,transparent 1.05px) 0 0/5px 5px;
+ -webkit-mask-image:radial-gradient(130% 85% at 50% 0%,#000 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.12) 100%);mask-image:radial-gradient(130% 85% at 50% 0%,#000 0%,rgba(0,0,0,.35) 55%,rgba(0,0,0,.12) 100%)}
+.app,#welcome{background:transparent}
+/* stage light: two beams hung above the screen, swinging slowly; one in your faction's colour, one silver */
+.app::before{inset:-30vh -60vw auto -60vw;height:150vh;z-index:-1;transform-origin:50% 0;
+ background:conic-gradient(from 180deg at 50% 0%,transparent 0 158deg,color-mix(in srgb,var(--me,#9aa0aa) 30%,transparent) 170deg,transparent 182deg 194deg,rgba(215,220,230,.10) 201deg,transparent 210deg 360deg);
+ filter:blur(22px);animation:ft-swing 16s ease-in-out infinite alternate}
+@keyframes ft-swing{from{transform:rotate(-16deg)}to{transform:rotate(16deg)}}
+/* surfaces: near-black panels with a chrome hairline */
+.app .pane>:not(.ph),.app .hero,.app .mapwrap{background:linear-gradient(180deg,rgba(255,255,255,.035),rgba(255,255,255,.008) 40%),#0b0b0d;box-shadow:var(--edge)}
+.app .band{box-shadow:var(--edge)}
+/* chrome type for the big headings */
+.app :is(#largeTitle,.ph h2,.hero h2),#welcome .wel-title{background:var(--chrome);-webkit-background-clip:text;background-clip:text;color:transparent;-webkit-text-fill-color:transparent}
+/* small labels read like the scan's caption */
+.app :is(.hero .eyebrow,.route h3,.relay-h),#welcome .wel-eyebrow{font-family:var(--mono)!important;font-size:12px!important;line-height:16px!important;letter-spacing:.2em!important;text-transform:uppercase;font-weight:600!important}
+/* number badges: chrome discs; yours are lit in your faction's colour */
+.app .burn{background:var(--chrome-disc);color:#0b0b0d;font-family:var(--mono);font-weight:700;box-shadow:inset 0 -1px 1px rgba(0,0,0,.35),0 1px 2px rgba(0,0,0,.6)}
+.app .myst .burn,.app .route a.on .burn,.app #teamList li.me .burn,.app .st.mine>.burn{background:var(--c,var(--me));color:#000;box-shadow:0 0 14px -2px var(--c,var(--me))}
+.app .hero .stats .burn{background:none;box-shadow:none;color:var(--label)}
+/* the tab bar keeps its liquid glass, a shade darker, with a chrome rim on the selection */
+.app .tabbar{--glass:rgba(10,10,12,.62)}
+.app .tabbar::before{background:linear-gradient(180deg,rgba(255,255,255,.14),rgba(255,255,255,.04))!important}
+/* buttons: a chrome pill with a glow in your colour */
+.go,#welcome .wel-go{background:var(--chrome)!important;color:#08080a!important;box-shadow:inset 0 1px 0 #fff,inset 0 -1px 1px rgba(0,0,0,.25),0 0 28px -6px var(--c,var(--me,#c8ccd4))!important}
+/* photos drawn as halftone: the canvas sits over the photo, which stays for screen readers */
+.ht{position:relative}
+.ht>img{opacity:0!important}
+.ht>.ht-cv{position:absolute;inset:0;display:block;pointer-events:none}
+#welcome .wel-ext{display:none}
+#welcome .wel-photo::after,.app .hero-ph::after,.app .band::after{z-index:1}
+.app .hero-ph::after{background:linear-gradient(180deg,rgba(11,11,13,0) 46%,rgba(11,11,13,.8) 78%,#0b0b0d 100%)}
+/* the reveal page: same black and beams instead of the coloured haze */
+#welcome:has(#step2:not([hidden])){background:transparent}
+#welcome:has(#step2:not([hidden]))::before{inset:-30vh -60vw auto -60vw;height:150vh;transform-origin:50% 0;filter:blur(22px);
+ background:conic-gradient(from 180deg at 50% 0%,transparent 0 160deg,color-mix(in srgb,var(--c) 42%,transparent) 172deg,transparent 184deg 194deg,rgba(215,220,230,.12) 201deg,transparent 210deg 360deg);animation:ft-swing 14s ease-in-out infinite alternate}
+#step2{background:linear-gradient(180deg,rgba(255,255,255,.05),rgba(255,255,255,.012) 45%),rgba(8,8,10,.72);box-shadow:var(--edge),0 40px 100px -40px color-mix(in srgb,var(--c) 60%,transparent)}
+#step2 .wel-card,#step2 :is(.wel-group,.wel-more,.wel-drop>div){background:rgba(255,255,255,.035)!important;box-shadow:var(--edge)!important}
+#welcome .wel-tm{font-family:var(--mono);letter-spacing:.22em}
+/* the ceremony: dots on black */
+#cer{background:#000}
+#cer::before{display:none}
+#cer .cer-drop,#cer .cer-symw{display:none}
+#cer .ht-cer{position:absolute;inset:0;display:block}
+#cer .ht-hit{animation:cer-shake 380ms steps(5)}
+#cer .cer-name{font-family:var(--mono);font-weight:700;letter-spacing:.2em;padding-left:.2em}
+/* the join wipe */
+#rite i{display:none}
+#rite .ht-rite{position:absolute;inset:0;display:block}
+@media (prefers-reduced-motion:reduce){.app::before,#welcome:has(#step2:not([hidden]))::before{animation:none}}
+.ht>:not(img):not(.ht-cv){position:relative;z-index:2}
+.app .band.ht>span{position:absolute}
+#welcome .wel-eyebrow{letter-spacing:.12em!important;font-size:11px!important}
 </style>
 
 </head>
@@ -1514,8 +1576,8 @@ const FX={
   return c+Array.from({length:24},(_,i)=>{const a=rnd(0,Math.PI*2),r=rnd(160,420);return `<b class="${i%2?'k':''}" style="--dx:${(Math.cos(a)*r).toFixed(0)}px;--dy:${(Math.sin(a)*r).toFixed(0)}px;--r:${rnd(-260,260).toFixed(0)}deg;--s:${rnd(18,52).toFixed(0)}px;--p:${['50% 0,100% 100%,0 70%','0 0,100% 30%,40% 100%','20% 0,100% 50%,0 100%'][i%3]}"></b>`}).join('')},
  erudite:()=>Array.from({length:5},(_,i)=>`<b style="--d:${(.55+i*.22).toFixed(2)}s"></b>`).join('')+Array.from({length:14},()=>`<u style="--dx:${rnd(-90,90).toFixed(0)}px;--dy:${rnd(-170,-70).toFixed(0)}px;--d:${rnd(.55,.65).toFixed(2)}s"></u>`).join('')+'<em class="grid"></em>'};
 const ceremony=async(t,c,live)=>{const o=$('cer'),f=t.toLowerCase();o.style.setProperty('--c',c);o.className='';o.hidden=false;
-  o.querySelector('.cer-fx').innerHTML=FX[f]();o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
-  void o.offsetWidth;o.className='on f-'+f;SFX.play('ceremony',f);await wait(2900);if(!live())return;o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
+  o.querySelector('.cer-fx').innerHTML='';o.querySelector('.cer-symw').innerHTML=symSvg(t,'cer-sym');o.querySelector('.cer-name').textContent=t;o.querySelector('.cer-sub').textContent=SUB[t];
+  void o.offsetWidth;o.className='on f-'+f;const stop=HT.ceremony(o.querySelector('.cer-fx'),t,c);SFX.play('ceremony',f);await wait(2900);if(!live()){stop();return}o.classList.add('out');await wait(500);o.hidden=true;o.className='';o.querySelector('.cer-fx').innerHTML=''};
 const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
@@ -1540,7 +1602,7 @@ const reveal=p=>{
 };
 $('revGo').addEventListener('click',()=>{const p=$('revGo').dataset.p,tm=TEAMOF[p],f=tm.toLowerCase(),r=$('rite'),a=$('app');
   if(matchMedia('(prefers-reduced-motion: reduce)').matches){save(p);enter.back=false;enter();return}
-  r.style.setProperty('--c',col(tm));r.hidden=false;SFX.play('rite',f);r.className='on r-'+f;
+  r.style.setProperty('--c',col(tm));r.hidden=false;SFX.play('rite',f);r.className='on';HT.rite(r,f,col(tm));
   setTimeout(()=>{save(p);enter.back=false;enter();scrollTo(0,0);a.classList.add('in-'+f);if(f==='erudite')scramble($('largeTitle'),$('largeTitle').textContent,700);setTimeout(()=>a.classList.remove('in-'+f),2400)},f==='abnegation'?560:480);
   setTimeout(()=>{r.className='';r.hidden=true},1700)});
 $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribute('aria-expanded',b.getAttribute('aria-expanded')!=='true')});
@@ -1707,12 +1769,12 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
  const ok=()=>on&&ctx&&ctx.state!=='closed';
  const thud=(t,f=90,v=.5)=>{tone(f,{t,a:.004,d:.35,v,to:f*.45});noise({t,a:.002,d:.12,v:v*.5,type:'lowpass',f:900})};
  const P={
-  tick:()=>tone(2200,{a:.002,d:.04,v:.05,to:1800}),
+  tick:()=>{tone(2637,{type:'square',a:.001,d:.018,v:.028});tone(3520,{t:.022,type:'square',a:.001,d:.012,v:.016})},
   wtick:s=>{thud(0,90+Math.random()*40,.22+s*.12);noise({a:.001,d:.07,v:.14,type:'bandpass',f:700+Math.random()*500,q:1.4});noise({t:.01,a:.001,d:.03,v:.06,type:'highpass',f:3500})},
   wind:()=>{noise({a:.5,d:.35,v:.12,type:'lowpass',f:180,to:520,q:.8});noise({a:.4,d:.3,v:.05,type:'bandpass',f:900,q:2});thud(.55,55,.35)},
   land:f=>{thud(0,80,.5);tone({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440,{t:.03,type:'triangle',a:.005,d:.9,v:.1});tone(({abnegation:392,amity:523.25,candor:466.16,erudite:587.33}[f]||440)*2,{t:.08,a:.005,d:.7,v:.05})},
-  blip:()=>{tone(1320,{a:.003,d:.08,v:.08});tone(1980,{t:.05,a:.003,d:.12,v:.05})},
-  select:()=>{tone(784,{a:.004,d:.16,v:.12,type:'triangle'});tone(1175,{t:.07,a:.004,d:.3,v:.1,type:'triangle'})},
+  blip:()=>{tone(1568,{type:'square',a:.001,d:.03,v:.03});tone(2093,{t:.045,type:'square',a:.001,d:.045,v:.026})},
+  select:()=>{[1568,2093,2637].forEach((n,i)=>tone(n,{t:i*.05,type:'square',a:.001,d:.035,v:.028}));tone(1046.5,{t:.15,a:.003,d:.25,v:.05})},
   glitch:()=>{for(let i=0;i<5;i++)tone(200+Math.random()*1800,{t:i*.035,type:'square',a:.001,d:.025,v:.035});noise({a:.002,d:.18,v:.06,type:'highpass',f:3000})},
   whoosh:(t=0,v=.18)=>noise({t,a:.25,d:.35,v,f:300,to:4200,q:.8}),
   riser:(t=0,d=1.1,v=.12)=>{noise({t,a:d*.9,d:.15,v,f:400,to:6000,q:1.5});tone(110,{t,type:'sawtooth',a:d*.9,d:.15,v:v*.4,to:440})},
@@ -1745,6 +1807,86 @@ const SFX=(()=>{let ctx=null,master=null,on=true;try{on=localStorage.getItem('ny
   async voice(b64){if(!ok())return;try{this._vb??=await ctx.decodeAudioData(Uint8Array.from(atob(b64),c=>c.charCodeAt(0)).buffer);const s=ctx.createBufferSource(),g=ctx.createGain();g.gain.value=1.1;s.buffer=this._vb;s.connect(g).connect(master);s.start()}catch(e){}},
   toggle(){on=!on;try{localStorage.setItem('nye-sound',on?'on':'off')}catch(e){}btn();if(on){unlock();P.tick()}},btn};
 })();
+/* Halftone engine: the look of the head scan everywhere else. Photos become fine silver dots with
+   faction-coloured stage light sweeping over parts of them; the ceremony and the join wipe are built from the same dots. */
+const HT=(()=>{
+ const calm=()=>matchMedia('(prefers-reduced-motion: reduce)').matches,rgb=h=>{h=(h||'#c8ccd4').trim();return[1,3,5].map(i=>parseInt(h.slice(i,i+2),16))};
+ const ALL=['#30a46c','#e5484d','#8e6cf0','#f76b15','#0091ff'],ease=v=>v<0?0:v>1?1:v*v*(3-2*v),eo=v=>1-Math.pow(1-Math.min(1,Math.max(0,v)),3);
+ /* disc stamps in quarter device pixels, so thousands of dots a frame stay cheap */
+ const ST=[];for(let r=1;r<=40;r++){const s=[],R=r/4,c=Math.ceil(R);for(let v=-c;v<=c;v++)for(let u=-c;u<=c;u++)if(u*u+v*v<=R*R+.25)s.push(u,v);ST[r]=s}
+ const surf=(cv,w,h,dmax=2)=>{const d=Math.min(devicePixelRatio||1,dmax),PW=Math.max(1,Math.round(w*d)),PH=Math.max(1,Math.round(h*d));cv.width=PW;cv.height=PH;cv.style.width=w+'px';cv.style.height=h+'px';
+  const x=cv.getContext('2d'),im=new ImageData(PW,PH);return{x,im,buf:new Uint32Array(im.data.buffer),PW,PH,d}};
+ const dot=(S,X,Y,rad,r,g,b)=>{const q=Math.round(rad*S.d*4);if(q<1)return;const st=ST[Math.min(40,q)],x0=Math.round(X*S.d),y0=Math.round(Y*S.d),c=((255<<24)|((b>255?255:b|0)<<16)|((g>255?255:g|0)<<8)|(r>255?255:r|0))>>>0,PW=S.PW,PH=S.PH,B=S.buf;
+  for(let k=0;k<st.length;k+=2){const u=x0+st[k],v=y0+st[k+1];if(u>=0&&u<PW&&v>=0&&v<PH)B[v*PW+u]=c}};
+ /* stage beams: soft bars of light hung above the frame, swinging; each picks a colour from the list it is given */
+ const beams=(n,w,h,s,cols,seed=0)=>Array.from({length:n},(_,i)=>{const ph=i*2.3+seed,a=Math.sin(s*(.3+i*.09)+ph)*.7,bx=w*(.5+Math.sin(s*(.2+i*.05)+ph*1.4)*.4),q=s*.18+i*.5+seed,ci=(Math.floor(q)+i*2)%cols.length,f=q%1;
+  return[bx,-h*.15,Math.sin(a),Math.cos(a),Math.max(w,h)*(.08+.03*i),rgb(cols[ci]),f<.2?f/.2:f>.8?(1-f)/.2:1]});
+ const light=(bs,X,Y)=>{let r=0,g=0,b=0,ws=0;for(const [bx,by,sx,cy,bw,c,fd] of bs){const d=(X-bx)*cy-(Y-by)*sx,w=Math.exp(-(d*d)/(bw*bw))*fd;if(w<.02)continue;r+=c[0]*w;g+=c[1]*w;b+=c[2]*w;ws+=w}return ws?[r/ws,g/ws,b/ws,Math.min(.8,ws)]:null};
+ /* a photo as halftone. el holds the <img>; colours() says which faction colours light it */
+ const photo=(el,{colours=()=>ALL,sp=4.2,pos=[.5,.5],beamsN=2}={})=>{const img=el&&el.querySelector('img');if(!img)return;
+  const cv=document.createElement('canvas');cv.className='ht-cv';cv.setAttribute('aria-hidden','true');el.appendChild(cv);el.classList.add('ht');
+  let S,G,raf=0,vis=true,last=0,seed=Math.random()*9;
+  const build=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h||!img.naturalWidth)return;S=surf(cv,w,h);
+   const cols=Math.ceil(w/sp)+1,rows=Math.ceil(h/(sp*.866))+1,o=document.createElement('canvas');o.width=cols;o.height=rows;const ox=o.getContext('2d',{willReadFrequently:true});
+   const ir=img.naturalWidth/img.naturalHeight,br=w/h;let sw=img.naturalWidth,sh=img.naturalHeight,sx=0,sy=0;if(ir>br){sw=sh*br;sx=(img.naturalWidth-sw)*pos[0]}else{sh=sw/br;sy=(img.naturalHeight-sh)*pos[1]}
+   ox.imageSmoothingQuality='high';ox.drawImage(img,sx,sy,sw,sh,0,0,cols,rows);const px=ox.getImageData(0,0,cols,rows).data;G=[];
+   for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const k=(j*cols+i)*4,L=Math.pow((.3*px[k]+.59*px[k+1]+.11*px[k+2])/255,1.45);if(L>.05)G.push(i*sp+(j&1?sp/2:0),j*sp*.866,L)}
+   draw(performance.now())};
+  const draw=n=>{if(!S)return;const s=n/1000,w=S.PW/S.d,h=S.PH/S.d,bs=beams(beamsN,w,h,s,colours(),seed);S.buf.fill(0);
+   for(let q=0;q<G.length;q+=3){const X=G[q],Y=G[q+1],L=G[q+2],sv=50+195*L,lt=light(bs,X,Y);let r=sv,g=sv+3,b=sv+9;
+    if(lt){const k=lt[3],m=.35+.95*L;r+=(lt[0]*m-r)*k;g+=(lt[1]*m-g)*k;b+=(lt[2]*m-b)*k}
+    dot(S,X,Y,sp*.47*Math.sqrt(L),r,g,b)}
+   S.x.putImageData(S.im,0,0)};
+  const loop=n=>{raf=0;if(!vis||document.hidden||calm())return;if(n-last>33){last=n;draw(n)}raf=requestAnimationFrame(loop)};
+  const go=()=>{if(!raf&&vis&&!calm())raf=requestAnimationFrame(loop)};
+  new IntersectionObserver(e=>{vis=e[0].isIntersecting;vis?go():(cancelAnimationFrame(raf),raf=0)}).observe(el);
+  let rt=0;new ResizeObserver(()=>{clearTimeout(rt);rt=setTimeout(build,120)}).observe(el);
+  document.addEventListener('visibilitychange',go);
+  (img.complete?Promise.resolve():new Promise(r=>img.addEventListener('load',r,{once:true}))).then(()=>{build();go()})};
+ /* an emblem drawn into dots: positions where the symbol's strokes are */
+ const emblemPts=(t,size,sp)=>{const o=document.createElement('canvas');o.width=o.height=size;const x=o.getContext('2d',{willReadFrequently:true}),k=size/120;
+  x.strokeStyle='#fff';x.lineWidth=6.5*k;x.lineCap=x.lineJoin='round';x.scale(k,k);x.beginPath();x.arc(60,60,54,0,7);x.stroke();if(SYM[t])x.stroke(new Path2D(SYM[t]));
+  const d=x.getImageData(0,0,size,size).data,P=[];for(let j=0;j*sp*.866<size;j++)for(let i=0;i*sp<size;i++){const X=Math.round(i*sp+(j&1?sp/2:0)),Y=Math.round(j*sp*.866);if(X<size&&d[(Y*size+X)*4+3]>110)P.push(X,Y)}return P};
+ /* the Choosing Ceremony: a blood drop falls, then the emblem assembles from dots in the faction's own manner */
+ const ceremony=(host,t,hex)=>{const f=t.toLowerCase(),cv=document.createElement('canvas');cv.className='ht-cer';host.appendChild(cv);
+  const w=innerWidth,h=innerHeight,S=surf(cv,w,h,2),size=Math.min(170,w*.46),sp=4.2,E=emblemPts(t,Math.round(size),sp),C=rgb(hex),cx=w/2,cy=h/2-70,ox=cx-size/2,oy=cy-size/2,N=E.length/2;
+  const D=[];for(let i=0;i<N;i++){const X=ox+E[i*2],Y=oy+E[i*2+1],R=Math.random();let x0,y0,dl;
+   if(f==='abnegation'){x0=X+(R-.5)*20;y0=-20-Math.random()*h*.6;dl=(X-ox)/size*.25+Math.random()*.15}
+   else if(f==='amity'){const a=Math.random()*6.283,r=size*.2+Math.random()*size*1.1;x0=cx+Math.cos(a)*r;y0=cy+Math.sin(a)*r;dl=Math.random()*.2}
+   else if(f==='candor'){const side=(X-cx)+(Y-cy)*.5>0?1:-1;x0=X+side*w*.55;y0=Y-side*h*.08;dl=0}
+   else{const r=Math.hypot(X-cx,Y-cy);x0=cx+(X-cx)*.15;y0=cy+(Y-cy)*.15;dl=r/size*.5}
+   D.push([X,Y,x0,y0,dl,R])}
+  const dust=Array.from({length:Math.round(w*h/900)},()=>[Math.random()*w,Math.random()*h,Math.random()]);
+  const T0=performance.now();let raf=0,shook=false;
+  const fr=n=>{const s=(n-T0)/1000;S.buf.fill(0);
+   /* the drop: one red dot falling into the centre */
+   if(s<.55){const p=eo(s/.55)**2;dot(S,cx,-30+(cy+30)*p,3.4,190,20,40)}
+   const u=Math.max(0,s-.55);
+   /* the faint dust field the dots rise out of, lit by the faction's light */
+   for(const [X,Y,R] of dust){const ring=f==='erudite'?Math.max(0,1-Math.abs(Math.hypot(X-cx,Y-cy)-u*w*.9)/30):0,lit=.08+.12*Math.sin(s*2+R*9)**2+ring*.6;
+    const k=Math.min(1,u*1.5)*(.25+ring);dot(S,X,Y,.7+ring,(150+(C[0]-150)*k)*lit*2,(155+(C[1]-155)*k)*lit*2,(165+(C[2]-165)*k)*lit*2)}
+   if(f==='candor'&&u>.05&&u<.4){const a=1-(u-.05)/.35;S.buf.fill(((255<<24)|((a*255|0)<<16)|((a*255|0)<<8)|(a*255|0))>>>0,0,S.PW*S.PH*(a>.6?1:0))}
+   for(const [X,Y,x0,y0,dl,R] of D){let p,x,y,r,g,b;
+    if(f==='abnegation'){p=Math.min(1,Math.max(0,(u-dl)/.6));const fall=p*p,bo=p>=1?0:Math.sin(p*Math.PI)*0;x=x0+(X-x0)*fall;y=y0+(Y-y0)*fall+bo;const land=p>=1?Math.min(1,(u-dl-.6)*3):0;r=150+(C[0]-150)*land;g=152+(C[1]-152)*land;b=158+(C[2]-158)*land}
+    else if(f==='amity'){p=eo((u-dl)/1.1);const sw=Math.sin(p*Math.PI)*16*(R-.5);x=x0+(X-x0)*p+sw;y=y0+(Y-y0)*p-sw*.5;const warm=Math.min(1,p*1.3);r=255+(C[0]-255)*warm;g=200+(C[1]-200)*warm;b=140+(C[2]-140)*warm}
+    else if(f==='candor'){p=u<.35?0:eo((u-.35)/.35);x=x0+(X-x0)*p;y=y0+(Y-y0)*p;const fl=u<1.1?(Math.floor(u*18+R*4)%2?255:70):null;r=fl??C[0];g=fl??C[1];b=fl??C[2]}
+    else{p=eo((u-dl)/.5);const gx=Math.round(X/14)*14,gy=Math.round(Y/14)*14,q=eo((u-dl-.45)/.4);x=x0+(gx-x0)*p+(X-gx)*q;y=y0+(gy-y0)*p+(Y-gy)*q;r=C[0]*(.6+.4*q);g=C[1]*(.6+.4*q);b=C[2]*(.6+.4*q)}
+    if(p<=0)continue;const glow=u>1.1?.85+.15*Math.sin(s*3+R*6):1;dot(S,x,y,(sp*.4)*(f==='candor'&&u<.7?1.2:1),r*glow,g*glow,b*glow)}
+   if(!shook&&u>(f==='candor'?.7:f==='abnegation'?.8:.9)){shook=true;cv.classList.add('ht-hit')}
+   S.x.putImageData(S.im,0,0);if(host.isConnected&&cv.isConnected)raf=requestAnimationFrame(fr)};
+  raf=requestAnimationFrame(fr);return()=>{cancelAnimationFrame(raf);cv.remove()}};
+ /* joining your faction: dots of your colour flood the screen in the faction's manner, the app arrives under them, then they drain away */
+ const rite=(host,f,hex)=>{host.innerHTML='';const cv=document.createElement('canvas');cv.className='ht-rite';host.appendChild(cv);
+  const w=innerWidth,h=innerHeight,S=surf(cv,w,h,2),sp=11,C=rgb(hex),cx=w/2,cy=h/2,P=[];
+  for(let j=0;j*sp*.866<h+sp;j++)for(let i=0;i*sp<w+sp;i++){const X=i*sp+(j&1?sp/2:0),Y=j*sp*.866,R=Math.random();
+   const o=f==='abnegation'?Y/h*.8+R*.12:f==='amity'?Math.hypot(X-cx,Y-cy)/Math.hypot(cx,cy)*.85+R*.1:f==='candor'?((X/w)+(Y/h))/2*.85+R*.05:(Math.floor(Y/(sp*4))*.08+R*.25)%1*.8;P.push(X,Y,o,R)}
+  const T0=performance.now(),IN=.5,OUT=.8;let raf=0;
+  const fr=n=>{const s=(n-T0)/1000;S.buf.fill(0);let any=false;
+   for(let q=0;q<P.length;q+=4){const X=P[q],Y=P[q+1],o=P[q+2],R=P[q+3],a=eo((s/IN-o)/.35),z=1-eo(((s-.62)/OUT-o)/.35),k=Math.min(a,z);if(k<=0)continue;any=true;
+    const m=R<.05?1:0,sv=210;dot(S,X,Y,sp*.72*k,m?sv:C[0]*(.55+.45*k),m?sv+4:C[1]*(.55+.45*k),m?sv+10:C[2]*(.55+.45*k))}
+   S.x.putImageData(S.im,0,0);if(any||s<.7)raf=requestAnimationFrame(fr);else cv.remove()};
+  raf=requestAnimationFrame(fr)};
+ return{photo,ceremony,rite,ALL}})();
 /* Head scan: a fine halftone of a chrome head that turns slightly as it is lit. Faction-coloured stage beams
    sweep across parts of it while most of it stays silver; scan by scan the beams take your colour until
    it settles on you. The five icons wait as shadows at the top. Dauntless sweeps with the rest but never wins. */
@@ -1830,6 +1972,8 @@ document.addEventListener('click',e=>{const t=e.target;
 const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
 addEventListener('hashchange',()=>requestAnimationFrame(pgIn));
 addEventListener('load',()=>LG.init());
+/* photos as halftone: the welcome house in every faction's light, the rest in yours */
+{const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('#welcome .wel-photo'),{pos:[.5,.34]});HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45]});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine}))}
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
