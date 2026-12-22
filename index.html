@@ -985,14 +985,6 @@ main{display:block}
 #cer .cer-name{font-size:clamp(30px,9.4vw,46px);letter-spacing:.12em;padding-left:.12em;white-space:nowrap}
 
 /* ===== Liquid Glass layer (WebGL refraction) ===== */
-.lg-layer{position:absolute!important;inset:0;padding:0!important;gap:0!important;z-index:-1;pointer-events:none;border-radius:inherit}
-.lg-layer canvas{box-shadow:none!important;border-radius:inherit!important}
-.lg{isolation:isolate;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;background:transparent!important}
-.lg:not(.wel-search){box-shadow:inset 0 .5px 0 rgba(255,255,255,.45),inset 0 0 0 .5px rgba(255,255,255,.16),0 8px 28px rgba(0,0,0,.35)!important}
-#welcome .wel-search.lg{border-radius:18px;box-shadow:inset 0 .5px 0 rgba(255,255,255,.4),inset 0 0 0 .5px rgba(255,255,255,.14)}
-#welcome .wel-search.lg #who{background-color:transparent!important;-webkit-backdrop-filter:none!important;backdrop-filter:none!important;box-shadow:none!important}
-.lg>:not(.lg-layer){position:relative}
-.tabbar.lg>:not(.lg-layer){position:relative;z-index:1}
 .app .hero #heroEye{text-shadow:0 1px 2px rgba(0,0,0,.85),0 0 12px rgba(0,0,0,.6);filter:brightness(1.25)}
 
 /* Relay explainer in the hero, replaces the stat row */
@@ -1415,6 +1407,34 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 /* the icons over the face start clear and in their own colour, then brighten and dim with the light */
 #apt .ap-icons span{opacity:.5;filter:none}
 #apt .ap-icons .sym{stroke:var(--fc)}
+/* the name search: the same glass as the tab bar */
+#welcome #who,#welcome #who:focus{background:var(--glass-sheen),var(--glass);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter)}
+#welcome #who{box-shadow:var(--glass-rim)}
+#welcome #who::-webkit-search-cancel-button{align-self:center;margin:auto 8px auto 0}
+@media(prefers-reduced-transparency:reduce){#welcome #who,#welcome #who:focus{background:var(--glass-thick);-webkit-backdrop-filter:none;backdrop-filter:none}}
+@media(prefers-contrast:more){#welcome #who{box-shadow:inset 0 0 0 1px rgba(255,255,255,.55)}}
+/* short screens and phones held sideways: the title and the name box always fit, and the quiet link sits under them */
+@media(max-height:600px){
+#welcome:has(#step1:not([hidden])) .wel-in{margin-top:calc(max(24px,100svh - 372px) - clamp(320px,var(--w-hero),720px))}
+#welcome #step1 .wel-foot{position:static;background:none}
+#welcome:has(#step1:not([hidden])) .wel-photo img{filter:brightness(.6)}}
+/* the reveal's button stays at the bottom of the screen: anything that moves its parent would unpin it, so the page only fades */
+#welcome:has(#step2:not([hidden])) .wel-in,#welcome .wel-foot-rev{animation-name:wel-fade}
+/* only the button floats; "Pick again" stays at the end of the page, so it never lies on the lists */
+#welcome:has(#step2:not([hidden])) .wel-in{padding-bottom:max(14px,env(safe-area-inset-bottom))!important}
+#welcome .wel-foot-rev{position:static!important;margin-top:auto!important;padding-top:80px!important}
+#welcome .wel-foot-rev .wel-go{position:fixed;z-index:5;left:16px;right:16px;bottom:calc(max(14px,env(safe-area-inset-bottom)) + 40px);width:auto;max-width:408px;margin-inline:auto}
+@media(max-height:700px){
+#welcome:has(#step2:not([hidden])) .wel-in{padding-bottom:calc(max(14px,env(safe-area-inset-bottom)) + 64px)!important}
+#welcome .wel-foot-rev{padding-top:16px!important}
+#welcome .wel-foot-rev .wel-go{bottom:max(14px,env(safe-area-inset-bottom))}}
+/* a full name in the welcome line still fits on one line */
+.app .hero #heroEye.full{white-space:nowrap;letter-spacing:0!important;font-size:min(12px,calc((100vw - 66px) / (var(--n) * .61)))!important}
+/* a photo that didn't load folds away */
+.app .hero .hero-ph.noph{height:64px;margin-bottom:0}.app .band.noph{height:64px}
+.app .noph::after,.app .noph .ht-cv{display:none}
+/* long names: the sound button drops to its own line instead of cutting the name off */
+.app .switch{flex-wrap:wrap;gap:8px 16px}.app .switch #sndBtn{margin-left:0}
 </style>
 
 </head>
@@ -1709,7 +1729,7 @@ const TEAMOF={};for(const [t,ps] of Object.entries(ROSTER))ps.forEach(p=>TEAMOF[
 const ALL=Object.keys(TEAMOF).sort((a,b)=>a.localeCompare(b));
 const first=p=>p.split(' ')[0];
 const andList=a=>new Intl.ListFormat('en-GB').format(a);
-const shared=p=>ALL.filter(x=>first(x)===first(p)).length>1;
+const shared=p=>ALL.filter(x=>first(x)===first(p)).length>1,callName=p=>shared(p)?p:first(p);
 const col=t=>t?HEX[TEAM[t][1]]:'#e8c26a';
 // station -> names, the same rain or shine
 const DRY=Object.fromEntries(teams.map(([t])=>[t,ASSIGN[t].a]));
@@ -1766,7 +1786,7 @@ const reveal=p=>{
   const t=TEAMOF[p],c=col(t),mates=ROSTER[t].filter(x=>x!==p),L=legs(DRY,p);
   $('step1').hidden=true;$('step2').hidden=false;
   $('step2').style.setProperty('--c',c);$('welcome').style.setProperty('--c',c);
-  const nm=shared(p)?p:first(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const nm=callName(p),calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
   $('revName').textContent='';$('revName').classList.remove('fade');$('revTeam').textContent='';$('revSym').innerHTML='';$('revRest').hidden=true;
   $('revMatesH').setAttribute('aria-expanded','false');
   const run=reveal.n=(reveal.n||0)+1,live=()=>run===reveal.n;
@@ -1800,9 +1820,13 @@ $('revMatesH').addEventListener('click',e=>{const b=e.currentTarget;b.setAttribu
 $('revBack').addEventListener('click',()=>{reveal.n=(reveal.n||0)+1;document.querySelectorAll('.rv-skip,#apt').forEach(b=>b.remove());$('sim').hidden=true;$('cer').hidden=true;$('step2').hidden=true;$('step1').hidden=false;$('confetti').innerHTML='';who.value='';listNames('');who.focus()});
 $('skip').addEventListener('click',()=>{me=null;guest=true;try{localStorage.removeItem('nye-player')}catch(e){}enter()});
 $('backIn').addEventListener('click',()=>{if(me||guest){$('welcome').hidden=true;$('app').hidden=false;$('confetti').innerHTML=''}});
-$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();finding();LG.refresh()});
+$('meBtn').addEventListener('click',()=>{$('backIn').hidden=false;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('welcome').hidden=false;$('app').hidden=true;scrollTo(0,0);who.focus();finding()});
 /* Back to the start: forget everything this app saved and load fresh, as on a first visit */
-const startOver=()=>{try{['nye-player','nye-sound'].forEach(k=>localStorage.removeItem(k))}catch(e){}history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);location.reload()};
+const startOver=()=>{try{['nye-player','nye-sound'].forEach(k=>localStorage.removeItem(k))}catch(e){}history.scrollRestoration='manual';history.replaceState(null,'',location.pathname);
+ fetch(location.pathname,{method:'HEAD',cache:'no-store',signal:AbortSignal.timeout?.(3000)}).then(()=>location.reload(),()=>{
+  /* no connection, so a reload would land on the browser's error page: reset in place */
+  me=null;guest=false;onlyMine=false;if($('sndBtn').getAttribute('aria-pressed')==='false')SFX.toggle();try{localStorage.removeItem('nye-sound')}catch(e){}
+  enter();$('backIn').hidden=true;$('step2').hidden=true;$('step1').hidden=false;who.value='';listNames('');$('app').hidden=true;$('welcome').hidden=false;finding();scrollTo(0,0)})};
 $('switchBtn').addEventListener('click',startOver);
 
 // ---- Highlight helpers ----
@@ -1817,10 +1841,11 @@ const crew=(plan,n,p)=>`<dl class="crew">${teams.map(([x,c])=>{const w=plan[x][n
 const renderOverview=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
   $('mineSec').hidden=!me;
   $('suitBox').hidden=!legs(DRY,me).includes(12);
-  if(!me){$('heroEye').textContent='The Race';$('heroLine').textContent='Four factions. One relay race. One winner';$('heroSub').textContent='You’re looking around as a guest. Find your name to see your team, your stations and who you’re up against';
+  if(!me){$('heroEye').textContent='The Race';$('heroEye').classList.remove('full');$('heroLine').textContent='Four factions. One relay race. One winner';$('heroSub').textContent='You’re looking around as a guest. Find your name to see your team, your stations and who you’re up against';
    $('mapKey').innerHTML='Find your name to light up yours';light($('mapSvg'),[],c);
    $('routeList').innerHTML=zones.map(z=>`<li><h3>${esc(z)}</h3><div>${S.filter(s=>s[4]===z).map(s=>`<a href="#s${s[0]}">${burn(s[0])}<b>${esc(s[1])}</b></a>`).join('')}</div></li>`).join('');return}
-  $('heroEye').textContent=`Welcome, ${first(me)} · ${t} initiate`;
+  $('heroEye').textContent=`Welcome, ${callName(me)} · ${t} initiate`;
+  $('heroEye').classList.toggle('full',shared(me));$('heroEye').style.setProperty('--n',$('heroEye').textContent.length);
   $('heroLine').textContent=`${t} is counting on you`;
   $('heroSub').textContent='';
   $('myList').innerHTML=L.map(n=>{const s=S[n-1];return `<li><a href="#s${n}" class="myst">${burn(n)}<span><b>${esc(s[1])}${ico(n)}</b><small>${esc(ONE[n]||'')}</small></span></a></li>`}).join('');
@@ -1883,26 +1908,12 @@ addEventListener('popstate',()=>{if(me||guest){$('welcome').hidden=true;$('app')
 const enter=()=>{const t=TEAMOF[me];
   document.documentElement.style.setProperty('--me',col(t));
   $('meBtn').innerHTML=me?`<i class="sw" style="--c:${col(t)}"></i><span>${esc(me)}</span>`:'<span>Find your name</span>';
-  $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${first(me)}? Back to the start`:'Find your name';
+  $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${callName(me)}? Back to the start`:'Find your name';
   $('heroSym').innerHTML=t?symSvg(t,'hero-sym'):'';document.documentElement.dataset.f=t?t.toLowerCase():'';
   shownTeam=null;renderOverview();renderTeams();renderStations();renderRain();
   $('welcome').hidden=true;$('app').hidden=false;open(location.hash);
 };
 whoList.hidden=true;
-/* Liquid Glass (dashersw/liquid-glass-js): real WebGL refraction of the page behind the search field, back button, player pill and tab bar.
-   The plain CSS glass stays until a shape's WebGL is ready, and stays for good where WebGL or html2canvas is missing. */
-window.glassControls={edgeIntensity:.022,rimIntensity:.07,baseIntensity:.012,edgeDistance:.16,rimDistance:.9,baseDistance:.1,cornerBoost:.02,rippleEffect:.08,blurRadius:6};
-const LG={items:[],
- ok(){return !!(window.Container&&window.html2canvas)&&!matchMedia('(prefers-reduced-transparency: reduce)').matches&&!!document.createElement('canvas').getContext('webgl')},
- add(el,type,tint=.16){if(!el||el.dataset.lg)return;el.dataset.lg=type;if(getComputedStyle(el).position==='static')el.style.position='relative';
-  const c=new Container({type,borderRadius:parseFloat(getComputedStyle(el).borderTopLeftRadius)||18,tintOpacity:tint});c.element.classList.add('lg-layer');el.prepend(c.element);c.host=el;this.items.push(c);
-  const t0=Date.now(),wait=()=>{if(c.webglInitialized){el.classList.add('lg');c.render&&c.render()}else if(Date.now()-t0<15000)setTimeout(wait,120)};wait()},
- refresh(){clearTimeout(this.t);if(!this.items.length)return;this.t=setTimeout(()=>{if($('welcome').hidden)return;const v=this.v=(this.v||0)+1;
-  html2canvas(document.body,{scale:1,useCORS:true,allowTaint:true,backgroundColor:null,logging:false,ignoreElements:e=>e.hasAttribute&&(e.hasAttribute('data-lg')||['cer','sim','rite'].includes(e.id)||e.classList.contains('glass-container'))})
-  .then(s=>{if(v!==this.v)return;Container.pageSnapshot=s;this.items.forEach(c=>{const r=c.gl_refs,g=r.gl;if(!g)return;c.updateSizeFromDOM();g.bindTexture(g.TEXTURE_2D,r.texture);g.texImage2D(g.TEXTURE_2D,0,g.RGBA,g.RGBA,g.UNSIGNED_BYTE,s);g.uniform2f(r.textureSizeLoc,s.width,s.height);g.uniform1f(r.pageHeightLoc,document.documentElement.scrollHeight);g.uniform1f(r.viewportHeightLoc,innerHeight);requestAnimationFrame(()=>c.render&&c.render())})}).catch(()=>this.items.forEach(c=>{c.host.classList.remove('lg');c.element.style.display='none'}))},350)},
- init(){if(!this.ok()||$('welcome').hidden)return;this.add(document.querySelector('#welcome .wel-search'),'pill',.14);this.add($('backIn'),'circle',.16);
-  addEventListener('resize',()=>{this.items.forEach(c=>c.updateSizeFromDOM());this.refresh()})}};
-
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
 const ONE={1:'A shot of coffee, then a shot of Fireball',2:'Each of you eats 6 saltines, fast',3:'Solve a long division problem together, as many tries as you need',4:'Each of you eats a whole Magnum, fast',5:'Eat a whole watermelon, drink a beer each from the halves',6:'Take turns doing a shot out of each other’s belly button',7:'Each find a hidden Smirnoff Ice, chug them together',8:'Dunk a Rich Tea for 5 seconds, eat it whole',9:'One clean drive off the roof. Miss and you rotate out',10:'Rock paper scissors race to finish a Happy Meal',11:'Three rounds of flip cup',12:'Dive for a beer, then drink it off your partner’s chest',13:'Eight of you form the shape and sing the anthem',14:'Roll a cigarette, then smoke the whole thing',15:'Break the frozen shirt, put it on your partner, give the final signal'};
 const tip=(()=>{let el,cur;
@@ -2019,7 +2030,7 @@ const HT=(()=>{
   return[bx,-h*.15,Math.sin(a),Math.cos(a),Math.max(w,h)*(.08+.03*i),rgb(cols[ci]),f<.2?f/.2:f>.8?(1-f)/.2:1]});
  const light=(bs,X,Y)=>{let r=0,g=0,b=0,ws=0;for(const [bx,by,sx,cy,bw,c,fd] of bs){const d=(X-bx)*cy-(Y-by)*sx,w=Math.exp(-(d*d)/(bw*bw))*fd;if(w<.02)continue;r+=c[0]*w;g+=c[1]*w;b+=c[2]*w;ws+=w}return ws?[r/ws,g/ws,b/ws,Math.min(.8,ws)]:null};
  /* a photo as halftone. el holds the <img>; colours() says which faction colours light it */
- const photo=(el,{colours=()=>ALL,sp=4.2,pos=[.5,.5],beamsN=2,still=false}={})=>{const img=el&&el.querySelector('img');if(!img)return;
+ const photo=(el,{colours=()=>ALL,sp=4.2,pos=[.5,.5],beamsN=2,still=false}={})=>{const img=el&&el.querySelector('img');if(!img)return;const gone=()=>el.classList.add('noph');if(img.complete&&img.currentSrc&&!img.naturalWidth)gone();img.addEventListener('error',gone);img.addEventListener('load',()=>el.classList.remove('noph'));
   const cv=document.createElement('canvas');cv.className='ht-cv';cv.setAttribute('aria-hidden','true');el.appendChild(cv);el.classList.add('ht');
   let S,G,raf=0,vis=true,last=0,seed=Math.random()*9;
   const build=()=>{const w=el.clientWidth,h=el.clientHeight;if(!w||!h||!img.naturalWidth)return;S=surf(cv,w,h);
@@ -2094,28 +2105,31 @@ const aptitude=(t,live,nm)=>new Promise(async res=>{
  box.innerHTML=`<div class="ap-icons">${APT.map(f=>`<span data-f="${f}" style="--fc:${fc(f)}">${symSvg(f)}</span>`).join('')}</div><canvas class="ap-cv"></canvas><p class="ap-st">Scanning ${esc(nm)}</p>`;
  document.body.appendChild(box);
  const ics=[...box.querySelectorAll('.ap-icons span')],st=box.querySelector('.ap-st'),cv=box.querySelector('.ap-cv'),x=cv.getContext('2d');
- let raf=0,snd=null;const bye=()=>{cancelAnimationFrame(raf);snd&&snd.stop();snd=null;box.remove();res()};
+ let raf=0,snd=null,fit;const bye=()=>{removeEventListener('resize',fit);cancelAnimationFrame(raf);snd&&snd.stop();snd=null;box.remove();res()};
  const img=new Image();img.src=HEAD;try{await img.decode()}catch(e){}
  if(!live())return bye();
- /* fit the head between the icons and the caption */
+ /* disc stamps per size, so drawing thousands of dots each frame stays cheap */
+ const stamps=[];
+ /* fit the head between the icons and the caption, again if the phone is turned */
+ let W,H,dpr,PW,PH,SP,dots,img32,buf,cx,cy;fit=()=>{if(!box.isConnected)return removeEventListener('resize',fit);
  const g=box.getBoundingClientRect(),cs=getComputedStyle(box),room=g.height-box.querySelector('.ap-icons').offsetHeight-st.offsetHeight-24-parseFloat(cs.paddingTop)-parseFloat(cs.paddingBottom);
- const AR=318/260,W=Math.floor(Math.min(g.width-32,440,room/AR)),H=Math.floor(W*AR),dpr=Math.min(devicePixelRatio||1,3),PW=Math.round(W*dpr),PH=Math.round(H*dpr);
+ const AR=318/260;W=Math.max(1,Math.floor(Math.min(g.width-32,440,room/AR)));H=Math.floor(W*AR);dpr=Math.min(devicePixelRatio||1,3);PW=Math.round(W*dpr);PH=Math.round(H*dpr);cx=W/2;cy=H/2;
  cv.width=PW;cv.height=PH;cv.style.width=W+'px';cv.style.height=H+'px';
  /* fine halftone on an offset grid; brightness doubles as height, so its slope gives each dot a surface normal */
- const SP=W<360?3.5:3.9,cols=Math.floor(W/SP),rows=Math.floor(H/(SP*.866)),o=document.createElement('canvas');o.width=cols;o.height=rows;
+ SP=W<360?3.5:3.9;const cols=Math.floor(W/SP),rows=Math.floor(H/(SP*.866)),o=document.createElement('canvas');o.width=cols;o.height=rows;
  const ox=o.getContext('2d',{willReadFrequently:true});ox.imageSmoothingQuality='high';ox.drawImage(img,0,0,cols,rows);const px=ox.getImageData(0,0,cols,rows).data;
  const Lg=new Float32Array(cols*rows);for(let q=0;q<cols*rows;q++){const r=px[q*4],gg=px[q*4+1],b=px[q*4+2];Lg[q]=Math.min(1,Math.max(0,((.3*r+.59*gg+.11*b)/255*1.7-.16)/.84))}
  const Hm=new Float32Array(cols*rows),at=(i,j)=>Lg[Math.min(rows-1,Math.max(0,j))*cols+Math.min(cols-1,Math.max(0,i))];
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){let a=0;for(let v=-2;v<=2;v++)for(let u=-2;u<=2;u++)a+=at(i+u,j+v);Hm[j*cols+i]=a/25}
- const hm=(i,j)=>Hm[Math.min(rows-1,Math.max(0,j))*cols+Math.min(cols-1,Math.max(0,i))],dots=[];
+ const hm=(i,j)=>Hm[Math.min(rows-1,Math.max(0,j))*cols+Math.min(cols-1,Math.max(0,i))];dots=[];
  for(let j=0;j<rows;j++)for(let i=0;i<cols;i++){const L=Lg[j*cols+i];if(L<.06)continue;const nx=(hm(i+1,j)-hm(i-1,j))*4,ny=(hm(i,j+1)-hm(i,j-1))*4,il=1/Math.hypot(nx,ny,1);
   dots.push([i*SP+SP/2+(j&1?SP/2:0),j*SP*.866+SP/2,L,hm(i,j),-nx*il,-ny*il,il])}
- /* disc stamps per size, so drawing thousands of dots each frame stays cheap */
- const img32=new ImageData(PW,PH),buf=new Uint32Array(img32.data.buffer),stamps=[];
+ img32=new ImageData(PW,PH);buf=new Uint32Array(img32.data.buffer)};
+ fit();addEventListener('resize',fit);
  for(let r=1;r<=12;r++){const s=[];const R=r/4;for(let v=-Math.ceil(R);v<=Math.ceil(R);v++)for(let u=-Math.ceil(R);u<=Math.ceil(R);u++)if(u*u+v*v<=R*R+.25)s.push(u,v);stamps[r]=s}
  /* stage beams: one soft bar of light per icon, side by side, so every colour is always on the face; about two lead at a time */
  const PZ=[Math.random()*6.28,Math.random()*6.28],SL=APT.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
- const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=7100,cx=W/2,cy=H/2;let won=false,pass=-1,said=0;
+ const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=7100;let won=false,pass=-1,said=0;
  const say=s=>{st.textContent=s;st.classList.remove('ap-sw');void st.offsetWidth;st.classList.add('ap-sw')};
  snd=SFX.scan&&SFX.scan();
  const frame=n=>{if(!live()||!box.isConnected)return bye();
@@ -2167,14 +2181,12 @@ document.addEventListener('click',e=>{const t=e.target;
 /* Page entrance with overlapping follow-through, re-run on every tab change */
 const pgIn=()=>{if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;const p=document.querySelector('.app .page:not([hidden])');if(!p)return;p.classList.remove('pg-in');void p.offsetWidth;p.classList.add('pg-in')};
 
-addEventListener('load',()=>{LG.init();$('aerial').loading='eager'});
+addEventListener('load',()=>{$('aerial').loading='eager'});
 /* photos as halftone: the house on the home screen stays a colour photo; the rest in your light */
 {const mine=()=>me&&TEAMOF[me]?[col(TEAMOF[me]),'#dfe3ea']:HT.ALL;HT.photo(document.querySelector('.app .hero-ph'),{colours:mine,pos:[.5,.45],still:true});document.querySelectorAll('.app .band').forEach(b=>HT.photo(b,{colours:mine,still:true}))}
 if(me){enter.back=true;enter()}else{$('welcome').hidden=false;$('app').hidden=true}
 
 }
 </script>
-<script src="lib/html2canvas.min.js" defer></script>
-<script src="lib/liquid-glass.js" defer></script>
 </body>
 </html>
