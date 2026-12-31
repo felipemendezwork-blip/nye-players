@@ -1518,8 +1518,8 @@ svg.step .leg{opacity:.1}svg.step .leg.on{opacity:1}
     <div class="ph"><h2>Questions</h2></div>
     <details><summary>When do I need to be ready?</summary><p>At your first station before the start. After that, follow the baton to your next one</p></details>
     <details><summary>How do I find my station?</summary><p>Your stations glow in your team colour on the map. Tap any marker for the rules and who you’re up against</p></details>
-    <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station, a bathing suit too</p></details>
-    <details><summary>How does a faction win?</summary><p>It’s a race. The first faction to finish the Shatter the Shirt Finale and signal the win takes it all. There is no second place</p></details>
+    <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station or the finale, a bathing suit too</p></details>
+    <details><summary>How does a faction win?</summary><p>It’s a race. In the Shatter the Shirt Finale, whoever is wearing the frozen shirt jumps in the pool. The first faction in takes it all. There is no second place</p></details>
   </section>
 </div>
 
@@ -1565,7 +1565,7 @@ const S=[
 [12,"Beer Dive & Boob Luge",2,"Indoor pool","Pool","Bathing suits on. One partner dives into the deep end to find your team's can of beer, brings it out, and drinks it off the other partner's chest as they pour it down.","Always a same-gender pair, close friends. Pour by the shallow end, then straight in. Lifeguard on deck, no diving, strong swimmers only.",1,"int"],
 [13,"The Royal Formation",8,"Outside, by the hot tub","Finish","Eight people form the shape (two per ball, four for the shaft), then sing the entire British national anthem together.","Staffed by the first 8 teammates done with their legs. Film it from a balcony.",0,"group"],
 [14,"Greenhouse",2,"Outside, by the hot tub","Finish","Each pair rolls a cigarette to the judge's standard, then smokes the entire cigarette. Once it's finished, move on.","Tobacco only. Smokers only, outside. Herbal blend for anyone who wants in without nicotine.",0,""],
-[15,"Shatter the Shirt Finale",2,"Outside, by the hot tub","Finish","Break apart the frozen T-shirt and put it on your partner. Then complete the final signal to end the game.","Win signal still to pick. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
+[15,"Shatter the Shirt Finale",2,"Outside, by the hot tub","Finish","Break apart the frozen T-shirt and put it on your partner. Then whoever is wearing the shirt jumps in the pool. The first faction in the pool wins.","The pool jump is the win signal: judge and lifeguard at the pool. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
 ];
 const zones=["House","Back to the house","Pool","Finish"];
 const teams=[["Abnegation","green",14],["Amity","red",16],["Candor","purple",15],["Erudite","blue",16]];
@@ -1856,7 +1856,7 @@ const enter=()=>{const t=TEAMOF[me];
 };
 whoList.hidden=true;
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
-const ONE={1:'A shot of coffee, then a shot of Fireball',2:'Each of you eats 6 saltines, fast',3:'Dunk a Rich Tea for 5 seconds, eat it whole',4:'Each of you eats a whole Magnum, fast',5:'Eat a whole watermelon, drink a beer each from the halves',6:'Take turns doing a shot out of each other’s belly button',7:'Each find a hidden Smirnoff Ice, chug them together',8:'Solve a long division problem together, as many tries as you need',9:'One clean drive off the lawn. Miss and you rotate out',10:'Rock paper scissors race to finish a Happy Meal',11:'Three rounds of flip cup',12:'Dive for a beer, then drink it off your partner’s chest',13:'Eight of you form the shape and sing the anthem',14:'Roll a cigarette, then smoke the whole thing',15:'Break the frozen shirt, put it on your partner, give the final signal'};
+const ONE={1:'A shot of coffee, then a shot of Fireball',2:'Each of you eats 6 saltines, fast',3:'Dunk a Rich Tea for 5 seconds, eat it whole',4:'Each of you eats a whole Magnum, fast',5:'Eat a whole watermelon, drink a beer each from the halves',6:'Take turns doing a shot out of each other’s belly button',7:'Each find a hidden Smirnoff Ice, chug them together',8:'Solve a long division problem together, as many tries as you need',9:'One clean drive off the lawn. Miss and you rotate out',10:'Rock paper scissors race to finish a Happy Meal',11:'Three rounds of flip cup',12:'Dive for a beer, then drink it off your partner’s chest',13:'Eight of you form the shape and sing the anthem',14:'Roll a cigarette, then smoke the whole thing',15:'Break the frozen shirt, put it on your partner, who then jumps in the pool'};
 const tip=(()=>{let el,cur;
  const hide=()=>{if(el){el.hidden=true;cur=null}};
  const show=mk=>{const wrap=mk.closest('.mapwrap');if(!wrap)return;
