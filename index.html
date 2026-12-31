@@ -120,12 +120,12 @@ nav a[aria-current]{color:var(--ink);border-bottom-color:var(--ink)}
 .asg>li.over,.people.over{background:var(--raised)}
 .people small,.who small{color:var(--ink-3)}.legs{display:flex;gap:4px}
 .mapwrap{background:#0b0b0c;padding:8px}
-#mapSvg,#rainSvg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;font-family:var(--font)}
-#mapSvg,#rainSvg{stroke:none;text-anchor:middle;stroke-linejoin:round;stroke-linecap:round;max-width:550px}
-#mapSvg,#rainSvg{border-radius:4px;font-family:Georgia,serif}
-#mapSvg text,#rainSvg text{fill:#f7e8c6;font-size:13px;font-weight:600;paint-order:stroke;stroke:#0c271ea0;stroke-width:2px}
-#mapSvg .num,#rainSvg .num{font-size:9px;font-family:system-ui;fill:#11241d;stroke:none;font-weight:700}
-#mapSvg .mk:is(:hover,:focus-visible),#rainSvg .mk:is(:hover,:focus-visible) circle:nth-of-type(2){stroke:#fff7cd;stroke-width:3px}
+#mapSvg{display:block;width:100%;max-width:640px;margin:0 auto;height:auto;font-family:var(--font)}
+#mapSvg{stroke:none;text-anchor:middle;stroke-linejoin:round;stroke-linecap:round;max-width:550px}
+#mapSvg{border-radius:4px;font-family:Georgia,serif}
+#mapSvg text{fill:#f7e8c6;font-size:13px;font-weight:600;paint-order:stroke;stroke:#0c271ea0;stroke-width:2px}
+#mapSvg .num{font-size:9px;font-family:system-ui;fill:#11241d;stroke:none;font-weight:700}
+#mapSvg .mk:is(:hover,:focus-visible){stroke:#fff7cd;stroke-width:3px}
 
 .filters{display:flex;gap:8px;flex-wrap:wrap;padding:8px 0}
 .f{display:flex;align-items:center;gap:8px;min-height:44px;padding:0 12px;border:1px solid var(--line);border-radius:8px;background:var(--raised);font-weight:500;color:var(--k,var(--ink));transition:background-color .15s var(--ease)}
@@ -231,7 +231,7 @@ footer a{color:var(--ink)}
 .myst b{font-weight:500;font-size:16px;display:block}.myst small{display:block;color:var(--ink-2);font-size:14px}.myst .vs{color:var(--ink-3);margin-top:2px}
 .myst .burn,.mine-list .burn{background:var(--me);color:#111}
 .mapkey{display:flex;align-items:center;gap:6px}
-#mapSvg .mk.dim,#rainSvg .mk.dim{opacity:1}
+#mapSvg .mk.dim{opacity:1}
 .rules li{display:grid;grid-template-columns:32px 1fr;gap:4px;padding:12px;border-top:1px solid var(--line)}.rules li:first-child{border-top:0}
 .rules b{font-weight:500;display:block}.rules p{color:var(--ink-2)}
 .rules .n{font-family:Georgia,serif;font-size:20px;color:#f3cf7a;line-height:1.2}
@@ -257,7 +257,6 @@ footer a{color:var(--ink)}
 .pl a{align-items:center}
 .flag{color:color-mix(in srgb,var(--c) 70%,#fff)!important}
 @media(prefers-reduced-motion:reduce){*{animation:none!important}}
-.rainme{padding:12px;display:grid;gap:8px}.rainme .trade{color:#f3cf7a}
 /* restyle: Literata + Figtree (taste-skill deal), venue photographs, hover and press layer */
 body{font-family:var(--font)}
 .big,.reveal .tm,.hero h2,.top h1,.rules .n{font-family:"Literata",Georgia,serif;font-weight:500;letter-spacing:-.015em}
@@ -322,7 +321,7 @@ body{font:17px/1.47 var(--font);letter-spacing:-.022em}
 .top h1{font-size:19px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .mechip{border:0;border-radius:999px;background:var(--glass);-webkit-backdrop-filter:blur(20px) saturate(1.6);backdrop-filter:blur(20px) saturate(1.6);box-shadow:var(--glass-rim);font-size:15px;min-height:44px;padding:0 16px}
 /* floating tab bar */
-.tabbar{position:fixed;top:auto;height:auto;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;width:min(440px,calc(100% - 24px));margin:0;padding:6px;gap:0;display:grid;grid-template-columns:repeat(4,1fr);border:0;border-radius:999px;overflow:visible;
+.tabbar{position:fixed;top:auto;height:auto;left:50%;bottom:max(12px,env(safe-area-inset-bottom));transform:translateX(-50%);z-index:7;width:min(440px,calc(100% - 24px));margin:0;padding:6px;gap:0;display:grid;grid-template-columns:repeat(3,1fr);border:0;border-radius:999px;overflow:visible;
  background:var(--glass);-webkit-backdrop-filter:blur(28px) saturate(1.7);backdrop-filter:blur(28px) saturate(1.7);box-shadow:var(--glass-rim),var(--glass-shadow)}
 .tabbar a{flex-direction:column;justify-content:center;gap:2px;min-height:52px;padding:0 4px;border:0;margin:0;border-radius:999px;font-size:11px;font-weight:600;letter-spacing:0;color:var(--ink-2);transition:background-color .25s var(--ease),color .25s var(--ease)}
 .tabbar svg{width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
@@ -429,15 +428,14 @@ main{display:block}
 /* ---- floating tab bar: 62px Liquid Glass capsule, 20px side insets, sliding selection pill ---- */
 .tabbar{position:fixed;z-index:30;left:0;right:0;top:auto;bottom:var(--tab-bottom);transform:none;
  width:min(440px,calc(100% - 40px));height:var(--tab-h);margin:0 auto;padding:4px;gap:0;
- display:grid;grid-template-columns:repeat(4,1fr);overflow:visible;border:0;border-radius:999px;
+ display:grid;grid-template-columns:repeat(3,1fr);overflow:visible;border:0;border-radius:999px;
  background:var(--glass-sheen),var(--glass);-webkit-backdrop-filter:var(--glass-filter);backdrop-filter:var(--glass-filter);
  box-shadow:var(--glass-rim),var(--glass-shadow)}
-.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/4);border-radius:999px;
+.tabbar::before{content:"";position:absolute;top:4px;bottom:4px;left:4px;width:calc((100% - 8px)/3);border-radius:999px;
  background:rgba(255,255,255,.12);box-shadow:inset 0 .5px 0 rgba(255,255,255,.12);
  transition:transform var(--dur) var(--ease);pointer-events:none}
 .tabbar:has(a:nth-child(2)[aria-current])::before{transform:translateX(100%)}
 .tabbar:has(a:nth-child(3)[aria-current])::before{transform:translateX(200%)}
-.tabbar:has(a:nth-child(4)[aria-current])::before{transform:translateX(300%)}
 .tabbar a{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
  min-width:44px;min-height:0;height:100%;margin:0;padding:0 2px;border:0;border-radius:999px;background:none;text-decoration:none;
  font:600 10px/12px var(--font);letter-spacing:.12px;color:var(--label-2);
@@ -497,7 +495,7 @@ main{display:block}
 .app .pane>:not(.ph){background:var(--bg-2)}
 .app .pane>.ph+*{border-top-left-radius:26px;border-top-right-radius:26px}
 .app .pane>:last-child{border-bottom-left-radius:26px;border-bottom-right-radius:26px}
-.app .pane>ol,.app .pane>.mapwrap,.app .pane>.rainme,.app .faq details{overflow:hidden}
+.app .pane>ol,.app .pane>.mapwrap,.app .faq details{overflow:hidden}
 
 /* section header: Title 2 title, Subheadline subtitle, outside the card */
 .app .ph{display:flex;flex-wrap:wrap;align-items:center;column-gap:8px;row-gap:2px;min-height:0;padding:0 0 10px;background:none;border:0}
@@ -568,7 +566,7 @@ main{display:block}
 .app .myst small{display:block;margin-top:1px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label-2)}
 .app .myst .vs{margin-top:2px;font-size:13px;line-height:18px;letter-spacing:-.08px;color:var(--label-2)}
 
-/* ---------- route lists (#routeList, #rainList) ---------- */
+/* ---------- route lists (#routeList) ---------- */
 .app .route>li{display:block;padding:0}
 .app .route h3{padding:14px 16px 4px;font:600 13px/18px var(--font);letter-spacing:-.08px;color:var(--label-2)}
 .app .route>li:first-child h3{padding-top:12px}
@@ -628,17 +626,6 @@ main{display:block}
 
 /* ---------- maps (SVGs untouched, container only) ---------- */
 .app .mapwrap{padding:0;background:var(--bg-2)}
-
-/* ---------- Rainy day ---------- */
-.app .intro{padding:4px 0 0}
-.app .intro p{max-width:34em;font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label-2);text-wrap:pretty}
-.app .rainme{display:grid;gap:12px;padding:14px 16px 16px}
-.app .rainme p{font:400 17px/22px var(--font);letter-spacing:-.43px;color:var(--label)}
-.app .rainme p:only-child{color:var(--label-2)}
-.app .rainme b{font-weight:600}
-.app .rainme .trade{padding:10px 12px;border-radius:14px;font:400 15px/20px var(--font);letter-spacing:-.23px;color:var(--label);background:color-mix(in srgb,var(--me) 16%,var(--bg-3))}
-.app #rainNotes b{display:block;font:600 17px/22px var(--font);letter-spacing:-.43px}
-.app #rainNotes .meta{margin:2px 0 0}
 
 /* ===== Welcome, name search and team reveal: iOS 26 onboarding (Apple Invites style), dark only =====
    Append at the end of the app's <style>. Every selector is scoped to #welcome. */
@@ -1300,10 +1287,6 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .app .faq p{padding:0 16px 16px;line-height:24px}
 .app .rows>li{min-height:48px;padding:12px 16px}
 .app .route>li,.app #myList>li{padding:0;min-height:0}
-.app #rainNotes b{line-height:24px}
-.app #rainNotes .meta{margin:0;line-height:24px}
-.app .rainme{padding:16px;gap:8px}
-.app .rainme p{line-height:24px}
 /* stations */
 .app .st{grid-template-columns:32px minmax(0,1fr);column-gap:8px;padding:16px}
 .app .st h3{line-height:24px}
@@ -1332,9 +1315,9 @@ body::before{content:"";position:fixed;inset:0;z-index:-2;pointer-events:none;
 .steps button:disabled{opacity:.3}
 @media (max-width:359px){.steps{padding:8px 4px;gap:4px}.steps span{font-size:13px}}
 svg.step .leg{opacity:.1}svg.step .leg.on{opacity:1}
-#mapSvg.step .mk:not(.on),#rainSvg.step .mk:not(.on){opacity:.3}
+#mapSvg.step .mk:not(.on){opacity:.3}
 .app .mapwrap{container-type:inline-size}
-#mapSvg,#rainSvg{height:round(nearest,calc(min(100cqw,550px) * var(--vh,1.225)),8px)}
+#mapSvg{height:round(nearest,calc(min(100cqw,550px) * var(--vh,1.225)),8px)}
 /* join your faction */
 #welcome .wel-card{gap:8px;padding:24px 16px}
 #welcome .wel-note{padding:8px 16px 0;line-height:24px}
@@ -1498,7 +1481,7 @@ svg.step .leg{opacity:.1}svg.step .leg.on{opacity:1}
 <div class="app" id="app" hidden>
 <header class="top" id="top"><p class="top-t" id="inlineTitle" aria-hidden="true">The Games</p><button class="mechip" id="meBtn" type="button" aria-label="Switch player" hidden></button></header>
 <h1 class="lt" id="largeTitle">The Games</h1>
-<nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a><a href="#rain"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 16a5 5 0 1 1 1.6-9.7A6 6 0 0 1 19.5 9 3.5 3.5 0 0 1 18 16H7ZM9 19l-1 2M13 19l-1 2M17 19l-1 2"/></svg><span>Rainy day</span></a></nav>
+<nav class="tabbar" aria-label="Pages"><a href="#overview" aria-current="page"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 3.5 2 3.5H5"/></svg><span>The Games</span></a><a href="#stations"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.8 12 21 12 21ZM12 12a2.5 2.5 0 1 0 0-5 2.5 2.5 0 0 0 0 5Z"/></svg><span>Stations</span></a><a href="#teams"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 11a3 3 0 1 0 0-6 3 3 0 0 0 0 6ZM3 20c0-3.3 2.7-6 6-6s6 2.7 6 6M16 11a3 3 0 1 0 0-6M21 20c0-2.8-1.9-5.1-4.5-5.8"/></svg><span>Factions</span></a></nav>
 <main>
 <div class="page" id="overview">
   <a class="suit" id="suitBox" href="#s12" hidden><span aria-hidden="true">⚠️</span><b>Warning, you have been specially selected. Go grab your bathing suit</b></a>
@@ -1535,7 +1518,6 @@ svg.step .leg{opacity:.1}svg.step .leg.on{opacity:1}
     <div class="ph"><h2>Questions</h2></div>
     <details><summary>When do I need to be ready?</summary><p>At your first station before the start. After that, follow the baton to your next one</p></details>
     <details><summary>How do I find my station?</summary><p>Your stations glow in your team colour on the map. Tap any marker for the rules and who you’re up against</p></details>
-    <details><summary>What if it rains?</summary><p>The whole relay moves into the house and basement, in a new order. You keep the same stations, even if that puts two of yours back to back. Check the Rainy day tab for the order</p></details>
     <details><summary>What should I bring?</summary><p>Shoes you can run in and a warm layer. If you’re on the pool station, a bathing suit too</p></details>
     <details><summary>How does a faction win?</summary><p>It’s a race. The first faction to finish the Shatter the Shirt Finale and signal the win takes it all. There is no second place</p></details>
   </section>
@@ -1552,14 +1534,6 @@ svg.step .leg{opacity:.1}svg.step .leg.on{opacity:1}
   <div id="list"></div>
 </div>
 
-<div class="page" id="rain">
-  <div class="intro"><p>If it rains, the relay moves into the house and basement in a new order. Only Longest Drive and the Shatter the Shirt Finale stay outside</p></div>
-  <div class="band"><img src="disco.jpg" alt="The vaulted basement disco lit up with coloured lights" loading="lazy"><span>The disco is waiting downstairs</span></div>
-  <section class="pane"><div class="ph"><h2>Your rainy day</h2></div><div class="rainme" id="rainMine"></div></section>
-  <section class="pane"><div class="ph"><h2>Rainy-day map</h2><span>Numbers are the rainy running order</span></div><div class="mapwrap"><svg id="rainSvg" role="group" aria-label="Rainy-day course with your stations highlighted"></svg></div></section>
-  <section class="pane"><div class="ph"><h2>Rainy-day course</h2><span>In the order the baton runs</span></div><ol class="rows route" id="rainList"></ol></section>
-  <section class="pane"><div class="ph"><h2>What changes indoors</h2></div><ol class="rows" id="rainNotes"></ol></section>
-</div>
 </main>
 <div class="switch"><button type="button" id="switchBtn">Back to the start · pick a different name</button><button type="button" id="sndBtn" aria-pressed="true">Sound on</button></div>
 <footer>Happy New Year from the organisers. See you on the terrace</footer>
@@ -1605,14 +1579,7 @@ const burn=t=>`<span class="burn">${esc(t)}</span>`;
 const ico=n=>`<svg class="sico" viewBox="0 0 24 24" aria-hidden="true"><path d="${stops[n-1][3]}"/></svg>`;
 const ppl=n=>n+(n===1?' person':' people');
 const ROSTER={"Abnegation": ["Nico Hughes", "Ariadne Xenopoulos", "Ava Spotts", "Grace Sipp", "Malachi", "Noam", "Rorke Kuttel", "Maggie Krassner", "Charlie Broadbent", "Lizzy Rueppel", "Sean Ervine", "Trenton Bricken", "Henry Pearson", "Aubrey Warley", "Ruhi Kamdar"], "Amity": ["Ayomide Soleye", "Charles Bacha", "Chloe Ventura", "Harrison Burke", "Emma Frati", "India Wilcox", "Khefri Wilcox", "Mehar Makker", "Nate Jones", "Nicolas Machado", "Sabrina Salgado", "Shaina Zafar", "Sienna Santer", "Arianna Shooshani", "Anastasia Ahani", "Amenti"], "Candor": ["Felipe Mendez", "Ali Soufraki", "Alina", "Cassandra Galli", "Diego", "Ed Bracey", "John Pohmer", "Kristen Lewis", "Will Sheng", "Nafsika", "Chloe Azar", "George Liatis", "Kelsey Zeng", "Sophie Broadbent", "Dariush"], "Erudite": ["Alexander Bricken", "Bella Dunbar", "Cay O’Connor", "Emily Lennon", "Josh Siegel", "Maya Bluthenthal", "Zoe Metalios", "Palmer Nix", "Devan Jeffery", "Tomasz Wislicki", "Ben Rifkin", "Michael Cantor", "Noor", "Cate Delafield", "Juan Borges", "Michael Rubin"]};
-const ASSIGN={"Abnegation": {"a": {"1": ["Ava Spotts"], "2": ["Sean Ervine", "Trenton Bricken"], "3": ["Maggie Krassner", "Grace Sipp"], "4": ["Henry Pearson", "Lizzy Rueppel"], "5": ["Malachi", "Trenton Bricken"], "6": ["Ariadne Xenopoulos", "Ava Spotts"], "7": ["Aubrey Warley", "Henry Pearson"], "8": ["Rorke Kuttel", "Charlie Broadbent"], "9": ["Ruhi Kamdar"], "10": ["Nico Hughes"], "11": ["Rorke Kuttel", "Malachi", "Noam"], "12": ["Charlie Broadbent", "Sean Ervine"], "13": ["Ava Spotts", "Ruhi Kamdar", "Henry Pearson", "Grace Sipp", "Aubrey Warley", "Trenton Bricken", "Maggie Krassner", "Noam"], "14": ["Ariadne Xenopoulos", "Malachi"], "15": ["Lizzy Rueppel", "Nico Hughes"]}, "legs": {"Nico Hughes": [10, 15], "Ariadne Xenopoulos": [6, 14], "Ava Spotts": [1, 6, 13], "Grace Sipp": [3, 13], "Malachi": [5, 11, 14], "Noam": [11, 13], "Rorke Kuttel": [8, 11], "Maggie Krassner": [3, 13], "Charlie Broadbent": [8, 12], "Lizzy Rueppel": [4, 15], "Sean Ervine": [2, 12], "Trenton Bricken": [2, 5, 13], "Henry Pearson": [4, 7, 13], "Aubrey Warley": [7, 13], "Ruhi Kamdar": [9, 13]}}, "Amity": {"a": {"1": ["Emma Frati"], "2": ["Ayomide Soleye", "Amenti"], "3": ["Shaina Zafar", "Anastasia Ahani"], "4": ["Nate Jones", "Khefri Wilcox"], "5": ["Nicolas Machado", "Chloe Ventura"], "6": ["Sabrina Salgado", "Nate Jones"], "7": ["Ayomide Soleye", "Emma Frati"], "8": ["Arianna Shooshani", "India Wilcox"], "9": ["Mehar Makker"], "10": ["Harrison Burke"], "11": ["Sienna Santer", "Charles Bacha", "Khefri Wilcox"], "12": ["Chloe Ventura", "Sabrina Salgado"], "13": ["Mehar Makker", "Shaina Zafar", "Khefri Wilcox", "Arianna Shooshani", "Amenti", "Nate Jones", "India Wilcox", "Anastasia Ahani"], "14": ["Charles Bacha", "Nicolas Machado"], "15": ["Harrison Burke", "Sienna Santer"]}, "legs": {"Ayomide Soleye": [2, 7], "Charles Bacha": [11, 14], "Chloe Ventura": [5, 12], "Harrison Burke": [10, 15], "Emma Frati": [1, 7], "India Wilcox": [8, 13], "Khefri Wilcox": [4, 11, 13], "Mehar Makker": [9, 13], "Nate Jones": [4, 6, 13], "Nicolas Machado": [5, 14], "Sabrina Salgado": [6, 12], "Shaina Zafar": [3, 13], "Sienna Santer": [11, 15], "Arianna Shooshani": [8, 13], "Anastasia Ahani": [3, 13], "Amenti": [2, 13]}}, "Candor": {"a": {"1": ["Kelsey Zeng"], "2": ["George Liatis", "Will Sheng"], "3": ["Alina", "Sophie Broadbent"], "4": ["Dariush", "Ali Soufraki"], "5": ["Felipe Mendez", "Ed Bracey"], "6": ["Cassandra Galli", "Nafsika"], "7": ["John Pohmer", "Felipe Mendez"], "8": ["Chloe Azar", "Nafsika"], "9": ["Kristen Lewis"], "10": ["Diego"], "11": ["Ed Bracey", "Cassandra Galli", "John Pohmer"], "12": ["Ali Soufraki", "George Liatis"], "13": ["Cassandra Galli", "Ed Bracey", "Chloe Azar", "Kristen Lewis", "Sophie Broadbent", "Kelsey Zeng", "Nafsika", "Alina"], "14": ["Dariush", "Will Sheng"], "15": ["Diego", "Kelsey Zeng"]}, "legs": {"Felipe Mendez": [5, 7], "Ali Soufraki": [4, 12], "Alina": [3, 13], "Cassandra Galli": [6, 11, 13], "Diego": [10, 15], "Ed Bracey": [5, 11, 13], "John Pohmer": [7, 11], "Kristen Lewis": [9, 13], "Will Sheng": [2, 14], "Nafsika": [6, 8, 13], "Chloe Azar": [8, 13], "George Liatis": [2, 12], "Kelsey Zeng": [1, 13, 15], "Sophie Broadbent": [3, 13], "Dariush": [4, 14]}}, "Erudite": {"a": {"1": ["Bella Dunbar"], "2": ["Palmer Nix", "Devan Jeffery"], "3": ["Michael Rubin", "Noor"], "4": ["Palmer Nix", "Cay O’Connor"], "5": ["Michael Cantor", "Maya Bluthenthal"], "6": ["Zoe Metalios", "Alexander Bricken"], "7": ["Emily Lennon", "Ben Rifkin"], "8": ["Zoe Metalios", "Cate Delafield"], "9": ["Devan Jeffery"], "10": ["Michael Cantor"], "11": ["Devan Jeffery", "Josh Siegel", "Juan Borges"], "12": ["Tomasz Wislicki", "Michael Rubin"], "13": ["Emily Lennon", "Ben Rifkin", "Cate Delafield", "Josh Siegel", "Cay O’Connor", "Palmer Nix", "Noor", "Juan Borges"], "14": ["Tomasz Wislicki", "Maya Bluthenthal"], "15": ["Alexander Bricken", "Bella Dunbar"]}, "legs": {"Alexander Bricken": [6, 15], "Bella Dunbar": [1, 15], "Cay O’Connor": [4, 13], "Emily Lennon": [7, 13], "Josh Siegel": [11, 13], "Maya Bluthenthal": [5, 14], "Zoe Metalios": [6, 8], "Palmer Nix": [2, 4, 13], "Devan Jeffery": [2, 9, 11], "Tomasz Wislicki": [12, 14], "Ben Rifkin": [7, 13], "Michael Cantor": [5, 10], "Noor": [3, 13], "Cate Delafield": [8, 13], "Juan Borges": [11, 13], "Michael Rubin": [3, 12]}}};
-const RAIN=[[1,"Ground floor","Terrace start line",""],[2,"Ground floor","Kitchen",""],[3,"Ground floor","Kitchen",""],
-[7,"Ground floor","Snooker Room","Already indoors: no change"],[8,"Ground floor","Sitting Room",""],
-[9,"Outside","Back left lawn","Stays on the back left lawn, in front of the croquet, rain or not"],
-[4,"Ground floor","Ballroom","Already indoors: no change"],[5,"Ground floor","Ballroom","Already indoors: towels down and the bowl on a table"],[6,"Basement","Basement Disco","Moved down from the Sitting Room"],
-[10,"Ground floor","North Hall","Already indoors: no change"],[11,"Ground floor","North Hall","Already indoors: no change"],
-[13,"Ground floor","Ballroom","Moved in from outside the pool"],[14,"Ground floor","Ballroom, terrace","Rolled in the Ballroom, smoked on the terrace, under cover"],
-[12,"Ground floor","Indoor pool","Stays at the pool, always second to last"],[15,"Outside","Front lawn","Stays outside, on the front lawn inside the drive loop, always last"]];
+const ASSIGN={"Abnegation": {"a": {"1": ["Charlie Broadbent"], "2": ["Sean Ervine", "Trenton Bricken"], "3": ["Maggie Krassner", "Ariadne Xenopoulos"], "4": ["Rorke Kuttel", "Lizzy Rueppel"], "5": ["Malachi", "Trenton Bricken"], "6": ["Grace Sipp", "Sean Ervine"], "7": ["Aubrey Warley", "Henry Pearson"], "8": ["Ava Spotts", "Charlie Broadbent"], "9": ["Ruhi Kamdar"], "10": ["Nico Hughes"], "11": ["Rorke Kuttel", "Malachi", "Noam"], "12": ["Charlie Broadbent", "Sean Ervine"], "13": ["Ava Spotts", "Ruhi Kamdar", "Henry Pearson", "Grace Sipp", "Aubrey Warley", "Trenton Bricken", "Maggie Krassner", "Noam"], "14": ["Ariadne Xenopoulos", "Malachi"], "15": ["Lizzy Rueppel", "Nico Hughes"]}, "legs": {"Nico Hughes": [10, 15], "Ariadne Xenopoulos": [3, 14], "Ava Spotts": [8, 13], "Grace Sipp": [6, 13], "Malachi": [5, 11, 14], "Noam": [11, 13], "Rorke Kuttel": [4, 11], "Maggie Krassner": [3, 13], "Charlie Broadbent": [1, 8, 12], "Lizzy Rueppel": [4, 15], "Sean Ervine": [2, 6, 12], "Trenton Bricken": [2, 5, 13], "Henry Pearson": [7, 13], "Aubrey Warley": [7, 13], "Ruhi Kamdar": [9, 13]}}, "Amity": {"a": {"1": ["Emma Frati"], "2": ["Ayomide Soleye", "Amenti"], "3": ["Shaina Zafar", "Anastasia Ahani"], "4": ["Nate Jones", "Khefri Wilcox"], "5": ["Nicolas Machado", "Chloe Ventura"], "6": ["Sabrina Salgado", "Nate Jones"], "7": ["Ayomide Soleye", "Emma Frati"], "8": ["Arianna Shooshani", "India Wilcox"], "9": ["Mehar Makker"], "10": ["Harrison Burke"], "11": ["Sienna Santer", "Charles Bacha", "Khefri Wilcox"], "12": ["Chloe Ventura", "Sabrina Salgado"], "13": ["Mehar Makker", "Shaina Zafar", "Khefri Wilcox", "Arianna Shooshani", "Amenti", "Nate Jones", "India Wilcox", "Anastasia Ahani"], "14": ["Charles Bacha", "Nicolas Machado"], "15": ["Harrison Burke", "Sienna Santer"]}, "legs": {"Ayomide Soleye": [2, 7], "Charles Bacha": [11, 14], "Chloe Ventura": [5, 12], "Harrison Burke": [10, 15], "Emma Frati": [1, 7], "India Wilcox": [8, 13], "Khefri Wilcox": [4, 11, 13], "Mehar Makker": [9, 13], "Nate Jones": [4, 6, 13], "Nicolas Machado": [5, 14], "Sabrina Salgado": [6, 12], "Shaina Zafar": [3, 13], "Sienna Santer": [11, 15], "Arianna Shooshani": [8, 13], "Anastasia Ahani": [3, 13], "Amenti": [2, 13]}}, "Candor": {"a": {"1": ["Kelsey Zeng"], "2": ["George Liatis", "Will Sheng"], "3": ["Alina", "Sophie Broadbent"], "4": ["Dariush", "Ali Soufraki"], "5": ["Felipe Mendez", "Ed Bracey"], "6": ["Cassandra Galli", "Nafsika"], "7": ["John Pohmer", "Felipe Mendez"], "8": ["Chloe Azar", "Nafsika"], "9": ["Kristen Lewis"], "10": ["Diego"], "11": ["Ed Bracey", "Cassandra Galli", "John Pohmer"], "12": ["Ali Soufraki", "George Liatis"], "13": ["Cassandra Galli", "Ed Bracey", "Chloe Azar", "Kristen Lewis", "Sophie Broadbent", "Kelsey Zeng", "Nafsika", "Alina"], "14": ["Dariush", "Will Sheng"], "15": ["Diego", "Kelsey Zeng"]}, "legs": {"Felipe Mendez": [5, 7], "Ali Soufraki": [4, 12], "Alina": [3, 13], "Cassandra Galli": [6, 11, 13], "Diego": [10, 15], "Ed Bracey": [5, 11, 13], "John Pohmer": [7, 11], "Kristen Lewis": [9, 13], "Will Sheng": [2, 14], "Nafsika": [6, 8, 13], "Chloe Azar": [8, 13], "George Liatis": [2, 12], "Kelsey Zeng": [1, 13, 15], "Sophie Broadbent": [3, 13], "Dariush": [4, 14]}}, "Erudite": {"a": {"1": ["Bella Dunbar"], "2": ["Palmer Nix", "Devan Jeffery"], "3": ["Michael Rubin", "Noor"], "4": ["Palmer Nix", "Cay O’Connor"], "5": ["Michael Cantor", "Maya Bluthenthal"], "6": ["Zoe Metalios", "Alexander Bricken"], "7": ["Emily Lennon", "Ben Rifkin"], "8": ["Zoe Metalios", "Cate Delafield"], "9": ["Devan Jeffery"], "10": ["Michael Cantor"], "11": ["Devan Jeffery", "Josh Siegel", "Juan Borges"], "12": ["Tomasz Wislicki", "Michael Rubin"], "13": ["Emily Lennon", "Ben Rifkin", "Cate Delafield", "Josh Siegel", "Cay O’Connor", "Palmer Nix", "Noor", "Juan Borges"], "14": ["Tomasz Wislicki", "Maya Bluthenthal"], "15": ["Alexander Bricken", "Bella Dunbar"]}, "legs": {"Alexander Bricken": [6, 15], "Bella Dunbar": [1, 15], "Cay O’Connor": [4, 13], "Emily Lennon": [7, 13], "Josh Siegel": [11, 13], "Maya Bluthenthal": [5, 14], "Zoe Metalios": [6, 8], "Palmer Nix": [2, 4, 13], "Devan Jeffery": [2, 9, 11], "Tomasz Wislicki": [12, 14], "Ben Rifkin": [7, 13], "Michael Cantor": [5, 10], "Noor": [3, 13], "Cate Delafield": [8, 13], "Juan Borges": [11, 13], "Michael Rubin": [3, 12]}}};
 const stops=[
  [239,185,'Fireball','M12 2C14 9 5 8 5 15a7 7 0 0 0 14 0q0-4-3-7l-1 4Q16 6 12 2ZM10 21q-3-4 2-7 5 5 2 7'],
  [239,320,'Saltines','M4 4h16v16H4ZM8 8h.1M16 8h.1M12 12h.1M8 16h.1M16 16h.1'],
@@ -1659,7 +1626,6 @@ const marker=(i,[x,y],k=i+1)=>`<a class="mk" href="#s${S[i][0]}" aria-label="Sta
 const line=p=>{let d=`M${p[0]}`;for(let i=1;i<p.length-1;i++){const [a,b,c]=[p[i-1],p[i],p[i+1]],t=(q,r=9)=>{const l=Math.hypot(q[0]-b[0],q[1]-b[1]),k=Math.min(r,l/2)/l;return [b[0]+(q[0]-b[0])*k,b[1]+(q[1]-b[1])*k]};d+=`L${t(a)}Q${b} ${t(c)}`}return d+`L${p.at(-1)}`};
 const big=(x,y,t,s='')=>label(x,y,t,'text-anchor:start;font-size:13px;'+s);
 const area=(x,y,w,h,f,sh=.6)=>`<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="${f}"/><rect x="${x}" y="${y}" width="${w}" height="${h}" rx="3" fill="#120c06" opacity="${sh}"/>`;
-const STAIRS=(x,y)=>`<g transform="translate(${x} ${y})"><rect x="-8" y="-8" width="16" height="16" rx="3" fill="#efe3c2" stroke="#1a110a" stroke-width="1.5"/><path d="M-5 4h3.5v-3.5h3.5v-3.5h3.5" stroke="#3a2718" stroke-width="1.8" fill="none"/></g>`;
 const small=(x,y,t)=>`<text transform="translate(${x} ${y}) rotate(-90)" style="font-size:9px;stroke-width:1.6px">${t}</text>`;
 const PLAN=`<rect width="400" height="540" fill="#4f7d36"/>
 <rect width="400" height="72" fill="#5a8a3f"/><rect width="400" height="72" fill="url(#mown)"/>
@@ -1692,7 +1658,7 @@ ${label(292,470,'Front drive')}${label(366,440,'Church →','font-size:11px')}${
 // o.stops: [station, x, y, room] in running order. o.legs[i]: the lines from stop i to stop i+1, end points included.
 const course=(svg,o)=>{
  svg.setAttribute('viewBox',`0 0 400 ${o.h}`);svg.setAttribute('preserveAspectRatio','none');svg.style.setProperty('--vh',o.h/400);
- svg.innerHTML=o.back+o.legs.map(ls=>`<g class="leg">${ls.map(p=>`<path d="${line(p)}" fill="none" stroke="#120a04" stroke-width="6.5"/><path class="rt" d="${line(p)}" fill="none" stroke="#ffd672" stroke-width="3.5"/>`).join('')}</g>`).join('')+(o.top||'')+o.stops.map(([n,x,y],i)=>marker(n-1,[x,y],i+1)).join('');
+ svg.innerHTML=o.back+o.legs.map(ls=>`<g class="leg">${ls.map(p=>`<path d="${line(p)}" fill="none" stroke="#120a04" stroke-width="6.5"/><path class="rt" d="${line(p)}" fill="none" stroke="#ffd672" stroke-width="3.5"/>`).join('')}</g>`).join('')+o.stops.map(([n,x,y],i)=>marker(n-1,[x,y],i+1)).join('');
  // one arrow on each straight stretch, as near its middle as it can sit clear of markers and other legs
  const sg=o.legs.map(ls=>ls.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b]))),off=([x,y],[a,b])=>Math.hypot(x-Math.max(Math.min(a[0],b[0]),Math.min(x,Math.max(a[0],b[0]))),y-Math.max(Math.min(a[1],b[1]),Math.min(y,Math.max(a[1],b[1]))));
  svg.querySelectorAll('.leg').forEach((g,k)=>sg[k].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L];let best;
@@ -1708,11 +1674,6 @@ const course=(svg,o)=>{
 course($('mapSvg'),{h:540,back:PLAN,stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[4,264,268,'Ballroom'],[5,297,268,'Ballroom'],[6,346,208,'Sitting Room'],[7,378,208,'Snooker Room'],[8,346,268,'Sitting Room'],[9,104,51,'Back lawn'],[10,312,334,'North Hall'],[11,250,334,'North Hall'],[12,80,470,'Pool'],[13,25,470,'Hot tub patio'],[14,25,425,'Hot tub patio'],[15,25,380,'Hot tub patio']],
  legs:[[[[246,126],[246,290],[122,290]]],[[[122,290],[122,244]]],[[[122,244],[264,244],[264,268]]],[[[264,268],[297,268]]],[[[297,268],[297,208],[346,208]]],[[[346,208],[378,208]]],[[[378,208],[378,268],[346,268]]],
   [[[340,268],[340,236],[280,236],[280,58],[104,58]]],[[[104,45],[315,45],[315,334]]],[[[312,334],[250,334]]],[[[250,334],[204,334],[204,470],[80,470]]],[[[80,470],[25,470]]],[[[25,470],[25,425]]],[[[25,425],[25,380]]]]});
-course($('rainSvg'),{h:636,back:PLAN+`<rect y="540" width="400" height="96" fill="#17120e"/>${area(228,552,164,72,'#3b2a57',.2)}${area(16,576,64,48,'#1f4a35',.3)}${big(16,566,'Basement')}${big(236,570,'Disco')}${label(48,604,'Casino','font-size:11px')}`,top:STAIRS(204,212)+STAIRS(150,598),
- stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[7,378,208,'Snooker Room'],[8,346,268,'Sitting Room'],[9,104,51,'Back lawn'],[4,264,268,'Ballroom'],[5,297,268,'Ballroom'],[6,330,598,'Disco'],[10,250,334,'North Hall'],[11,316,334,'North Hall'],[13,312,176,'Ballroom'],[14,264,176,'Ballroom'],[12,80,458,'Pool'],[15,204,458,'Front lawn']],
- legs:[[[[246,126],[246,290],[122,290]]],[[[122,290],[122,244]]],[[[122,244],[372,244],[372,208]]],[[[384,208],[384,268],[346,268]]],[[[346,268],[346,232],[228,232],[228,58],[104,58]]],[[[104,45],[287,45],[287,222],[264,222],[264,268]]],[[[264,268],[297,268]]],
-  [[[300,268],[300,212],[204,212]],[[150,591],[330,591]]],[[[330,605],[150,605]],[[204,212],[204,334],[250,334]]],[[[250,334],[316,334]]],[[[316,334],[316,176]]],[[[312,176],[264,176]]],[[[264,176],[264,92],[73,92],[73,458]]],[[[80,458],[204,458]]]]});
-
 // ---- Player app ----
 const HEX={green:'#30a46c',red:'#e5484d',purple:'#8e6cf0',blue:'#0091ff'};
 const TEAM=Object.fromEntries(teams.map(t=>[t[0],t]));
@@ -1722,12 +1683,9 @@ const first=p=>p.split(' ')[0];
 const andList=a=>new Intl.ListFormat('en-GB').format(a);
 const shared=p=>ALL.filter(x=>first(x)===first(p)).length>1,callName=p=>shared(p)?p:first(p);
 const col=t=>t?HEX[TEAM[t][1]]:'#e8c26a';
-// station -> names, the same rain or shine
+// station -> names
 const DRY=Object.fromEntries(teams.map(([t])=>[t,ASSIGN[t].a]));
-const ORDER=RAIN.map(r=>r[0]);
 const legs=(plan,p)=>{const t=TEAMOF[p];if(!t)return[];return S.map(s=>s[0]).filter(n=>(plan[t][n]||[]).includes(p))};
-const rainLegs=p=>legs(DRY,p).sort((a,b)=>ORDER.indexOf(a)-ORDER.indexOf(b));
-const room=n=>RAIN.find(r=>r[0]===n);
 
 let me=null,guest=false;try{me=localStorage.getItem('nye-player')}catch(e){}
 if(!TEAMOF[me])me=null;
@@ -1864,14 +1822,6 @@ const renderStations=()=>{const t=TEAMOF[me],c=col(t),L=legs(DRY,me);
 };
 $('stFilter').addEventListener('click',e=>{const b=e.target.closest('.f');if(b){onlyMine=b.dataset.m==='1';renderStations()}});
 
-// ---- Rainy day ----
-const renderRain=()=>{const t=TEAMOF[me],c=col(t),L=me?rainLegs(me):[];
-  light($('rainSvg'),L,c);
-  $('rainList').innerHTML=RAIN.map((r,i)=>[...r,i+1]).reduce((a,r)=>(a.length&&a[a.length-1][0]===r[1]?a[a.length-1][1].push(r):a.push([r[1],[r]]),a),[]).map(([f,rs])=>`<li><h3>${esc(f)}</h3><div>${rs.map(([n,,rm,,k])=>`<a href="#s${n}" class="${L.includes(n)?'on':''}" style="--c:${c}">${burn(k)}<b>${esc(S[n-1][1])}</b>${L.includes(n)?'<span class="you">You</span>':`<span class="rm">${esc(rm)}</span>`}</a>`).join('')}</div></li>`).join('');
-  $('rainMine').innerHTML=!me?'<p>Find your name to see where you’ll be if it rains</p>':`<p><b>Your rainy stations:</b> ${L.map(n=>`${esc(S[n-1][1])} (${esc(room(n)[2])})`).join(', ')}</p>`;
-  $('rainNotes').innerHTML=RAIN.filter(r=>r[3]).map(([n,,,cm])=>`<li><b>${esc(S[n-1][1])}</b><p class="meta">${esc(cm)}</p></li>`).join('');
-};
-
 // ---- Routing ----
 const pages=[...document.querySelectorAll('.page')];
 const open=hash=>{
@@ -1901,7 +1851,7 @@ const enter=()=>{const t=TEAMOF[me];
   $('meBtn').innerHTML=me?`<i class="sw" style="--c:${col(t)}"></i><span>${esc(me)}</span>`:'<span>Find your name</span>';
   $('meBtn').setAttribute('aria-label',me?'Switch player':'Find your name');$('switchBtn').textContent=me?`Not ${callName(me)}? Back to the start`:'Find your name';
   $('heroSym').innerHTML=t?symSvg(t,'hero-sym'):'';document.documentElement.dataset.f=t?t.toLowerCase():'';
-  shownTeam=null;renderOverview();renderTeams();renderStations();renderRain();
+  shownTeam=null;renderOverview();renderTeams();renderStations();
   $('welcome').hidden=true;$('app').hidden=false;open(location.hash);
 };
 whoList.hidden=true;
@@ -2120,7 +2070,7 @@ const aptitude=(t,live,nm)=>new Promise(async res=>{
  for(let r=1;r<=12;r++){const s=[];const R=r/4;for(let v=-Math.ceil(R);v<=Math.ceil(R);v++)for(let u=-Math.ceil(R);u<=Math.ceil(R);u++)if(u*u+v*v<=R*R+.25)s.push(u,v);stamps[r]=s}
  /* stage beams: one soft bar of light per icon, side by side, so every colour is always on the face; about two lead at a time */
  const PZ=[Math.random()*6.28,Math.random()*6.28],SL=APT.map((_,i)=>[Math.random(),i]).sort((a,b)=>a[0]-b[0]).map(v=>v[1]);
- const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=7100;let won=false,pass=-1,said=0;
+ const ease=v=>v<0?0:v>1?1:v*v*(3-2*v),T0=performance.now(),DUR=5100;let won=false,pass=-1,said=0;
  const say=s=>{st.textContent=s;st.classList.remove('ap-sw');void st.offsetWidth;st.classList.add('ap-sw')};
  snd=SFX.scan&&SFX.scan();
  const frame=n=>{if(!live()||!box.isConnected)return bye();
