@@ -1673,30 +1673,30 @@ const PLAN=`<rect width="400" height="540" fill="#4f7d36"/>
 ${[[270,512,12],[322,424,13],[156,520,10]].map(([x,y,r])=>tree(x,y,r)).join('')}
 <rect y="72" width="400" height="80" fill="url(#flag)" stroke="#8d7756"/><rect y="72" width="400" height="80" fill="#120c06" opacity=".35"/>
 <g filter="url(#lift)"><rect x="101" y="152" width="295" height="234" fill="#26180d"/><rect x="191" y="380" width="26" height="22" fill="#26180d"/><rect x="4" y="386" width="138" height="122" fill="#26180d"/><path d="M232 154q46 -30 92 0" fill="#26180d" stroke="#26180d" stroke-width="7"/></g>
-${area(105,160,70,60,'url(#plank)',.42)}${area(105,226,54,96,'#c9c2b4',.55)}${area(105,328,54,50,'#9c9184',.55)}
-${area(163,220,12,24,'#8a6f52',.4)}${area(179,160,33,74,'url(#dark)')}${area(163,240,49,72,'#8a6f52',.4)}${area(163,318,27,60,'#9c9184',.55)}${area(196,306,16,92,'#8a6f52',.4)}
+${area(105,160,82,60,'url(#plank)',.42)}${area(105,226,54,96,'#c9c2b4',.55)}${area(105,328,54,50,'#9c9184',.55)}
+${area(163,220,20,24,'#8a6f52',.4)}${area(191,160,21,68,'url(#dark)')}${area(163,234,49,72,'#8a6f52',.4)}${area(163,312,27,66,'#9c9184',.55)}${area(196,306,16,92,'#8a6f52',.4)}
 <path d="M238 162q40 -26 80 0" fill="#8a6238"/>${area(218,160,120,134,'url(#plank)',.42)}${area(218,302,120,76,'url(#dark)',.45)}
 ${area(344,160,22,134,'url(#plank)')}${area(370,160,22,134,'#2f5d3b',.3)}<rect x="374" y="200" width="14" height="50" rx="2" fill="#3f8a55" stroke="#6b4a2a" stroke-width="1.5"/>
 ${area(344,302,22,76,'url(#dark)')}<path d="M347 312h16M347 324h16M347 336h16M347 348h16M347 360h16" stroke="#1d1108" stroke-width="1.5"/>${area(370,302,22,76,'url(#check)')}
 ${area(8,392,84,110,'#5d544a',.35)}<rect x="30" y="410" width="54" height="84" rx="3" fill="url(#water)" stroke="#e7e1d1" stroke-width="2"/><rect x="30" y="410" width="54" height="84" rx="3" fill="#06262c" opacity=".25"/><circle cx="19" cy="403" r="6" fill="url(#water)" stroke="#e7e1d1" stroke-width="1.5"/>
 ${area(98,392,40,48,'#9c9184',.55)}${area(98,444,40,58,'#9c9184',.55)}
-${[[186,134],[352,134],[380,134]].map(([x,y])=>`<use href="#tbl" x="${x-9}" y="${y-9}" width="18" height="18"/>`).join('')}
+${[[352,134],[380,134]].map(([x,y])=>`<use href="#tbl" x="${x-9}" y="${y-9}" width="18" height="18"/>`).join('')}
 <rect width="400" height="540" filter="url(#noise)" style="mix-blend-mode:multiply" opacity=".5"/>
 ${label(212,24,'Back lawn')}${label(44,54,'← Croquet','font-size:11px')}${label(52,20,'↖ To the lake','font-size:11px')}${big(342,112,'Terrace','font-size:12px')}
-${big(118,206,'Morning','font-size:9.5px')}${big(118,217,'Room','font-size:9.5px')}${big(109,316,'Kitchen','font-size:11px')}${label(132,356,'Old Pantry','font-size:8.5px;stroke-width:1.5px')}${label(195.5,190,'Library','font-size:9px')}${small(180,348,'Office')}
-${big(250,288,'Ballroom')}${big(240,371,'North Hall')}${small(358,227,'Sitting Room')}${small(384,276,'Snooker')}${small(358,340,'Stairs')}${small(384,340,'Cloakroom')}
+${big(125,206,'Morning','font-size:9.5px')}${big(125,217,'Room','font-size:9.5px')}${big(109,316,'Kitchen','font-size:11px')}${label(132,356,'Old Pantry','font-size:8.5px;stroke-width:1.5px')}${small(205,194,'Library')}${small(180,348,'Office')}
+${big(254,288,'Ballroom','font-size:12px')}${big(240,371,'North Hall')}${small(358,227,'Sitting Room')}${small(384,276,'Snooker')}${small(358,340,'Stairs')}${small(384,340,'Cloakroom')}
 ${big(11,264,'BBQ','font-size:12px')}${big(11,278,'lawn','font-size:12px')}${small(94,266,'BBQ')}${big(66,406,'Pool','font-size:11px')}${label(118,416,'Laundry','font-size:9px')}${label(118,482,'Gym','font-size:9px')}
 ${label(292,470,'Front drive')}${label(366,440,'Church →','font-size:11px')}${label(46,531,'Walled garden','font-size:11px')}${label(248,532,'↓ Car park','font-size:11px')}
 <g transform="translate(376 26)"><circle r="12" fill="#14241c" opacity=".7"/><path d="M0 9L4 -2H-4Z" fill="#f0cf86"/><path d="M0 -9L4 2H-4Z" fill="#f0cf86" opacity=".4"/><text y="22" style="font-size:9px">N</text></g>`;
 // o.stops: [station, x, y, room] in running order. o.legs[i]: the lines from stop i to stop i+1, end points included.
 const course=(svg,o)=>{
  svg.setAttribute('viewBox',`0 0 400 ${o.h}`);svg.setAttribute('preserveAspectRatio','none');svg.style.setProperty('--vh',o.h/400);
- svg.innerHTML=o.back+o.legs.map(ls=>`<g class="leg">${ls.map(p=>`<path d="${line(p)}" fill="none" stroke="#120a04" stroke-width="8"/><path class="rt" d="${line(p)}" fill="none" stroke="#ffd672" stroke-width="4.5"/>`).join('')}</g>`).join('')+(o.top||'')+o.stops.map(([n,x,y],i)=>marker(n-1,[x,y],i+1)).join('');
- // arrows sit on straight stretches only, clear of corners, markers and other legs
+ svg.innerHTML=o.back+o.legs.map(ls=>`<g class="leg">${ls.map(p=>`<path d="${line(p)}" fill="none" stroke="#120a04" stroke-width="6.5"/><path class="rt" d="${line(p)}" fill="none" stroke="#ffd672" stroke-width="3.5"/>`).join('')}</g>`).join('')+(o.top||'')+o.stops.map(([n,x,y],i)=>marker(n-1,[x,y],i+1)).join('');
+ // one arrow on each straight stretch, as near its middle as it can sit clear of markers and other legs
  const sg=o.legs.map(ls=>ls.flatMap(p=>p.slice(1).map((b,i)=>[p[i],b]))),off=([x,y],[a,b])=>Math.hypot(x-Math.max(Math.min(a[0],b[0]),Math.min(x,Math.max(a[0],b[0]))),y-Math.max(Math.min(a[1],b[1]),Math.min(y,Math.max(a[1],b[1]))));
- svg.querySelectorAll('.leg').forEach((g,k)=>sg[k].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L];let last=-99;
-  for(let s=14;s<=L-14;s+=2){const q=[a[0]+u[0]*s,a[1]+u[1]*s];if(s-last<48||o.stops.some(m=>Math.hypot(m[1]-q[0],m[2]-q[1])<21)||sg.some((l,n)=>n!==k&&l.some(e=>off(q,e)<11)))continue;last=s;
-   g.insertAdjacentHTML('beforeend',`<path d="M-4 -6L5 0L-4 6Z" transform="translate(${q}) rotate(${Math.atan2(u[1],u[0])*180/Math.PI})" fill="#fff6d8" stroke="#120a04" stroke-width="1.6"/>`)}}));
+ svg.querySelectorAll('.leg').forEach((g,k)=>sg[k].forEach(([a,b])=>{const L=Math.hypot(b[0]-a[0],b[1]-a[1]),u=[(b[0]-a[0])/L,(b[1]-a[1])/L];let best;
+  for(let s=14;s<=L-14;s++){const q=[a[0]+u[0]*s,a[1]+u[1]*s],m=Math.abs(s-L/2);if(best&&m>=best.m||o.stops.some(e=>Math.hypot(e[1]-q[0],e[2]-q[1])<19)||sg.some((l,n)=>n!==k&&l.some(e=>off(q,e)<9)))continue;best={m,q}}
+  if(best)g.insertAdjacentHTML('beforeend',`<path d="M-4 -6L5 0L-4 6Z" transform="translate(${best.q}) rotate(${Math.atan2(u[1],u[0])*180/Math.PI})" fill="#fff6d8" stroke="#120a04" stroke-width="1.6"/>`)}));
  const legs=svg.querySelectorAll('.leg'),mk=svg.querySelectorAll('.mk'),bar=document.createElement('div');let k=-1;
  bar.className='steps';bar.innerHTML='<button type="button" aria-label="Previous leg">‹</button><p aria-live="polite"></p><button type="button" aria-label="Next leg">›</button>';
  const [prev,next]=bar.querySelectorAll('button'),say=bar.querySelector('p');
@@ -1704,13 +1704,13 @@ const course=(svg,o)=>{
   const a=o.stops[k],b=o.stops[k+1];say.innerHTML=k<0?'<b>Whole path</b><span>Tap › to follow it leg by leg</span>':`<b>${k+1} → ${k+2}</b><span>${a[3]===b[3]?'Stay in the '+a[3]:a[3]+' to '+b[3]}</span>`};
  prev.onclick=()=>{k--;draw()};next.onclick=()=>{k=k+1<legs.length?k+1:-1;draw()};
  svg.closest('.mapwrap').after(bar);draw()};
-course($('mapSvg'),{h:540,back:PLAN,stops:[[1,252,126,'Terrace'],[2,120,252,'Kitchen'],[3,142,286,'Kitchen'],[4,300,258,'Ballroom'],[5,276,218,'Ballroom'],[6,140,126,'Terrace'],[7,140,180,'Morning Room'],[8,186,296,'Hallway'],[9,104,51,'Back lawn'],[10,304,320,'North Hall'],[11,262,340,'North Hall'],[12,60,452,'Pool'],[13,60,316,'BBQ lawn'],[14,304,184,'Ballroom'],[15,24,226,'BBQ lawn']],
- legs:[[[[252,126],[252,252],[120,252]]],[[[120,252],[120,286],[142,286]]],[[[142,286],[142,264],[300,264]]],[[[300,258],[300,218],[276,218]]],[[[276,218],[276,104],[140,104],[140,126]]],[[[140,126],[140,180]]],[[[140,180],[168.5,180],[168.5,296],[186,296]]],
-  [[[186,296],[204,296],[204,240],[228,240],[228,58],[104,58]]],[[[104,45],[328,45],[328,320],[304,320]]],[[[304,320],[304,344],[262,344]]],[[[262,340],[204,340],[204,412],[152,412],[152,452],[60,452]]],[[[60,452],[60,316]]],[[[60,316],[60,93],[298,93],[298,184]]],[[[310,184],[310,81],[24,81],[24,226]]]]});
-course($('rainSvg'),{h:636,back:PLAN+`<rect y="540" width="400" height="96" fill="#17120e"/>${area(228,552,164,72,'#3b2a57',.2)}${area(16,576,64,48,'#1f4a35',.3)}${big(16,566,'Basement')}${big(236,570,'Disco')}${label(48,604,'Casino','font-size:11px')}`,top:STAIRS(186,269)+STAIRS(150,598),
- stops:[[1,246,126,'Terrace'],[2,142,252,'Kitchen'],[3,142,288,'Kitchen'],[7,140,180,'Morning Room'],[8,186,298,'Hallway'],[9,104,51,'Back lawn'],[4,298,256,'Ballroom'],[5,266,262,'Ballroom'],[6,330,598,'Disco'],[10,240,340,'North Hall'],[11,290,340,'North Hall'],[13,296,218,'Ballroom'],[14,270,184,'Ballroom'],[12,60,452,'Pool'],[15,204,452,'Front lawn']],
- legs:[[[[246,126],[246,252],[142,252]]],[[[142,252],[142,288]]],[[[142,288],[112,288],[112,180],[140,180]]],[[[140,180],[168.5,180],[168.5,298],[186,298]]],[[[186,298],[204,298],[204,240],[224,240],[224,58],[104,58]]],[[[104,45],[328,45],[328,256],[298,256]]],[[[298,256],[266,256]]],
-  [[[266,265],[186,265]],[[150,591],[330,591]]],[[[330,605],[150,605]],[[186,275],[240,275],[240,340]]],[[[240,340],[290,340]]],[[[290,340],[318,340],[318,218],[296,218]]],[[[296,218],[270,218],[270,184]]],[[[270,184],[270,93],[60,93],[60,452]]],[[[60,452],[204,452]]]]});
+course($('mapSvg'),{h:540,back:PLAN,stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[4,268,244,'Ballroom'],[5,268,202,'Ballroom'],[6,172,126,'Terrace'],[7,172,182,'Morning Room'],[8,172,267,'Hallway'],[9,104,51,'Back lawn'],[10,322,334,'North Hall'],[11,254,334,'North Hall'],[12,60,452,'Pool'],[13,60,316,'BBQ lawn'],[14,302,190,'Ballroom'],[15,24,226,'BBQ lawn']],
+ legs:[[[[246,126],[246,290],[122,290]]],[[[122,290],[122,244]]],[[[122,244],[268,244]]],[[[268,244],[268,202]]],[[[268,202],[268,104],[172,104],[172,126]]],[[[172,126],[172,182]]],[[[172,182],[172,267]]],
+  [[[172,267],[228,267],[228,58],[104,58]]],[[[104,45],[326,45],[326,334]]],[[[322,334],[254,334]]],[[[254,334],[204,334],[204,452],[60,452]]],[[[60,452],[60,316]]],[[[60,316],[60,92],[297,92],[297,190]]],[[[308,190],[308,80],[24,80],[24,226]]]]});
+course($('rainSvg'),{h:636,back:PLAN+`<rect y="540" width="400" height="96" fill="#17120e"/>${area(228,552,164,72,'#3b2a57',.2)}${area(16,576,64,48,'#1f4a35',.3)}${big(16,566,'Basement')}${big(236,570,'Disco')}${label(48,604,'Casino','font-size:11px')}`,top:STAIRS(204,244)+STAIRS(150,598),
+ stops:[[1,246,126,'Terrace'],[2,118,290,'Kitchen'],[3,118,244,'Kitchen'],[7,118,182,'Morning Room'],[8,172,267,'Hallway'],[9,104,51,'Back lawn'],[4,294,244,'Ballroom'],[5,264,244,'Ballroom'],[6,330,598,'Disco'],[10,244,334,'North Hall'],[11,314,334,'North Hall'],[13,314,202,'Ballroom'],[14,270,202,'Ballroom'],[12,60,452,'Pool'],[15,204,452,'Front lawn']],
+ legs:[[[[246,126],[246,290],[118,290]]],[[[118,290],[118,244]]],[[[118,244],[118,182]]],[[[118,182],[172,182],[172,267]]],[[[172,267],[228,267],[228,58],[104,58]]],[[[104,45],[334,45],[334,244],[294,244]]],[[[294,244],[264,244]]],
+  [[[264,244],[204,244]],[[150,591],[330,591]]],[[[330,605],[150,605]],[[204,244],[204,334],[244,334]]],[[[244,334],[314,334]]],[[[314,334],[314,202]]],[[[314,202],[270,202]]],[[[270,202],[270,92],[60,92],[60,452]]],[[[60,452],[204,452]]]]});
 
 // ---- Player app ----
 const HEX={green:'#30a46c',red:'#e5484d',purple:'#8e6cf0',blue:'#0091ff'};
