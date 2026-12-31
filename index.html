@@ -1589,9 +1589,9 @@ const S=[
 [10,"Happy Meal Showdown",1,"House: North Hall","Back to the house","Head-to-head vs the next runner who arrives. Rock paper scissors: winner eats, loser runs to the checkpoint and back, then repeat until one of you finishes your Happy Meal. First to finish their meal moves on. Loser waits 15 seconds, then can move to the next station.","Halfway on purpose: the head-to-head pulls the field back together. First runner waits for an opponent. Checkpoint about 20m out. Needs a judge.",0,""],
 [11,"Flip Cup",3,"House: North Hall","Back to the house","Three rounds. Each player drinks and flips in turn; all three cups flipped is one round.","Cups about a third full.",1,""],
 [12,"Beer Dive & Boob Luge",2,"Indoor pool","Pool","Bathing suits on. One partner dives into the deep end to find your team's can of beer, brings it out, and drinks it off the other partner's chest as they pour it down.","Always a same-gender pair, close friends. Pour by the shallow end, then straight in. Lifeguard on deck, no diving, strong swimmers only.",1,"int"],
-[13,"The Royal Formation",8,"BBQ lawn","Finish","Eight people form the shape (two per ball, four for the shaft), then sing the entire British national anthem together.","Staffed by the first 8 teammates done with their legs. Film it from a balcony.",0,"group"],
-[14,"Greenhouse",2,"Ballroom, then the terrace","Finish","Each pair rolls a cigarette in the Ballroom to the judge's standard, then goes out to the terrace and smokes the entire cigarette. Once it's finished, move on.","Tobacco only. Smokers only, outside. Herbal blend for anyone who wants in without nicotine.",0,""],
-[15,"Shatter the Shirt Finale",2,"BBQ lawn (finish flag)","Finish","Break apart the frozen T-shirt and put it on your partner. Then complete the final signal to end the game.","Win signal still to pick. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
+[13,"The Royal Formation",8,"Outside, by the hot tub","Finish","Eight people form the shape (two per ball, four for the shaft), then sing the entire British national anthem together.","Staffed by the first 8 teammates done with their legs. Film it from a balcony.",0,"group"],
+[14,"Greenhouse",2,"Outside, by the hot tub","Finish","Each pair rolls a cigarette to the judge's standard, then smokes the entire cigarette. Once it's finished, move on.","Tobacco only. Smokers only, outside. Herbal blend for anyone who wants in without nicotine.",0,""],
+[15,"Shatter the Shirt Finale",2,"Outside, by the hot tub","Finish","Break apart the frozen T-shirt and put it on your partner. Then complete the final signal to end the game.","Win signal still to pick. Shirts frozen 24 hours ahead; dry top and towel waiting.",0,"int"]
 ];
 const zones=["House","Back to the house","Pool","Finish"];
 const teams=[["Abnegation","green",15],["Amity","red",17],["Candor","purple",16],["Erudite","blue",16]];
@@ -1611,7 +1611,7 @@ const RAIN=[[1,"Ground floor","Terrace start line",""],[2,"Ground floor","Kitche
 [9,"Outside","Back left lawn","Stays on the back left lawn, in front of the croquet, rain or not"],
 [4,"Ground floor","Ballroom","Already indoors: no change"],[5,"Ground floor","Ballroom","Already indoors: towels down and the bowl on a table"],[6,"Basement","Basement Disco","Moved down from the Sitting Room"],
 [10,"Ground floor","North Hall","Already indoors: no change"],[11,"Ground floor","North Hall","Already indoors: no change"],
-[13,"Ground floor","Ballroom","Moved in from the finish lawn"],[14,"Ground floor","Ballroom, terrace","Rolled in the Ballroom, smoked on the terrace, under cover"],
+[13,"Ground floor","Ballroom","Moved in from outside the pool"],[14,"Ground floor","Ballroom, terrace","Rolled in the Ballroom, smoked on the terrace, under cover"],
 [12,"Ground floor","Indoor pool","Stays at the pool, always second to last"],[15,"Outside","Front lawn","Stays outside, on the front lawn inside the drive loop, always last"]];
 const stops=[
  [239,185,'Fireball','M12 2C14 9 5 8 5 15a7 7 0 0 0 14 0q0-4-3-7l-1 4Q16 6 12 2ZM10 21q-3-4 2-7 5 5 2 7'],
@@ -1664,7 +1664,7 @@ const small=(x,y,t)=>`<text transform="translate(${x} ${y}) rotate(-90)" style="
 const PLAN=`<rect width="400" height="540" fill="#4f7d36"/>
 <rect width="400" height="72" fill="#5a8a3f"/><rect width="400" height="72" fill="url(#mown)"/>
 <path d="M256 34h44v38h-44z" fill="#cdb995" stroke="#8d7756"/><path d="M256 43h44M256 53h44M256 63h44" stroke="#8d7756" stroke-width="1.5"/>
-<rect x="6" y="157" width="70" height="218" rx="4" fill="#6b9c45" stroke="#2b5021" stroke-width="6"/>
+<rect x="6" y="157" width="58" height="196" rx="4" fill="#6b9c45" stroke="#2b5021" stroke-width="6"/>
 <rect x="82" y="154" width="17" height="224" fill="url(#brick)" stroke="#7d3f2c" stroke-width="1.5"/>
 <path d="M204 540V508" stroke="#a38c64" stroke-width="22"/><path d="M204 540V500" stroke="url(#gravel)" stroke-width="19"/>
 <path d="M204 408C168 408 162 444 204 508C246 444 240 408 204 408Z" fill="#6fa149" stroke="#a38c64" stroke-width="17"/><path d="M204 408C168 408 162 444 204 508C246 444 240 408 204 408Z" fill="none" stroke="url(#gravel)" stroke-width="14"/>
@@ -1672,20 +1672,21 @@ const PLAN=`<rect width="400" height="540" fill="#4f7d36"/>
 <rect x="0" y="514" width="92" height="26" fill="url(#beds)" stroke="#9a7b56" stroke-width="3"/>
 ${[[270,512,12],[322,424,13],[156,520,10]].map(([x,y,r])=>tree(x,y,r)).join('')}
 <rect y="72" width="400" height="80" fill="url(#flag)" stroke="#8d7756"/><rect y="72" width="400" height="80" fill="#120c06" opacity=".35"/>
-<g filter="url(#lift)"><rect x="101" y="152" width="295" height="234" fill="#26180d"/><rect x="191" y="380" width="26" height="22" fill="#26180d"/><rect x="4" y="386" width="138" height="122" fill="#26180d"/><path d="M228 154q44 -30 88 0" fill="#26180d" stroke="#26180d" stroke-width="7"/></g>
+<rect y="362" width="50" height="146" fill="url(#flag)" stroke="#8d7756"/><rect y="362" width="50" height="146" fill="#120c06" opacity=".35"/>
+<g filter="url(#lift)"><rect x="101" y="152" width="295" height="234" fill="#26180d"/><rect x="191" y="380" width="26" height="22" fill="#26180d"/><rect x="50" y="386" width="94" height="122" fill="#26180d"/><path d="M228 154q44 -30 88 0" fill="#26180d" stroke="#26180d" stroke-width="7"/></g>
 ${area(105,160,82,60,'url(#plank)',.42)}${area(105,226,54,96,'#c9c2b4',.55)}${area(105,328,54,50,'#9c9184',.55)}
 ${area(163,220,20,24,'#8a6f52',.4)}${area(191,160,21,46,'url(#dark)')}${area(187,212,25,30,'#8a6f52',.4)}${area(163,234,49,72,'#8a6f52',.4)}${area(163,312,27,66,'#9c9184',.55)}${area(196,306,16,92,'#8a6f52',.4)}
 <path d="M234 162q38 -26 76 0" fill="#8a6238"/>${area(218,160,108,134,'url(#plank)',.42)}${area(218,302,108,76,'url(#dark)',.45)}
 ${area(332,160,28,134,'url(#plank)')}${area(364,160,28,134,'#2f5d3b',.3)}<rect x="369" y="165" width="18" height="24" rx="2" fill="#3f8a55" stroke="#6b4a2a" stroke-width="1.5"/>
 ${area(332,302,28,76,'url(#dark)')}<path d="M336 312h20M336 324h20M336 336h20M336 348h20M336 360h20" stroke="#1d1108" stroke-width="1.5"/>${area(364,302,28,76,'url(#check)')}
-${area(8,392,84,110,'#5d544a',.35)}<rect x="30" y="410" width="54" height="84" rx="3" fill="url(#water)" stroke="#e7e1d1" stroke-width="2"/><rect x="30" y="410" width="54" height="84" rx="3" fill="#06262c" opacity=".25"/><circle cx="19" cy="403" r="6" fill="url(#water)" stroke="#e7e1d1" stroke-width="1.5"/>
-${area(98,392,40,48,'#9c9184',.55)}${area(98,444,40,58,'#9c9184',.55)}
-${[[352,134],[380,134]].map(([x,y])=>`<use href="#tbl" x="${x-9}" y="${y-9}" width="18" height="18"/>`).join('')}
+${area(54,392,52,110,'#5d544a',.35)}<rect x="60" y="412" width="40" height="76" rx="3" fill="url(#water)" stroke="#e7e1d1" stroke-width="2"/><rect x="60" y="412" width="40" height="76" rx="3" fill="#06262c" opacity=".25"/><circle cx="62" cy="401" r="6" fill="url(#water)" stroke="#e7e1d1" stroke-width="1.5"/>
+${area(110,392,30,48,'#9c9184',.55)}${area(110,444,30,58,'#9c9184',.55)}
+${[[352,134],[380,134],[11,402],[39,402],[11,447],[39,447],[11,496],[39,496]].map(([x,y])=>`<use href="#tbl" x="${x-9}" y="${y-9}" width="18" height="18"/>`).join('')}
 <rect width="400" height="540" filter="url(#noise)" style="mix-blend-mode:multiply" opacity=".5"/>
 ${label(212,24,'Back lawn')}${label(44,54,'← Croquet','font-size:11px')}${label(52,20,'↖ To the lake','font-size:11px')}${big(342,112,'Terrace','font-size:12px')}
 ${big(118,186,'Morning','font-size:9.5px')}${big(118,197,'Room','font-size:9.5px')}${big(109,316,'Kitchen','font-size:11px')}${label(132,356,'Old Pantry','font-size:8.5px;stroke-width:1.5px')}${small(205,183,'Library')}${small(180,348,'Office')}
 ${big(252,290,'Ballroom','font-size:11px')}${big(240,371,'North Hall')}${label(346,288,'Sitting','font-size:8px;stroke-width:1.5px')}${label(378,288,'Snooker','font-size:8px;stroke-width:1.5px')}${small(349,340,'Stairs')}${small(381,340,'Cloakroom')}
-${big(11,264,'BBQ','font-size:12px')}${big(11,278,'lawn','font-size:12px')}${small(94,266,'BBQ')}${big(66,406,'Pool','font-size:11px')}${label(118,416,'Laundry','font-size:9px')}${label(118,482,'Gym','font-size:9px')}
+${big(11,264,'BBQ','font-size:12px')}${big(11,278,'lawn','font-size:12px')}${small(94,266,'BBQ')}${label(80,499,'Pool','font-size:11px')}${label(91,404,'Hot tub','font-size:7px;stroke-width:1.5px')}${label(125,416,'Laundry','font-size:7.5px;stroke-width:1.5px')}${label(125,494,'Gym','font-size:9px')}
 ${label(292,470,'Front drive')}${label(366,440,'Church →','font-size:11px')}${label(46,531,'Walled garden','font-size:11px')}${label(248,532,'↓ Car park','font-size:11px')}
 <g transform="translate(376 26)"><circle r="12" fill="#14241c" opacity=".7"/><path d="M0 9L4 -2H-4Z" fill="#f0cf86"/><path d="M0 -9L4 2H-4Z" fill="#f0cf86" opacity=".4"/><text y="22" style="font-size:9px">N</text></g>`;
 // o.stops: [station, x, y, room] in running order. o.legs[i]: the lines from stop i to stop i+1, end points included.
@@ -1701,16 +1702,16 @@ const course=(svg,o)=>{
  bar.className='steps';bar.innerHTML='<button type="button" aria-label="Previous leg">‹</button><p aria-live="polite"></p><button type="button" aria-label="Next leg">›</button>';
  const [prev,next]=bar.querySelectorAll('button'),say=bar.querySelector('p');
  const draw=()=>{svg.classList.toggle('step',k>=0);legs.forEach((g,i)=>g.classList.toggle('on',i===k));mk.forEach((m,i)=>m.classList.toggle('on',i===k||i===k+1));prev.disabled=k<0;
-  const a=o.stops[k],b=o.stops[k+1];say.innerHTML=k<0?'<b>Whole path</b><span>Tap › to follow it leg by leg</span>':`<b>${k+1} → ${k+2}</b><span>${a[3]===b[3]?'Stay in the '+a[3]:a[3]+' to '+b[3]}</span>`};
+  const a=o.stops[k],b=o.stops[k+1];say.innerHTML=k<0?'<b>Whole path</b><span>Tap › to follow it leg by leg</span>':`<b>${k+1} → ${k+2}</b><span>${a[3]===b[3]?'Same place: '+a[3]:a[3]+' to '+b[3]}</span>`};
  prev.onclick=()=>{k--;draw()};next.onclick=()=>{k=k+1<legs.length?k+1:-1;draw()};
  svg.closest('.mapwrap').after(bar);draw()};
-course($('mapSvg'),{h:540,back:PLAN,stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[4,264,244,'Ballroom'],[5,264,208,'Ballroom'],[6,346,208,'Sitting Room'],[7,378,208,'Snooker Room'],[8,172,268,'Hallway'],[9,104,51,'Back lawn'],[10,312,334,'North Hall'],[11,250,334,'North Hall'],[12,60,452,'Pool'],[13,60,316,'BBQ lawn'],[14,292,176,'Ballroom'],[15,24,226,'BBQ lawn']],
+course($('mapSvg'),{h:540,back:PLAN,stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[4,264,244,'Ballroom'],[5,264,208,'Ballroom'],[6,346,208,'Sitting Room'],[7,378,208,'Snooker Room'],[8,172,268,'Hallway'],[9,104,51,'Back lawn'],[10,312,334,'North Hall'],[11,250,334,'North Hall'],[12,80,470,'Pool'],[13,25,470,'Hot tub patio'],[14,25,425,'Hot tub patio'],[15,25,380,'Hot tub patio']],
  legs:[[[[246,126],[246,290],[122,290]]],[[[122,290],[122,244]]],[[[122,244],[264,244]]],[[[264,244],[264,208]]],[[[264,208],[346,208]]],[[[346,208],[378,208]]],[[[378,208],[378,274],[172,274]]],
-  [[[172,262],[228,262],[228,58],[104,58]]],[[[104,45],[315,45],[315,334]]],[[[312,334],[250,334]]],[[[250,334],[204,334],[204,452],[60,452]]],[[[60,452],[60,316]]],[[[60,316],[60,92],[287,92],[287,176]]],[[[298,176],[298,80],[24,80],[24,226]]]]});
+  [[[172,262],[228,262],[228,58],[104,58]]],[[[104,45],[315,45],[315,334]]],[[[312,334],[250,334]]],[[[250,334],[204,334],[204,470],[80,470]]],[[[80,470],[25,470]]],[[[25,470],[25,425]]],[[[25,425],[25,380]]]]});
 course($('rainSvg'),{h:636,back:PLAN+`<rect y="540" width="400" height="96" fill="#17120e"/>${area(228,552,164,72,'#3b2a57',.2)}${area(16,576,64,48,'#1f4a35',.3)}${big(16,566,'Basement')}${big(236,570,'Disco')}${label(48,604,'Casino','font-size:11px')}`,top:STAIRS(204,218)+STAIRS(150,598),
- stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[7,378,208,'Snooker Room'],[8,172,268,'Hallway'],[9,104,51,'Back lawn'],[4,290,218,'Ballroom'],[5,262,218,'Ballroom'],[6,330,598,'Disco'],[10,250,334,'North Hall'],[11,311,334,'North Hall'],[13,311,176,'Ballroom'],[14,266,176,'Ballroom'],[12,60,452,'Pool'],[15,204,452,'Front lawn']],
+ stops:[[1,246,126,'Terrace'],[2,122,290,'Kitchen'],[3,122,244,'Kitchen'],[7,378,208,'Snooker Room'],[8,172,268,'Hallway'],[9,104,51,'Back lawn'],[4,290,218,'Ballroom'],[5,262,218,'Ballroom'],[6,330,598,'Disco'],[10,250,334,'North Hall'],[11,311,334,'North Hall'],[13,311,176,'Ballroom'],[14,266,176,'Ballroom'],[12,80,458,'Pool'],[15,204,458,'Front lawn']],
  legs:[[[[246,126],[246,290],[122,290]]],[[[122,290],[122,244]]],[[[122,244],[372,244],[372,208]]],[[[384,208],[384,274],[172,274]]],[[[172,262],[228,262],[228,58],[104,58]]],[[[104,45],[290,45],[290,218]]],[[[290,218],[262,218]]],
-  [[[262,218],[204,218]],[[150,591],[330,591]]],[[[330,605],[150,605]],[[204,218],[204,334],[250,334]]],[[[250,334],[311,334]]],[[[311,334],[311,176]]],[[[311,176],[266,176]]],[[[266,176],[266,92],[60,92],[60,452]]],[[[60,452],[204,452]]]]});
+  [[[262,218],[204,218]],[[150,591],[330,591]]],[[[330,605],[150,605]],[[204,218],[204,334],[250,334]]],[[[250,334],[311,334]]],[[[311,334],[311,176]]],[[[311,176],[266,176]]],[[[266,176],[266,92],[73,92],[73,458]]],[[[80,458],[204,458]]]]});
 
 // ---- Player app ----
 const HEX={green:'#30a46c',red:'#e5484d',purple:'#8e6cf0',blue:'#0091ff'};
@@ -1905,7 +1906,7 @@ const enter=()=>{const t=TEAMOF[me];
 };
 whoList.hidden=true;
 /* Map bubbles: tap or hover a station marker to see its name and a one-line summary beside it */
-const ONE={1:'A shot of coffee, then a shot of Fireball',2:'Each of you eats 6 saltines, fast',3:'Solve a long division problem together, as many tries as you need',4:'Each of you eats a whole Magnum, fast',5:'Eat a whole watermelon, drink a beer each from the halves',6:'Take turns doing a shot out of each other’s belly button',7:'Each find a hidden Smirnoff Ice, chug them together',8:'Dunk a Rich Tea for 5 seconds, eat it whole',9:'One clean drive off the lawn. Miss and you rotate out',10:'Rock paper scissors race to finish a Happy Meal',11:'Three rounds of flip cup',12:'Dive for a beer, then drink it off your partner’s chest',13:'Eight of you form the shape and sing the anthem',14:'Roll a cigarette in the Ballroom, smoke it on the terrace',15:'Break the frozen shirt, put it on your partner, give the final signal'};
+const ONE={1:'A shot of coffee, then a shot of Fireball',2:'Each of you eats 6 saltines, fast',3:'Solve a long division problem together, as many tries as you need',4:'Each of you eats a whole Magnum, fast',5:'Eat a whole watermelon, drink a beer each from the halves',6:'Take turns doing a shot out of each other’s belly button',7:'Each find a hidden Smirnoff Ice, chug them together',8:'Dunk a Rich Tea for 5 seconds, eat it whole',9:'One clean drive off the lawn. Miss and you rotate out',10:'Rock paper scissors race to finish a Happy Meal',11:'Three rounds of flip cup',12:'Dive for a beer, then drink it off your partner’s chest',13:'Eight of you form the shape and sing the anthem',14:'Roll a cigarette, then smoke the whole thing',15:'Break the frozen shirt, put it on your partner, give the final signal'};
 const tip=(()=>{let el,cur;
  const hide=()=>{if(el){el.hidden=true;cur=null}};
  const show=mk=>{const wrap=mk.closest('.mapwrap');if(!wrap)return;
